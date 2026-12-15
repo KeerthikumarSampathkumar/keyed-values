@@ -1,0 +1,20 @@
+name: unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit the project
+        run: |
+          unzip -q keyed-values-0.3.0.zip
+          shopt -s dotglob
+          cp -r keyed-values/* .
+          rm -rf keyed-values keyed-values-0.3.0.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Keyed Values 0.3.0"
+          git push
