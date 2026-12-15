@@ -10,4 +10,5 @@ authors:
 version: 0.3.0
 date-released: 2026-12-14
 license: Apache-2.0
-keywords: [caching, cache key, data leakage, multi-tenancy, static analysis, CWE-524]
+keywords: [caching, cache key, data leakage, multi-tenancy, dynamic analysis, software testing, CWE-524]
+doi: 10.5281/zenodo.25232784

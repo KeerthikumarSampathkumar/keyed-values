@@ -1,5 +1,7 @@
 # Keyed Values
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232784.svg)](https://doi.org/10.5281/zenodo.25232784)
+
 **A cached value must not depend on anything its cache key leaves out.**
 
 When a cache key forgets an input the cached result depends on (the user, the tenant, a role,
@@ -117,3 +119,10 @@ independent conversion of a sample of cases, framework adapters, and a static ch
 Apache 2.0. Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
 ([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)). Developed with the
 assistance of Claude (Anthropic).
+
+## How to cite
+
+Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
+(Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232784
+
+Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098
