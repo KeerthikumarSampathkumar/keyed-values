@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use or discuss this work, please cite it as below."
+title: "Keyed Values: caches whose keys cover what the cached value depends on"
+type: software
+authors:
+  - given-names: Keerthikumar
+    family-names: Sampathkumar
+    affiliation: "Independent Researcher, Chengalpattu, India"
+    orcid: "https://orcid.org/0009-0005-5615-015X"
+version: 0.3.0
+date-released: 2026-12-14
+license: Apache-2.0
+keywords: [caching, cache key, data leakage, multi-tenancy, static analysis, CWE-524]

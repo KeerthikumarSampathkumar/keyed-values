@@ -1,0 +1,249 @@
+{
+ "rule": "THIRD_SET_METHOD.md",
+ "judged_on": "2026-12-14",
+ "included": [
+  {
+   "id": "TS-01",
+   "project": "apache/superset",
+   "commit": "https://github.com/apache/superset/commit/43949cb696f4",
+   "date": "2026-12-11",
+   "key_omitted": "dashboard detail ETag did not vary with the caller's accessible charts"
+  },
+  {
+   "id": "TS-02",
+   "project": "apache/superset",
+   "commit": "https://github.com/apache/superset/commit/cd862fcbfe7e",
+   "date": "2026-12-10",
+   "key_omitted": "dataset reading a request-named table cached without the viewer"
+  },
+  {
+   "id": "TS-03",
+   "project": "apache/superset",
+   "commit": "https://github.com/apache/superset/commit/9c9545d2922f",
+   "date": "2026-11-20",
+   "key_omitted": "column-values cache keyed by RLS rules, not user, though the engine filters per user"
+  },
+  {
+   "id": "TS-04",
+   "project": "mastodon/mastodon",
+   "commit": "https://github.com/mastodon/mastodon/commit/94b897fdee42",
+   "date": "2026-07-02",
+   "key_omitted": "filter cache key interpolated the account object, not its id"
+  },
+  {
+   "id": "TS-05",
+   "project": "mastodon/mastodon",
+   "commit": "https://github.com/mastodon/mastodon/commit/7c9e17c20a6e",
+   "date": "2026-01-10",
+   "key_omitted": "Vary parsing missed Cookie, so cookie-dependent responses were not marked private"
+  },
+  {
+   "id": "TS-06",
+   "project": "mastodon/mastodon",
+   "commit": "https://github.com/mastodon/mastodon/commit/ffcf2c691e51",
+   "date": "2023-10-05",
+   "key_omitted": "redirects for signed-out users sent without Vary: Cookie"
+  },
+  {
+   "id": "TS-07",
+   "project": "outline/outline",
+   "commit": "https://github.com/outline/outline/commit/9493f89f1eaf",
+   "date": "2026-10-23",
+   "key_omitted": "unfurl cache keyed by team and URL, not user"
+  },
+  {
+   "id": "TS-08",
+   "project": "TryGhost/Ghost",
+   "commit": "https://github.com/TryGhost/Ghost/commit/ecf73a80815e",
+   "date": "2026-04-23",
+   "key_omitted": "cache key serialization dropped nested keys"
+  },
+  {
+   "id": "TS-09",
+   "project": "n8n-io/n8n",
+   "commit": "https://github.com/n8n-io/n8n/commit/c01756265419",
+   "date": "2026-10-28",
+   "key_omitted": "SSH client cache key normalized the fingerprint, so 'SHA256:' and empty shared a client"
+  },
+  {
+   "id": "TS-10",
+   "project": "n8n-io/n8n",
+   "commit": "https://github.com/n8n-io/n8n/commit/32a18e77035a",
+   "date": "2026-10-26",
+   "key_omitted": "OTel merged-resource cache keyed by attributes, not the base resource"
+  }
+ ],
+ "excluded": [
+  {
+   "project": "apache/superset",
+   "commits": "191d52cad244",
+   "reason": "avoids opening a connection before lookup; not a coverage fix"
+  },
+  {
+   "project": "apache/superset",
+   "commits": "440ae4c4786f",
+   "reason": "makes keys less specific (performance)"
+  },
+  {
+   "project": "apache/superset",
+   "commits": "bec4c56aea8b",
+   "reason": "test only"
+  },
+  {
+   "project": "apache/superset",
+   "commits": "5586fb14bd9c",
+   "reason": "OAuth lifecycle and UI; no cache-key change"
+  },
+  {
+   "project": "apache/superset",
+   "commits": "e017ab89e7ce",
+   "reason": "schema discovery robustness and performance"
+  },
+  {
+   "project": "mastodon/mastodon",
+   "commits": "1310628a600d",
+   "reason": "cache-key version bump (invalidation)"
+  },
+  {
+   "project": "mastodon/mastodon",
+   "commits": "cb5c5432b359",
+   "reason": "CI build cache"
+  },
+  {
+   "project": "mastodon/mastodon",
+   "commits": "ec0e78f128a1",
+   "reason": "test coverage only"
+  },
+  {
+   "project": "outline/outline",
+   "commits": "090cea4121f0",
+   "reason": "revalidation after upgrade (staleness)"
+  },
+  {
+   "project": "outline/outline",
+   "commits": "4c78dd8adecf",
+   "reason": "memory leak"
+  },
+  {
+   "project": "outline/outline",
+   "commits": "281b778b2d9f",
+   "reason": "counter correctness (staleness)"
+  },
+  {
+   "project": "outline/outline",
+   "commits": "6aa7f34b0143",
+   "reason": "performance"
+  },
+  {
+   "project": "outline/outline",
+   "commits": "40bbfc78cd89",
+   "reason": "refactor"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "f6933b7308b9",
+   "reason": "cache removed; permissions now static"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "7ab1acf73818",
+   "reason": "CI build"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "66360d2ed7e8, bbf4d6579b89, 09869704511b",
+   "reason": "dependency-injection container scope refactor"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "3e844f54b9a5, 94ea663cb994",
+   "reason": "listener leak, test stub"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "921c97c84231, 8c9bc984648e",
+   "reason": "refactor"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "47e6911ca028",
+   "reason": "cache efficiency header for a cookie-less 204"
+  },
+  {
+   "project": "TryGhost/Ghost",
+   "commits": "e06a5825dc89",
+   "reason": "array values raised an exception; not a wrong cached result"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "657c3059f5e7, 7a63ca2c44ee, 409e3dfe6fec",
+   "reason": "CI and build caches"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "1b2d22af193a, 90ad89c799c0, 095a7f9f0d91",
+   "reason": "invalidation when roles change"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "cbb1c17bdd34, fc0c3ca23a5f, 6e8542659425, e4f041815a9a",
+   "reason": "performance"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "2d95724b7d8f, 1df677415f56, f82deca323a6",
+   "reason": "Redis cluster slot placement"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "6e9c3e2ecfbd",
+   "reason": "revoked access outliving a cached runtime (staleness)"
+  },
+  {
+   "project": "n8n-io/n8n",
+   "commits": "7d729ff243cf",
+   "reason": "OAuth state storage per flow; not a cached result"
+  },
+  {
+   "project": "langchain-ai/langchain",
+   "commits": "f9215d2d87ce, 145d38f7ddd1",
+   "reason": "provider prompt-cache parameter plumbing"
+  },
+  {
+   "project": "langchain-ai/langchain",
+   "commits": "730a3676f8f9",
+   "reason": "makes keys less specific (performance)"
+  },
+  {
+   "project": "langchain-ai/langchain",
+   "commits": "e8707d0dc64c, 8dc5365ee2d2",
+   "reason": "CI cache keys"
+  },
+  {
+   "project": "apollographql/apollo-server",
+   "commits": "c74f669e5899",
+   "reason": "startup validation of directive definition; no runtime key change"
+  },
+  {
+   "project": "saleor/saleor",
+   "commits": "52055ced0b7f and backports",
+   "reason": "cached user object replaced by id (staleness)"
+  },
+  {
+   "project": "saleor/saleor",
+   "commits": "22a30bf2e4cc and backports, 64d413d87b7e",
+   "reason": "memory leak; warning setting"
+  },
+  {
+   "project": "run-llama/llama_index",
+   "commits": "718fb7adef2b",
+   "reason": "filesystem location of a data cache"
+  },
+  {
+   "project": "getredash/redash",
+   "commits": "-",
+   "reason": "no candidates matched the rule"
+  }
+ ],
+ "note": "Fewer than 15: candidates ran out under the rule (Superset reached its limit of 3; Mastodon reached 3)."
+}

@@ -1,0 +1,67 @@
+{
+ "injective keys, full library": {
+  "programs": 10000,
+  "leaked": 5476,
+  "leaked_unflagged": 0,
+  "flagged_late": 0,
+  "buggy": 6245,
+  "c1_first_call": 6213,
+  "c1_flagged": 6453,
+  "c1_false_alarm": 208,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 62.4
+ },
+ "injective keys, C1 alone": {
+  "programs": 10000,
+  "leaked": 5476,
+  "leaked_unflagged": 0,
+  "flagged_late": 0,
+  "buggy": 6245,
+  "c1_first_call": 6213,
+  "c1_flagged": 6453,
+  "c1_false_alarm": 208,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 59.9
+ },
+ "lossy keys, C1 alone": {
+  "programs": 10000,
+  "leaked": 5884,
+  "leaked_unflagged": 251,
+  "flagged_late": 0,
+  "buggy": 6937,
+  "c1_first_call": 6269,
+  "c1_flagged": 6470,
+  "c1_false_alarm": 176,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 54.0
+ },
+ "lossy keys, C1 + synthesised pairs (no run-time pairs)": {
+  "programs": 10000,
+  "leaked": 5884,
+  "leaked_unflagged": 0,
+  "flagged_late": 0,
+  "buggy": 6937,
+  "c1_first_call": 6269,
+  "c1_flagged": 6470,
+  "c1_false_alarm": 176,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 251,
+  "seconds": 56.6
+ },
+ "lossy keys, full library": {
+  "programs": 10000,
+  "leaked": 5884,
+  "leaked_unflagged": 0,
+  "flagged_late": 0,
+  "buggy": 6937,
+  "c1_first_call": 6269,
+  "c1_flagged": 6470,
+  "c1_false_alarm": 176,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 251,
+  "seconds": 56.8
+ }
+}

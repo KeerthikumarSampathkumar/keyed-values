@@ -1,0 +1,119 @@
+# Keyed Values
+
+**A cached value must not depend on anything its cache key leaves out.**
+
+When a cache key forgets an input the cached result depends on (the user, the tenant, a role,
+a header, a query parameter, a system prompt), one caller is served another caller's result.
+That is how Steam showed users each other's account pages in 2015, and how LLM gateways leaked
+answers between users in 2026. Keyed Values records what a cached function actually reads and
+checks it against what the key covers.
+
+```python
+import keyed_values as kv
+
+@kv.cached(key=lambda req: req.path)
+def dashboard(req):
+    return render(orders_for(req.user))
+```
+
+In a test, the first call fails with:
+
+```
+CoverageError: dashboard (cache 'cache'): the cached value read req.user.id, but the key does
+not include it. Callers that differ only in this would share one entry. Add it to the key, or
+list it in ignore= if it cannot change the result.
+```
+
+> **Status: research prototype (0.3).** Python run-time library, tests, randomised soundness
+> test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
+> sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
+> [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and Reasoned Freshness.
+
+## Three checks
+
+| Check | Catches | Needs |
+| --- | --- | --- |
+| **C1 coverage** | the cached value read an input the key does not cover | one ordinary call |
+| **C2 consistency** | two calls with the same key read different values (lossy keys, e.g. a missing and an empty header encoded alike) | two calls |
+| **C3 private** | a result marked private (e.g. it sets a session cookie) stored in a shared cache | one call |
+
+Modes: `strict` (raise, for tests), `warn` (record), `off` (production; plain memo cache).
+
+## Results at a glance
+
+| Test | Result |
+| --- | --- |
+| Unit tests | 31/31 |
+| **10 new real bugs, third set** (Superset, Mastodon, Outline, Ghost, n8n), chosen after 0.3 was frozen | **10/10 caught, 9 from one call**; 1 false alarm on the 10 fixes; best pattern rule 2/10. Passes the pre-written bar |
+| 10,000 random programs, injective and lossy keys | 0 leaks unflagged with the full library; C1 flags 6,213 of 6,245 leaky programs on their first call |
+| Planted bugs in the checker | all three detected |
+| **14 held-out real bugs** (Discourse, Directus, Django, undici, axios-cache-interceptor, Wagtail, Nuxt) | **14/14 caught, 12 from one ordinary call**; 1 false alarm on the 14 fixes; best pattern rule 5/14 |
+| 21 design-set real bugs (LiteLLM, Spring AI, Directus, Django, django-cms, Discourse, Tandoor, undici, axios-cache-interceptor, Nuxt, Strapi) | 21/21 caught from one call; false alarms on fixes down from 7 (0.1) to 2 |
+
+0.3 alarms come with a witness: two values that give the same key but different results. On all
+45 bugs, 0.3 catches 45 (42 from one call) with 2 false alarms on the fixed versions; the better
+pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.md) and, for 0.2,
+[RESULTS_v02.md](evaluation/real-bugs/RESULTS_v02.md).
+
+## Changes in 0.3
+
+- **Witness rule.** A coverage alarm is raised only when the library finds two values that give
+  the same key but different results, and the message shows them. An input that no changed value
+  can test is still reported, on the conservative side.
+- **Values tried.** A marked copy, the opposite truthiness, the "nothing-like" values, and values
+  seen on earlier calls. This removes 0.2's false alarms on keys that reduce an input to yes/no.
+
+## Changes in 0.2
+
+- **Coverage by counterfactual re-run.** A key read counts as covering an input only if
+  changing that input changes the key. This replaces 0.1's rule that the value must appear in
+  the key text, and removes the false alarms on keys that hash or transform a part.
+- **Missing versus empty from one call.** The library swaps missing, None, "", 0 and False for
+  each other. If the key stays the same but the result changes, that is a consistency error.
+- **Plain arguments.** Plain arguments are now recorded; this fixes a 0.1 bug where they were
+  silently skipped. They raise an alarm only if changing them changes the result.
+- **New switches.** `configure(verify_compute=, runtime_consistency=, synthesize=)` turns the
+  extra re-runs off.
+- **Re-run cost.** The re-runs happen only in `strict` and `warn` modes (tests), never in
+  `off`. The cached function and key function must therefore be safe to call again without side
+  effects.
+
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| `keyed_values/core.py` | The library (0.3, frozen) |
+| `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
+| `tests/test_core.py` | Unit tests |
+| `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
+| `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
+| `results/` | JSON output |
+| `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
+| `VERIFICATION.md` | Every factual claim re-checked against primary sources |
+
+## Running
+
+Python 3.10+, no dependencies.
+
+```
+python3 tests/test_core.py
+python3 tests/fuzz_soundness.py 10000
+python3 tests/fuzz_soundness.py 10000 --weakened
+python3 evaluation/real-bugs/evaluate_v03.py    # 0.3 vs 0.2 on all three bug sets, with the pass bar
+python3 evaluation/real-bugs/evaluate_v02.py    # 0.1, 0.1-lenient and 0.2 on the first two sets
+python3 evaluation/real-bugs/evaluate.py        # the original 0.1 scorer
+```
+
+## Limits
+
+A run-time check sees only code your tests run; inputs must be read through tracked objects
+(`kv.track`, `kv.source`/`kv.read`, or automatically for function arguments); the evaluation
+re-expresses code from four languages in Python and was done by the author; re-runs require the
+cached function and key to be free of side effects. Next: witness search on covered inputs too (TS-09), an
+independent conversion of a sample of cases, framework adapters, and a static checker.
+
+## License and author
+
+Apache 2.0. Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
+([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)). Developed with the
+assistance of Claude (Anthropic).

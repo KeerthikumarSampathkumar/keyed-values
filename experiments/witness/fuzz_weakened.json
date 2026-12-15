@@ -1,0 +1,41 @@
+{
+ "identity too broad (any field covers its siblings)": {
+  "programs": 10000,
+  "leaked": 5702,
+  "leaked_unflagged": 876,
+  "flagged_late": 4,
+  "buggy": 6331,
+  "c1_first_call": 5262,
+  "c1_flagged": 5338,
+  "c1_false_alarm": 36,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 88.9
+ },
+ "lossy key encoding (str-join, missing == empty)": {
+  "programs": 10000,
+  "leaked": 6799,
+  "leaked_unflagged": 776,
+  "flagged_late": 1,
+  "buggy": 8273,
+  "c1_first_call": 6369,
+  "c1_flagged": 6508,
+  "c1_false_alarm": 106,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 61.8
+ },
+ "parent read covers children": {
+  "programs": 10000,
+  "leaked": 5702,
+  "leaked_unflagged": 4082,
+  "flagged_late": 14,
+  "buggy": 6331,
+  "c1_first_call": 1655,
+  "c1_flagged": 1749,
+  "c1_false_alarm": 19,
+  "calls": 120000,
+  "leaks_caught_only_by_c2": 0,
+  "seconds": 112.1
+ }
+}

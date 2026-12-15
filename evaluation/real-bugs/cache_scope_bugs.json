@@ -1,0 +1,233 @@
+[
+ {
+  "project": "BerriAI/litellm",
+  "commit": "https://github.com/BerriAI/litellm/commit/16db51e2cfc2",
+  "date": "2026-09-03",
+  "title": "feat(caching): add semantic_cache_scope to isolate semantic cache hits per end user (#39590)",
+  "cache": "LLM semantic cache",
+  "key_omitted": "end-user identity (all users behind one virtual key shared a bucket)",
+  "impact": "security",
+  "advisory": "CVE-2026-89032",
+  "note": "Fix is opt-in (semantic_cache_scope=end_user); CVE pages cite this commit."
+ },
+ {
+  "project": "BerriAI/litellm",
+  "commit": "https://github.com/BerriAI/litellm/commit/214d299cccd3",
+  "date": "2026-12-08",
+  "title": "fix(caching): include image settings in cache keys and logged model parameters (#56887)",
+  "cache": "LLM response cache",
+  "key_omitted": "image generation/edit settings",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "BerriAI/litellm",
+  "commit": "https://github.com/BerriAI/litellm/commit/931d756ac284",
+  "date": "2026-11-23",
+  "title": "fix(caching): key the response cache on extra_body by default (#53898)",
+  "cache": "LLM response cache",
+  "key_omitted": "extra_body request fields",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "directus/directus",
+  "commit": "https://github.com/directus/directus/commit/7ba4efb97525",
+  "date": "2026-06-10",
+  "title": "Add share to cache key (#27707)",
+  "cache": "HTTP response cache (app)",
+  "key_omitted": "share token scope",
+  "impact": "security",
+  "advisory": "CVE-2026-61836 / GHSA-c6w9-5g5j-jh2p",
+  "note": "Advisory link inferred from date and content (advisory says fixed in 12.0.0)."
+ },
+ {
+  "project": "directus/directus",
+  "commit": "https://github.com/directus/directus/commit/9b82d1284836",
+  "date": "2026-04-15",
+  "title": "fix(api): include custom query params in cache key (#26935)",
+  "cache": "HTTP response cache (app)",
+  "key_omitted": "custom query parameters",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "django-cms/django-cms",
+  "commit": "https://github.com/django-cms/django-cms/commit/450c700e3bea",
+  "date": "2026-09-15",
+  "title": "fix: Reflect site in cache key for page permissions (#8860)",
+  "cache": "permission cache",
+  "key_omitted": "site",
+  "impact": "security",
+  "advisory": "GHSA-m7hp-ffpv-6jhv",
+  "note": "Advisory link inferred from content (site added to permission cache key)."
+ },
+ {
+  "project": "django-cms/django-cms",
+  "commit": "https://github.com/django-cms/django-cms/commit/8758714b865f",
+  "date": "2026-06-08",
+  "title": "fix: Honour plugin-declared Vary headers in the page cache key (#8646)",
+  "cache": "page cache",
+  "key_omitted": "headers that plugins declared they vary on",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "discourse/discourse",
+  "commit": "https://github.com/discourse/discourse/commit/71d7e3e547ef",
+  "date": "2026-09-09",
+  "title": "FIX: Scope cached Data Explorer results to the viewer",
+  "cache": "app cache (query results)",
+  "key_omitted": "viewer's visibility scope",
+  "impact": "security",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "discourse/discourse",
+  "commit": "https://github.com/discourse/discourse/commit/5e9779d4cd41",
+  "date": "2026-09-04",
+  "title": "FIX: Vary the user summary cache by automatic translation",
+  "cache": "app cache (user summary)",
+  "key_omitted": "automatic-translation choice (cookie)",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "discourse/discourse",
+  "commit": "https://github.com/discourse/discourse/commit/db632fd44482",
+  "date": "2026-08-05",
+  "title": "SECURITY: Partition anonymous cache keys by Referer for embed routes (#42367)",
+  "cache": "anonymous page cache",
+  "key_omitted": "Referer reflected in the body (embed routes)",
+  "impact": "security",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "TandoorRecipes/recipes",
+  "commit": "https://github.com/TandoorRecipes/recipes/commit/1285f5009aa1",
+  "date": "2026-10-23",
+  "title": "var\u00edous api permission fixes",
+  "cache": "permission cache",
+  "key_omitted": "active space",
+  "impact": "security",
+  "advisory": "GHSA-29pm-4vh2-f8mp",
+  "note": "Corrected 14 Dec 2026 during conversion: the dataset first cited 395f752 (2026-09-06), a rework that still keyed the cached groups by user only; this commit adds request.space.pk. Advisory link inferred from content."
+ },
+ {
+  "project": "spring-projects/spring-ai",
+  "commit": "https://github.com/spring-projects/spring-ai/commit/7b30b500943b",
+  "date": "2026-02-02",
+  "title": "GH-5256: Add system prompt isolation to semantic cache",
+  "cache": "LLM semantic cache",
+  "key_omitted": "system prompt",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "spring-projects/spring-ai",
+  "commit": "https://github.com/spring-projects/spring-ai/commit/be5330988926",
+  "date": "2026-09-24",
+  "title": "Isolate semantic cache entries by scope",
+  "cache": "LLM semantic cache",
+  "key_omitted": "user / principal scope",
+  "impact": "security",
+  "advisory": "CVE-2026-59417",
+  "note": "Advisory link inferred from date and content."
+ },
+ {
+  "project": "nodejs/undici",
+  "commit": "https://github.com/nodejs/undici/commit/1f57375c4a69",
+  "date": "2026-04-21",
+  "title": "fix(cache): include query in cache key when opts.path is undefined (#5081)",
+  "cache": "HTTP client cache",
+  "key_omitted": "query string (when path undefined)",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "nodejs/undici",
+  "commit": "https://github.com/nodejs/undici/commit/26c42c259887",
+  "date": "2026-10-31",
+  "title": "fix(cache): do not cache credential-bearing same-origin redirects under the alias key",
+  "cache": "HTTP client cache",
+  "key_omitted": "credential on redirected request (shared/private)",
+  "impact": "security",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "arthurfiorette/axios-cache-interceptor",
+  "commit": "https://github.com/arthurfiorette/axios-cache-interceptor/commit/6e2e8dc9c294",
+  "date": "2025-12-27",
+  "title": "Support for Vary header (#1154)",
+  "cache": "HTTP client cache",
+  "key_omitted": "request headers named by Vary (e.g. Authorization)",
+  "impact": "security",
+  "advisory": "CVE-2025-69202 / GHSA-x4m5-4cw8-vc44",
+  "note": "NVD lists follow-up commit 49a8080 (same day) as the patch; the Vary keying is in this commit."
+ },
+ {
+  "project": "nuxt/nuxt",
+  "commit": "https://github.com/nuxt/nuxt/commit/3bde91439a0b",
+  "date": "2023-10-02",
+  "title": "fix(nuxt): compute fetch cache key with headers (#23462)",
+  "cache": "memoised fetch (useFetch)",
+  "key_omitted": "request headers",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "nuxt/nuxt",
+  "commit": "https://github.com/nuxt/nuxt/commit/5d545d5443f1",
+  "date": "2026-11-20",
+  "title": "fix(nuxt): include falsy body values in auto-generated cache key (#37183)",
+  "cache": "memoised fetch (useFetch)",
+  "key_omitted": "falsy request body values",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ },
+ {
+  "project": "django/django",
+  "commit": "https://github.com/django/django/commit/6e365f8d01f2",
+  "date": "2026-06-11",
+  "title": "Fixed CVE-2026-48588 -- Prevented caching of responses that set cookies and vary on Cookie.",
+  "cache": "HTTP response cache (framework)",
+  "key_omitted": "session cookie being set (shared/private)",
+  "impact": "security",
+  "advisory": "CVE-2026-48588",
+  "note": ""
+ },
+ {
+  "project": "django/django",
+  "commit": "https://github.com/django/django/commit/c0b7e5e4e454",
+  "date": "2026-10-21",
+  "title": "Fixed CVE-2026-113593 -- Differentiated empty and missing headers in response cache.",
+  "cache": "HTTP response cache (framework)",
+  "key_omitted": "difference between a missing and an empty header",
+  "impact": "security",
+  "advisory": "CVE-2026-113593",
+  "note": ""
+ },
+ {
+  "project": "strapi/strapi",
+  "commit": "https://github.com/strapi/strapi/commit/0c2aa6d5bcde",
+  "date": "2023-03-03",
+  "title": "fix: add default params to cache key to avoid flickering of unlocalised relations",
+  "cache": "client query cache",
+  "key_omitted": "default (locale) params",
+  "impact": "correctness",
+  "advisory": null,
+  "note": ""
+ }
+]

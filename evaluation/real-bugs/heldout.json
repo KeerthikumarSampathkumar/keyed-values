@@ -1,0 +1,128 @@
+[
+ {
+  "id": "HO-01",
+  "project": "discourse/discourse",
+  "commit": "https://github.com/discourse/discourse/commit/024e5bcf233a",
+  "date": "2026-12-07",
+  "title": "FIX: Fix anonymous cache XHR partition predicate mismatch with Rails rendering predicate (#47341)",
+  "cache": "anonymous page cache",
+  "key_omitted": "XHR partition used a stricter test than the renderer (X-Requested-With substring)"
+ },
+ {
+  "id": "HO-02",
+  "project": "discourse/discourse",
+  "commit": "https://github.com/discourse/discourse/commit/6735ce7e2b7e",
+  "date": "2026-09-09",
+  "title": "FIX: Prevent cached asset responses leaking usernames",
+  "cache": "HTTP cache (shared/private)",
+  "key_omitted": "username header added to responses that could be cached publicly"
+ },
+ {
+  "id": "HO-03",
+  "project": "directus/directus",
+  "commit": "https://github.com/directus/directus/commit/92640bd6a7b2",
+  "date": "2024-08-14",
+  "title": "Fix caching for dynamic variables (#23321)",
+  "cache": "permission cache",
+  "key_omitted": "resolved dynamic variables ($CURRENT_USER etc.)"
+ },
+ {
+  "id": "HO-04",
+  "project": "directus/directus",
+  "commit": "https://github.com/directus/directus/commit/6ea2891b217a",
+  "date": "2024-03-12",
+  "title": "Add scope in gql schema cache key (#21821)",
+  "cache": "GraphQL schema cache",
+  "key_omitted": "service scope (items vs system)"
+ },
+ {
+  "id": "HO-05",
+  "project": "directus/directus",
+  "commit": "https://github.com/directus/directus/commit/84cb5028c76e",
+  "date": "2023-04-18",
+  "title": "Vary on accept when auto converting assets (#18228) (#18229)",
+  "cache": "HTTP cache (Vary)",
+  "key_omitted": "Accept header choosing the converted asset format"
+ },
+ {
+  "id": "HO-06",
+  "project": "django/django",
+  "commit": "https://github.com/django/django/commit/8acd00072583",
+  "date": "2026-06-18",
+  "title": "Fixed #37174 -- Used netstring delimiter between vary on arguments for cached template fragments.",
+  "cache": "template fragment cache",
+  "key_omitted": "vary_on arguments joined with ':' (collision)"
+ },
+ {
+  "id": "HO-07",
+  "project": "django/django",
+  "commit": "https://github.com/django/django/commit/65acb3cc2e76",
+  "date": "2026-06-18",
+  "title": "Fixed #37101 -- Used netstring delimiter between vary on headers for cached pages.",
+  "cache": "HTTP response cache",
+  "key_omitted": "vary header values concatenated without delimiter (collision)"
+ },
+ {
+  "id": "HO-08",
+  "project": "django/django",
+  "commit": "https://github.com/django/django/commit/42aa0b3364d3",
+  "date": "2026-05-15",
+  "title": "Fixed CVE-2026-48587 -- Ignored whitespace padding when checking Vary header values.",
+  "cache": "HTTP response cache",
+  "key_omitted": "Vary entries with whitespace padding not recognised (e.g. ' Cookie')"
+ },
+ {
+  "id": "HO-09",
+  "project": "nodejs/undici",
+  "commit": "https://github.com/nodejs/undici/commit/14427ca93837",
+  "date": "2026-11-28",
+  "title": "fix(cache): don't refresh a stale entry when a background 304 changes Vary",
+  "cache": "HTTP client cache",
+  "key_omitted": "Vary fields added by a background 304 revalidation"
+ },
+ {
+  "id": "HO-10",
+  "project": "nodejs/undici",
+  "commit": "https://github.com/nodejs/undici/commit/270a86398d22",
+  "date": "2026-11-28",
+  "title": "fix(cache): bypass the cache when the Host header names another authority",
+  "cache": "HTTP client cache",
+  "key_omitted": "explicit Host header naming another authority"
+ },
+ {
+  "id": "HO-11",
+  "project": "nodejs/undici",
+  "commit": "https://github.com/nodejs/undici/commit/caf6194d3dae",
+  "date": "2026-09-03",
+  "title": "fix(cache): isolate interceptor state by dispatcher origin",
+  "cache": "HTTP client cache",
+  "key_omitted": "the real dispatcher origin (key used caller-controlled metadata)"
+ },
+ {
+  "id": "HO-12",
+  "project": "arthurfiorette/axios-cache-interceptor",
+  "commit": "https://github.com/arthurfiorette/axios-cache-interceptor/commit/87603a07a5d6",
+  "date": "2026-08-04",
+  "title": "Prevent response reuse for concurrent Vary: * requests",
+  "cache": "HTTP client cache",
+  "key_omitted": "Vary headers when a concurrent request reused a pending response"
+ },
+ {
+  "id": "HO-13",
+  "project": "wagtail/wagtail",
+  "commit": "https://github.com/wagtail/wagtail/commit/b5a631bfda9a",
+  "date": "2026-10-08",
+  "title": "Add Vary: X-Requested-With to pages with an ajax_template",
+  "cache": "HTTP cache (Vary)",
+  "key_omitted": "X-Requested-With selecting the AJAX template"
+ },
+ {
+  "id": "HO-14",
+  "project": "nuxt/nuxt",
+  "commit": "https://github.com/nuxt/nuxt/commit/7e50fe744f27",
+  "date": "2019-05-26",
+  "title": "fix(vue-renderer): add vary header for \u200d`user-agent\u200d` in modern server mode (#5807)",
+  "cache": "HTTP cache (Vary)",
+  "key_omitted": "User-Agent selecting modern vs legacy bundle"
+ }
+]

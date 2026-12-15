@@ -1,0 +1,693 @@
+{
+ "0.1 (frozen)": {
+  "summary": {
+   "caught": 21,
+   "caught_by_C1_single_call": 20,
+   "caught_C3_single_call": 1,
+   "caught_pair_only": 0,
+   "missed": 0,
+   "false_alarms_on_fix": 7,
+   "baseline_identity_rule": 9,
+   "baseline_all_arguments_rule": 3
+  },
+  "cases": [
+   {
+    "id": "LITELLM-1",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/16db51e2cfc2",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l1_comp (cache 'LITELLM-1'): the cached value read req.end_user_id, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Judgment: the answer belongs to the end user because LiteLLM forwards the end-user id."
+   },
+   {
+    "id": "LITELLM-2",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/214d299cccd3",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l2_comp (cache 'LITELLM-2'): the cached value read kwargs['quality'], kwargs['size'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "LITELLM-3",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/931d756ac284",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l3_comp (cache 'LITELLM-3'): the cached value read kwargs['extra_body'][*], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DIRECTUS-1",
+    "project": "directus/directus",
+    "commit": "https://github.com/directus/directus/commit/7ba4efb97525",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "d1_comp (cache 'DIRECTUS-1'): the cached value read req.accountability.share, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DIRECTUS-2",
+    "project": "directus/directus",
+    "commit": "https://github.com/directus/directus/commit/9b82d1284836",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "d2_comp (cache 'DIRECTUS-2'): the cached value read req.query['token'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DJANGOCMS-1",
+    "project": "django-cms/django-cms",
+    "commit": "https://github.com/django-cms/django-cms/commit/450c700e3bea",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "c1_comp (cache 'DJANGOCMS-1'): the cached value read site.pk, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": true,
+    "notes": ""
+   },
+   {
+    "id": "DJANGOCMS-2",
+    "project": "django-cms/django-cms",
+    "commit": "https://github.com/django-cms/django-cms/commit/8758714b865f",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "c2_comp (cache 'DJANGOCMS-2'): the cached value read req.headers['X-Device'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-1",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/71d7e3e547ef",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "s1_comp (cache 'DISCOURSE-1'): the cached value read viewer.admin, viewer.id, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "s1_comp (cache 'DISCOURSE-1'): the cached value read viewer.admin, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": true,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-2",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/5e9779d4cd41",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "s2_comp (cache 'DISCOURSE-2'): the cached value read req.cookies['translate'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "s2_comp (cache 'DISCOURSE-2'): the cached value read req.cookies['translate'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "s2_comp (cache 'DISCOURSE-2'): the cached value read req.cookies['translate'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-3",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/db632fd44482",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "s3_comp (cache 'DISCOURSE-3'): the cached value read req.headers['Referer'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "s3_comp (cache 'DISCOURSE-3'): the cached value read req.headers['Referer'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "s3_comp (cache 'DISCOURSE-3'): the cached value read req.headers['Referer'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "TANDOOR-1",
+    "project": "TandoorRecipes/recipes",
+    "commit": "https://github.com/TandoorRecipes/recipes/commit/1285f5009aa1",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "t1_comp (cache 'TANDOOR-1'): the cached value read req.space.pk, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "SPRINGAI-1",
+    "project": "spring-projects/spring-ai",
+    "commit": "https://github.com/spring-projects/spring-ai/commit/7b30b500943b",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "p1_comp (cache 'SPRINGAI-1'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "p1_comp (cache 'SPRINGAI-1'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "p1_comp (cache 'SPRINGAI-1'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "Java re-expressed in Python."
+   },
+   {
+    "id": "SPRINGAI-2",
+    "project": "spring-projects/spring-ai",
+    "commit": "https://github.com/spring-projects/spring-ai/commit/be5330988926",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.principal, req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.principal, req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.principal, req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Java re-expressed in Python. After the fix the system prompt is no longer keyed, so a response that depends on it would be flagged; modelled as in the commit."
+   },
+   {
+    "id": "UNDICI-1",
+    "project": "nodejs/undici",
+    "commit": "https://github.com/nodejs/undici/commit/1f57375c4a69",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "u1_comp (cache 'UNDICI-1'): the cached value read opts.query, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "u1_comp (cache 'UNDICI-1'): the cached value read opts.path, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "u1_comp (cache 'UNDICI-1'): the cached value read opts.path, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "JavaScript re-expressed in Python."
+   },
+   {
+    "id": "UNDICI-2",
+    "project": "nodejs/undici",
+    "commit": "https://github.com/nodejs/undici/commit/26c42c259887",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "u2_comp (cache 'UNDICI-2'): the cached value read req.headers['authorization'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "JavaScript re-expressed. Fix: never store credential-bearing redirected responses."
+   },
+   {
+    "id": "AXIOS-1",
+    "project": "arthurfiorette/axios-cache-interceptor",
+    "commit": "https://github.com/arthurfiorette/axios-cache-interceptor/commit/6e2e8dc9c294",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "a1_comp (cache 'AXIOS-1'): the cached value read config.headers['Authorization'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed. The upstream's Vary header is modelled as the response reading that request header."
+   },
+   {
+    "id": "NUXT-1",
+    "project": "nuxt/nuxt",
+    "commit": "https://github.com/nuxt/nuxt/commit/3bde91439a0b",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "n1_comp (cache 'NUXT-1'): the cached value read opts.headers['Accept-Language'], opts.headers[*], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed."
+   },
+   {
+    "id": "NUXT-2",
+    "project": "nuxt/nuxt",
+    "commit": "https://github.com/nuxt/nuxt/commit/5d545d5443f1",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "n2_comp (cache 'NUXT-2'): the cached value read opts.body, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed."
+   },
+   {
+    "id": "DJANGO-1",
+    "project": "django/django",
+    "commit": "https://github.com/django/django/commit/6e365f8d01f2",
+    "verdict": "caught: C3, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "j1_comp (cache 'DJANGO-1'): the value is private (response sets a new session cookie) but the cache is shared. Do not cache it, or use a per-caller cache."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Before: the guard applied only to cookie-less requests; a request with an unrelated cookie was cached."
+   },
+   {
+    "id": "DJANGO-2",
+    "project": "django/django",
+    "commit": "https://github.com/django/django/commit/c0b7e5e4e454",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "j2_comp (cache 'DJANGO-2'): the cached value read req.headers['X-Mode'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "j2_comp (cache 'DJANGO-2'): the cached value read req.headers['X-Mode'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "j2_comp (cache 'DJANGO-2'): the cached value read req.headers['X-Mode'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "STRAPI-1",
+    "project": "strapi/strapi",
+    "commit": "https://github.com/strapi/strapi/commit/0c2aa6d5bcde",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "r1_comp (cache 'STRAPI-1'): the cached value read default_params['locale'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": true,
+    "notes": "JavaScript (React Query) re-expressed."
+   }
+  ]
+ },
+ "0.1-lenient (post hoc)": {
+  "summary": {
+   "caught": 21,
+   "caught_by_C1_single_call": 18,
+   "caught_C3_single_call": 1,
+   "caught_pair_only": 2,
+   "missed": 0,
+   "false_alarms_on_fix": 1,
+   "baseline_identity_rule": 9,
+   "baseline_all_arguments_rule": 3
+  },
+  "cases": [
+   {
+    "id": "LITELLM-1",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/16db51e2cfc2",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l1_comp (cache 'LITELLM-1'): the cached value read req.end_user_id, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Judgment: the answer belongs to the end user because LiteLLM forwards the end-user id."
+   },
+   {
+    "id": "LITELLM-2",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/214d299cccd3",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l2_comp (cache 'LITELLM-2'): the cached value read kwargs['quality'], kwargs['size'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "LITELLM-3",
+    "project": "BerriAI/litellm",
+    "commit": "https://github.com/BerriAI/litellm/commit/931d756ac284",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "l3_comp (cache 'LITELLM-3'): the cached value read kwargs['extra_body'][*], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DIRECTUS-1",
+    "project": "directus/directus",
+    "commit": "https://github.com/directus/directus/commit/7ba4efb97525",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "d1_comp (cache 'DIRECTUS-1'): the cached value read req.accountability.share, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DIRECTUS-2",
+    "project": "directus/directus",
+    "commit": "https://github.com/directus/directus/commit/9b82d1284836",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "d2_comp (cache 'DIRECTUS-2'): the cached value read req.query['token'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DJANGOCMS-1",
+    "project": "django-cms/django-cms",
+    "commit": "https://github.com/django-cms/django-cms/commit/450c700e3bea",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "c1_comp (cache 'DJANGOCMS-1'): the cached value read site.pk, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": true,
+    "notes": ""
+   },
+   {
+    "id": "DJANGOCMS-2",
+    "project": "django-cms/django-cms",
+    "commit": "https://github.com/django-cms/django-cms/commit/8758714b865f",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "c2_comp (cache 'DJANGOCMS-2'): the cached value read req.headers['X-Device'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-1",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/71d7e3e547ef",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "s1_comp (cache 'DISCOURSE-1'): the cached value read viewer.admin, viewer.id, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": true,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-2",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/5e9779d4cd41",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "s2_comp (cache 'DISCOURSE-2'): the cached value read req.cookies['translate'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "DISCOURSE-3",
+    "project": "discourse/discourse",
+    "commit": "https://github.com/discourse/discourse/commit/db632fd44482",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "s3_comp (cache 'DISCOURSE-3'): the cached value read req.headers['Referer'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "TANDOOR-1",
+    "project": "TandoorRecipes/recipes",
+    "commit": "https://github.com/TandoorRecipes/recipes/commit/1285f5009aa1",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "t1_comp (cache 'TANDOOR-1'): the cached value read req.space.pk, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "SPRINGAI-1",
+    "project": "spring-projects/spring-ai",
+    "commit": "https://github.com/spring-projects/spring-ai/commit/7b30b500943b",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "p1_comp (cache 'SPRINGAI-1'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "Java re-expressed in Python."
+   },
+   {
+    "id": "SPRINGAI-2",
+    "project": "spring-projects/spring-ai",
+    "commit": "https://github.com/spring-projects/spring-ai/commit/be5330988926",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "before_single": [
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.principal, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result.",
+     "p2_comp (cache 'SPRINGAI-2'): the cached value read req.system_prompt, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Java re-expressed in Python. After the fix the system prompt is no longer keyed, so a response that depends on it would be flagged; modelled as in the commit."
+   },
+   {
+    "id": "UNDICI-1",
+    "project": "nodejs/undici",
+    "commit": "https://github.com/nodejs/undici/commit/1f57375c4a69",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "u1_comp (cache 'UNDICI-1'): the cached value read opts.query, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "JavaScript re-expressed in Python."
+   },
+   {
+    "id": "UNDICI-2",
+    "project": "nodejs/undici",
+    "commit": "https://github.com/nodejs/undici/commit/26c42c259887",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "u2_comp (cache 'UNDICI-2'): the cached value read req.headers['authorization'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "JavaScript re-expressed. Fix: never store credential-bearing redirected responses."
+   },
+   {
+    "id": "AXIOS-1",
+    "project": "arthurfiorette/axios-cache-interceptor",
+    "commit": "https://github.com/arthurfiorette/axios-cache-interceptor/commit/6e2e8dc9c294",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "a1_comp (cache 'AXIOS-1'): the cached value read config.headers['Authorization'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed. The upstream's Vary header is modelled as the response reading that request header."
+   },
+   {
+    "id": "NUXT-1",
+    "project": "nuxt/nuxt",
+    "commit": "https://github.com/nuxt/nuxt/commit/3bde91439a0b",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "n1_comp (cache 'NUXT-1'): the cached value read opts.headers['Accept-Language'], opts.headers[*], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed."
+   },
+   {
+    "id": "NUXT-2",
+    "project": "nuxt/nuxt",
+    "commit": "https://github.com/nuxt/nuxt/commit/5d545d5443f1",
+    "verdict": "caught: C2, pair only",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": "TypeScript re-expressed."
+   },
+   {
+    "id": "DJANGO-1",
+    "project": "django/django",
+    "commit": "https://github.com/django/django/commit/6e365f8d01f2",
+    "verdict": "caught: C3, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "j1_comp (cache 'DJANGO-1'): the value is private (response sets a new session cookie) but the cache is shared. Do not cache it, or use a per-caller cache."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": true,
+    "baseline_all_arguments_rule": false,
+    "notes": "Before: the guard applied only to cookie-less requests; a request with an unrelated cookie was cached."
+   },
+   {
+    "id": "DJANGO-2",
+    "project": "django/django",
+    "commit": "https://github.com/django/django/commit/c0b7e5e4e454",
+    "verdict": "caught: C2, pair only",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": false,
+    "notes": ""
+   },
+   {
+    "id": "STRAPI-1",
+    "project": "strapi/strapi",
+    "commit": "https://github.com/strapi/strapi/commit/0c2aa6d5bcde",
+    "verdict": "caught: C1, single call",
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "before_single": [
+     "r1_comp (cache 'STRAPI-1'): the cached value read default_params['locale'], but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "after_messages": [],
+    "baseline_identity_rule": false,
+    "baseline_all_arguments_rule": true,
+    "notes": "JavaScript (React Query) re-expressed."
+   }
+  ]
+ },
+ "baselines": {
+  "identity_rule": {
+   "caught": 9,
+   "false_alarms_on_fix": 6
+  },
+  "all_arguments_rule": {
+   "caught": 3,
+   "false_alarms_on_fix": 0
+  },
+  "either_rule": {
+   "caught": 10,
+   "false_alarms_on_fix": 6
+  }
+ }
+}
