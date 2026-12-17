@@ -26,10 +26,31 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.3).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.4).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and Reasoned Freshness.
+
+## New in 0.4: over-keying (cost) and a pytest plugin
+
+The leak check above finds keys that **leave out** an input that matters. Version 0.4 adds the
+mirror image: keys that **include** an input that never changes the result. Those inputs split the
+cache into entries that always hold the same value, so the cache misses where it should hit, which
+wastes compute and, for LLM caches, money. Turn it on with `kv.configure(overkeying=True)` and read
+the findings from `kv.over_keys()`. Over-keying is advisory, never raises, and reports a *candidate
+to review*, not a safe deletion: it is an observation across the values tested, and the leak check
+still guards the other direction, so acting on a cost finding cannot silently create a leak.
+
+A **pytest plugin** runs both checks as part of your normal test suite:
+
+```bash
+pip install git+https://github.com/KeerthikumarSampathkumar/keyed-values
+pytest --keyed-values=strict              # a leaking key fails the test, with the witness pair
+pytest --keyed-values=strict --keyed-values-cost   # also print the over-keying cost report
+```
+
+Any test that exercises a `@kv.cached` function is checked. Drop the included
+`.github/workflows/keyed-values.yml` into a repository to run it on every pull request.
 
 ## Try it in 2 minutes
 

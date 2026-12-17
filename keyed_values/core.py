@@ -77,15 +77,37 @@ class PrivateError(Violation):
 
 
 _config = {"mode": "strict", "identity_fields": (".id", ".pk", "['id']", "['pk']"),
-           "verify_compute": True, "runtime_consistency": True, "synthesize": True}
+           "verify_compute": True, "runtime_consistency": True, "synthesize": True,
+           "overkeying": False}
 _violations: list = []
+_overkeys: list = []
 _lock = threading.Lock()
 
 
+@dataclass
+class OverKey:
+    """An advisory finding (not a leak): an input that is part of the cache key but, across every
+    value tested, never changed the result. Keeping it in the key fragments the cache and lowers
+    the hit rate for no benefit. This is an empirical observation over the values tested, not a
+    proof, so it is a candidate to review before removing, never an automatic deletion. Dropping a
+    truly-irrelevant input only merges entries that would have held the same value; the under-keying
+    check guards the other direction, so an efficiency fix cannot silently create a leak."""
+    where: str
+    path: str
+    tested: tuple          # the alternative values tried, all of which changed the key
+    result: str            # fingerprint of the (unchanged) result
+
+    def __str__(self):
+        shown = ", ".join(repr(t) for t in self.tested[:3])
+        return (f"{self.where}: the key includes {self.path}, but changing it "
+                f"({shown}) never changed the result. It fragments the cache without affecting "
+                f"the value. Consider dropping it from the key to raise the hit rate.")
+
+
 def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
-              runtime_consistency=None, synthesize=None):
+              runtime_consistency=None, synthesize=None, overkeying=None):
     for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
-                      ("synthesize", synthesize)):
+                      ("synthesize", synthesize), ("overkeying", overkeying)):
         if val is not None:
             _config[name] = bool(val)
     if mode is not None:
@@ -100,8 +122,15 @@ def violations():
     return list(_violations)
 
 
+def over_keys():
+    """Advisory over-keying findings collected when overkeying=True. Separate from violations():
+    these are cost/efficiency candidates, not correctness errors, and never raise."""
+    return list(_overkeys)
+
+
 def clear_violations():
     _violations.clear()
+    _overkeys.clear()
 
 
 def _report(err: Violation):
@@ -605,6 +634,47 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
                     f"include it. Callers that differ only in this would share one entry"
                     f"{' (' + detail + ')' if detail else ''}. Add it "
                     f"to the key, or list it in ignore= if it cannot change the result."))
+
+            # Over-keying (advisory, never raises): an input that reaches the key but, across every
+            # value tested, never changes the result. It fragments the cache for no benefit. Mirror
+            # image of the coverage check: there we look for a changed result the key missed; here we
+            # look for a changed key the result ignored. Only inputs that genuinely reach the key
+            # (key_used) and are not already flagged as under-keyed are considered.
+            if _config["overkeying"] and _config["verify_compute"]:
+                comp_fp_ok = _fp(value)
+                for p in sorted(key_used):
+                    if p in missing:
+                        continue
+                    v = key_rec.values.get(p, comp_rec.values.get(p))
+                    # genuinely different values of this input: the opposite, falsy siblings, and the
+                    # real other values it took on earlier calls. (A marked copy is excluded: it is
+                    # the same value, so it proves nothing about whether the input matters.)
+                    alts, tried = [], []
+                    for a in [_opposite(v)] + _falsy_siblings(p, v) + list(seen.get(p, ())):
+                        if a is _NOPE or _fp(a) == _fp(v) or any(_fp(a) == _fp(b) for b in alts):
+                            continue
+                        alts.append(a)
+                    changed_result = False
+                    for a in alts:
+                        # only count a value that actually changes the key (so we test the key's effect)
+                        if _run_cf(key, args, kwargs, names, {p: a}, encode_key) == ("ok", k):
+                            continue
+                        res = _run_cf(fn, args, kwargs, names, {p: a}, _fp)
+                        if res[0] != "ok":
+                            continue                # inconclusive: the function rejects this value
+                        tried.append(a)
+                        if res[1] != comp_fp_ok:
+                            changed_result = True
+                            break
+                    if tried and not changed_result:
+                        with _lock:
+                            prior = next((o for o in _overkeys if o.where == where and o.path == p), None)
+                            if prior is None:
+                                _overkeys.append(OverKey(where, p, tuple(tried), comp_fp_ok))
+                            else:                   # merge values tried across calls into one finding
+                                merged = list(prior.tested) + [a for a in tried
+                                                               if _fp(a) not in [_fp(b) for b in prior.tested]]
+                                prior.tested = tuple(merged)
 
             # C2, synthesised: swap falsy inputs (missing, None, "", 0, False) for one another;
             # same key but a different result means two callers would collide
