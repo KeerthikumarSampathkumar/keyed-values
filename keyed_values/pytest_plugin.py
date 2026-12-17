@@ -43,6 +43,7 @@ def pytest_configure(config):
         # Collect in 'warn' internally so findings never raise mid-test; the plugin
         # decides pass/fail at teardown, giving a clean pytest failure message.
         kv.configure(mode="warn", overkeying=config.getoption("keyed_values_cost"))
+        kv.clear_inventory()        # start a fresh inventory for this run
 
 
 @pytest.hookimpl(wrapper=True)
@@ -102,6 +103,11 @@ def _write_report(path, leaks, overs):
                   "cache hit rate and lowers cost. Review before removing.",
                   ""]
         lines += [f"- {o}" for o in overs] + [""]
+    inv = kv.inventory()
+    if inv:
+        lines += [f"### Cache inventory ({len(inv)})",
+                  "Every cache exercised by the tests, and what each key covers.",
+                  "", kv.inventory_markdown(), ""]
     lines.append("<sub>Reported by [Keyed Values](https://github.com/KeerthikumarSampathkumar/keyed-values).</sub>")
     with open(path, "w") as f:
         f.write("\n".join(lines) + "\n")

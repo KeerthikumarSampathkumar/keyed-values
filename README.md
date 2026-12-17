@@ -71,6 +71,19 @@ In production (`mode="off"`) it is exactly `functools.lru_cache` — same cache,
 and `cache_info`. `Cache.efficiency()` reports how many stored entries are redundant, so you can
 put a number on the saving.
 
+### Cache inventory
+
+After a test run, `kv.inventory()` (or `kv.inventory_markdown()` for a table) lists every cache the
+tests exercised: the function, what its key is built from, what its result depends on, and whether
+the two agree. It's a quick map of where caching happens and where a key is missing or carrying a
+useless input. The CI workflow includes this table in the pull-request comment.
+
+| Function | Cache | Key built from | Result depends on | Status |
+| --- | --- | --- | --- | --- |
+| `orders` | cache | req['path'] | req['path'], user | LEAK: missing user |
+| `price` | cache | sku, cur, trace | sku, cur | over-keyed: trace |
+| `docs` | cache | path | path | ok |
+
 ## Try it in 2 minutes
 
 You need Python 3.9 or newer. Nothing is sent anywhere: no account, API key or internet service is

@@ -81,7 +81,36 @@ _config = {"mode": "strict", "identity_fields": (".id", ".pk", "['id']", "['pk']
            "overkeying": False}
 _violations: list = []
 _overkeys: list = []
+_inventory: dict = {}
 _lock = threading.Lock()
+
+
+@dataclass
+class InventoryEntry:
+    """One row of the cache inventory: a cached function, the cache it uses, what its key is built
+    from, what its result depends on, and where those two disagree. Built from the reads the engine
+    already records, accumulated across every call seen while checking was on."""
+    function: str
+    cache: str
+    key_inputs: tuple        # what the key is built from
+    result_inputs: tuple     # what the cached result actually read
+    uncovered: tuple         # result inputs missing from the key (a leak)
+    over_keyed: tuple        # key inputs that never changed the result (cost)
+    calls: int
+
+    @property
+    def status(self):
+        if self.uncovered:
+            return "leak"
+        if self.over_keyed:
+            return "over-keyed"
+        return "ok"
+
+    def __str__(self):
+        return (f"{self.function} [cache {self.cache!r}] status={self.status}: "
+                f"key={list(self.key_inputs)} result-depends-on={list(self.result_inputs)}"
+                + (f" MISSING={list(self.uncovered)}" if self.uncovered else "")
+                + (f" OVER-KEYED={list(self.over_keyed)}" if self.over_keyed else ""))
 
 
 @dataclass
@@ -126,6 +155,37 @@ def over_keys():
     """Advisory over-keying findings collected when overkeying=True. Separate from violations():
     these are cost/efficiency candidates, not correctness errors, and never raise."""
     return list(_overkeys)
+
+
+def inventory():
+    """The cache inventory: one InventoryEntry per cached function seen while checking was on.
+    Accumulates across calls and tests, so it is NOT cleared by clear_violations(); use
+    clear_inventory() to reset it."""
+    return list(_inventory.values())
+
+
+def inventory_markdown():
+    """The inventory as a Markdown table, for a report or a PR comment."""
+    rows = inventory()
+    if not rows:
+        return "No instrumented caches were exercised."
+    out = ["| Function | Cache | Key built from | Result depends on | Status |",
+           "| --- | --- | --- | --- | --- |"]
+    icon = {"leak": "leak", "over-keyed": "over-keyed", "ok": "ok"}
+    for e in sorted(rows, key=lambda r: (r.status != "leak", r.function)):
+        key = ", ".join(e.key_inputs) or "-"
+        res = ", ".join(e.result_inputs) or "-"
+        note = e.status
+        if e.uncovered:
+            note = "LEAK: missing " + ", ".join(e.uncovered)
+        elif e.over_keyed:
+            note = "over-keyed: " + ", ".join(e.over_keyed)
+        out.append(f"| `{e.function}` | {e.cache} | {key} | {res} | {note} |")
+    return "\n".join(out)
+
+
+def clear_inventory():
+    _inventory.clear()
 
 
 def clear_violations():
@@ -651,6 +711,7 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
             # image of the coverage check: there we look for a changed result the key missed; here we
             # look for a changed key the result ignored. Only inputs that genuinely reach the key
             # (key_used) and are not already flagged as under-keyed are considered.
+            overkeyed_here = []
             if _config["overkeying"] and _config["verify_compute"]:
                 comp_fp_ok = _fp(value)
                 for p in sorted(key_used):
@@ -678,6 +739,7 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
                             changed_result = True
                             break
                     if tried and not changed_result:
+                        overkeyed_here.append(p)
                         with _lock:
                             prior = next((o for o in _overkeys if o.where == where and o.path == p), None)
                             if prior is None:
@@ -686,6 +748,24 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
                                 merged = list(prior.tested) + [a for a in tried
                                                                if _fp(a) not in [_fp(b) for b in prior.tested]]
                                 prior.tested = tuple(merged)
+
+            # Cache inventory: accumulate what this function's key covers and what its result reads.
+            inv_key = (fn.__qualname__, store.name)
+            key_inputs = set(key_rec.reads) | set(key_rec.whole)
+            with _lock:
+                prev = _inventory.get(inv_key)
+                if prev is None:
+                    _inventory[inv_key] = InventoryEntry(
+                        fn.__qualname__, store.name, tuple(sorted(key_inputs)),
+                        tuple(sorted(deps)), tuple(sorted(missing)), tuple(sorted(set(overkeyed_here))), 1)
+                else:
+                    _inventory[inv_key] = InventoryEntry(
+                        fn.__qualname__, store.name,
+                        tuple(sorted(set(prev.key_inputs) | key_inputs)),
+                        tuple(sorted(set(prev.result_inputs) | set(deps))),
+                        tuple(sorted(set(prev.uncovered) | set(missing))),
+                        tuple(sorted(set(prev.over_keyed) | set(overkeyed_here))),
+                        prev.calls + 1)
 
             # C2, synthesised: swap falsy inputs (missing, None, "", 0, False) for one another;
             # same key but a different result means two callers would collide
