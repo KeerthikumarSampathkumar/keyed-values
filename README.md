@@ -1,97 +1,161 @@
-# Reasoned Absence
+# Keyed Values
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25051098.svg)](https://doi.org/10.5281/zenodo.25051098)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232784.svg)](https://doi.org/10.5281/zenodo.25232784)
 
-**Null values that say why they are missing, and a checker that makes sure every reason is handled.**
+**A cached value must not depend on anything its cache key leaves out.**
 
-Null pointer exceptions happen because one value, `null`, stands for many different situations
-(not found, not loaded yet, not applicable, hidden, failed...) and carries no explanation.
-Reasoned Absence replaces it with absence that carries a **reason** and an **origin**, and a
-checker that refuses any program that could use an absent value without a handler for its reason.
+When a cache key forgets an input the cached result depends on (the user, the tenant, a role,
+a header, a query parameter, a system prompt), one caller is served another caller's result.
+That is how Steam showed users each other's account pages in 2015, and how LLM gateways leaked
+answers between users in 2026. Keyed Values records what a cached function actually reads and
+checks it against what the key covers.
+
+```python
+import keyed_values as kv
+
+@kv.cached(key=lambda req: req.path)
+def dashboard(req):
+    return render(orders_for(req.user))
+```
+
+In a test, the first call fails with:
 
 ```
-policy for getProfile {
-  NotFound      -> fail "404: user not found"
-  Unavailable   -> propagate
-  NotApplicable -> default "(none)"
-}
+CoverageError: dashboard (cache 'cache'): the cached value read req.user.id, but the key does
+not include it. Callers that differ only in this would share one entry. Add it to the key, or
+list it in ignore= if it cannot change the result.
 ```
 
-Instead of `NullPointerException at handle:1: 'c' is null`, you get
-`App.db was never set during Startup [absent(Pending) from new App at main:0]`.
+> **Status: research prototype (0.3).** Python run-time library, tests, randomised soundness
+> test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
+> sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
+> [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and Reasoned Freshness.
 
-> **Status: research prototype.** This repository contains a model-language prototype and its
-> test results, plus a first TypeScript library in [`typescript/`](typescript/README.md). Neither is
-> ready for production use yet.
+## Try it in 2 minutes
 
-## Read first
+You need Python 3.9 or newer. Nothing is sent anywhere: no account, API key or internet service is
+involved, and the check runs inside your own tests.
 
-- [Concept note](docs/CONCEPT_NOTE.md): the idea, prior work, results and limitations
-- [Results](RESULTS.md): full figures from the experiments
+```bash
+pip install git+https://github.com/KeerthikumarSampathkumar/keyed-values
+```
+
+Then download `examples/quickstart.py` from this repository and run `python quickstart.py`. It shows
+an online shop that keyed its order pages on the address only, and the problem Keyed Values reports:
+
+```
+PROBLEM: order_page (cache 'cache'): the cached value read req.user.id, but the key does not
+include it. Callers that differ only in this would share one entry (req.user.id = 1 and 7920 give
+the same key but different results). Add it to the key, or list it in ignore= if it cannot change
+the result.
+```
+
+### Using it on your own code
+
+1. Put `@kv.cached(key=...)` on the function whose result you cache, with the same key your cache
+   uses today.
+2. Pass the request (or whatever the function reads) as an argument, so Keyed Values can see what
+   the function uses.
+3. Run your existing tests with `kv.configure(mode="strict")`. Every gap stops the test and shows two
+   values that would share one cache entry. In production, use `mode="off"`: nothing is checked and
+   nothing is slowed down.
+
+Everything the function reads from its arguments is tracked automatically. Inputs that never change the result can be
+listed in `ignore=`, and results that must never go into a shared cache can be marked with
+`kv.mark_private()`.
+
+## Three checks
+
+| Check | Catches | Needs |
+| --- | --- | --- |
+| **C1 coverage** | the cached value read an input the key does not cover | one ordinary call |
+| **C2 consistency** | two calls with the same key read different values (lossy keys, e.g. a missing and an empty header encoded alike) | two calls |
+| **C3 private** | a result marked private (e.g. it sets a session cookie) stored in a shared cache | one call |
+
+Modes: `strict` (raise, for tests), `warn` (record), `off` (production; plain memo cache).
 
 ## Results at a glance
 
 | Test | Result |
 | --- | --- |
-| 19 example programs × 72 scenarios | All verdicts as expected; 0 unhandled absences in accepted programs |
-| 50,000 randomly generated programs | 0 unhandled absences in 81,312 runs of accepted programs |
-| Security tests | 23 of 23 pass |
-| TypeScript: 15,000 generated programs | 0 misbehaviours in 15,984 runs of accepted programs |
-| 13 real bugs from Hono, Excalidraw, Mermaid | TypeScript strict 0; Reasoned Absence 0.3: 4, 3 of them missed by all other tools; 0.4: 6 (designed from these bugs) ([details](evaluation/real-bugs/RESULTS.md)) |
-| 14 fresh bugs from tRPC, TanStack Query, NestJS, tldraw, Zod (pre-registered) | TypeScript strict 0; strictest 2; typescript-eslint 1; Reasoned Absence 0.4: 4, 3 of them missed by all other tools ([details](evaluation/fresh-bugs/RESULTS.md)) |
-| TypeScript: 19 example programs | Same accept/reject verdicts as the prototype (P06 at run time, P11 by lint rule: see results) |
+| Unit tests | 31/31 |
+| **10 new real bugs, third set** (Superset, Mastodon, Outline, Ghost, n8n), chosen after 0.3 was frozen | **10/10 caught, 9 from one call**; 1 false alarm on the 10 fixes; best pattern rule 2/10. Passes the pre-written bar |
+| 10,000 random programs, injective and lossy keys | 0 leaks unflagged with the full library; C1 flags 6,213 of 6,245 leaky programs on their first call |
+| Planted bugs in the checker | all three detected |
+| **14 held-out real bugs** (Discourse, Directus, Django, undici, axios-cache-interceptor, Wagtail, Nuxt) | **14/14 caught, 12 from one ordinary call**; 1 false alarm on the 14 fixes; best pattern rule 5/14 |
+| 21 design-set real bugs (LiteLLM, Spring AI, Directus, Django, django-cms, Discourse, Tandoor, undici, axios-cache-interceptor, Nuxt, Strapi) | 21/21 caught from one call; false alarms on fixes down from 7 (0.1) to 2 |
+
+0.3 alarms come with a witness: two values that give the same key but different results. On all
+45 bugs, 0.3 catches 45 (42 from one call) with 2 false alarms on the fixed versions; the better
+pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.md) and, for 0.2,
+[RESULTS_v02.md](evaluation/real-bugs/RESULTS_v02.md).
+
+## Changes in 0.3
+
+- **Witness rule.** A coverage alarm is raised only when the library finds two values that give
+  the same key but different results, and the message shows them. An input that no changed value
+  can test is still reported, on the conservative side.
+- **Values tried.** A marked copy, the opposite truthiness, the "nothing-like" values, and values
+  seen on earlier calls. This removes 0.2's false alarms on keys that reduce an input to yes/no.
+
+## Changes in 0.2
+
+- **Coverage by counterfactual re-run.** A key read counts as covering an input only if
+  changing that input changes the key. This replaces 0.1's rule that the value must appear in
+  the key text, and removes the false alarms on keys that hash or transform a part.
+- **Missing versus empty from one call.** The library swaps missing, None, "", 0 and False for
+  each other. If the key stays the same but the result changes, that is a consistency error.
+- **Plain arguments.** Plain arguments are now recorded; this fixes a 0.1 bug where they were
+  silently skipped. They raise an alarm only if changing them changes the result.
+- **New switches.** `configure(verify_compute=, runtime_consistency=, synthesize=)` turns the
+  extra re-runs off.
+- **Re-run cost.** The re-runs happen only in `strict` and `warn` modes (tests), never in
+  `off`. The cached function and key function must therefore be safe to call again without side
+  effects.
 
 ## Repository layout
 
 | Path | Contents |
 | --- | --- |
-| `ra/ir.py` | Model language and the standard absence reasons |
-| `ra/verifier.py` | The checker: forward dataflow analysis with implementation limits |
-| `ra/runtime.py` | Interpreters for ordinary null semantics and Reasoned Absence semantics |
-| `ra/policy.py` | Boundary policy validation (policies are data, never code) |
-| `ra/cert.py` | Untrusted certificates and threshold-signed checker releases |
-| `examples/corpus.py` | 19 example programs and 72 scenarios |
-| `tests/` | Corpus run, randomised soundness test, security tests |
-| `results/` | JSON output of the last run |
-| `docs/CONCEPT_NOTE.md` | Concept note |
-| `evaluation/real-bugs/` | Phase 3: 13 real bugs, method, results |
-| `evaluation/fresh-bugs/` | Pre-registered study of version 0.4 on 14 fresh bugs: protocol, candidate log, results |
-| `typescript/` | TypeScript library, its tests and randomised soundness test ([README](typescript/README.md)) |
+| `keyed_values/core.py` | The library (0.3, frozen) |
+| `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
+| `tests/test_core.py` | Unit tests |
+| `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
+| `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
+| `results/` | JSON output |
+| `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
+| `VERIFICATION.md` | Every factual claim re-checked against primary sources |
 
-## Running the tests
+## Running
 
-Requires Python 3.10 or later and the `cryptography` package (`pip install cryptography`).
+Python 3.10+, no dependencies.
 
 ```
-python3 tests/run_corpus.py
-python3 tests/fuzz_soundness.py 50000
-python3 tests/fuzz_soundness.py --weakened
-python3 tests/security_tests.py
+python3 tests/test_core.py
+python3 tests/fuzz_soundness.py 10000
+python3 tests/fuzz_soundness.py 10000 --weakened
+python3 evaluation/real-bugs/evaluate_v03.py    # 0.3 vs 0.2 on all three bug sets, with the pass bar
+python3 evaluation/real-bugs/evaluate_v02.py    # 0.1, 0.1-lenient and 0.2 on the first two sets
+python3 evaluation/real-bugs/evaluate.py        # the original 0.1 scorer
 ```
 
-`--weakened` plants a bug in the checker to confirm the randomised test can detect violations.
+## Limits
 
-## Feedback wanted
+A run-time check sees only code your tests run; inputs must be read through tracked objects
+(`kv.track`, `kv.source`/`kv.read`, or automatically for function arguments); the evaluation
+re-expresses code from four languages in Python and was done by the author; re-runs require the
+cached function and key to be free of side effects. Next: witness search on covered inputs too (TS-09), an
+independent conversion of a sample of cases, framework adapters, and a static checker.
 
-The most useful feedback right now:
+## License and author
 
-1. Prior work this overlaps with that is not cited in the concept note.
-2. Real bugs in your own projects that this would, or would not, have caught.
-3. Problems with the soundness argument or the security model.
+Apache 2.0. Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
+([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)). Developed with the
+assistance of Claude (Anthropic).
 
-Please open an issue, or email the author. See [CONTRIBUTING.md](CONTRIBUTING.md).
+## How to cite
 
-## Citing
+Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
+(Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232784
 
-Sampathkumar, K. (2026). *Reasoned Absence: null values that carry a reason and an origin* (Version 0.4.0). Zenodo. https://doi.org/10.5281/zenodo.25051098
-
-See also [CITATION.cff](CITATION.cff), or use the "Cite this repository" button on GitHub.
-
-## License
-
-Code: [Apache License 2.0](LICENSE). Concept note and documentation:
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
-Author: Keerthikumar Sampathkumar, Independent Researcher, Chengalpattu, India
-([ORCID 0009-0005-5615-015X](https://orcid.org/0009-0005-5615-015X)).
-Developed with the assistance of Claude (Anthropic); see the concept note's acknowledgements.
+Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098
