@@ -1,0 +1,21 @@
+# Runs the Keyed Values cache-key checks on every pull request.
+# A test whose cache key leaks (one caller could get another's data) fails the build.
+# Over-keying findings (cache inputs that never change the result) are printed as a cost report.
+name: keyed-values
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  cache-key-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+          pip install pytest
+      - name: Run cache-key checks
+        run: pytest ci_tests/ --keyed-values=strict --keyed-values-cost
