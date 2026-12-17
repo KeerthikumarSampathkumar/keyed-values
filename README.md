@@ -29,7 +29,7 @@ list it in ignore= if it cannot change the result.
 > **Status: research prototype (0.4).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
-> [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and Reasoned Freshness.
+> [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
 
 ## New in 0.4: over-keying (cost) and a pytest plugin
 
@@ -211,4 +211,5 @@ assistance of Claude (Anthropic).
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
 (Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232784
 
-Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098
+Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
+Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
