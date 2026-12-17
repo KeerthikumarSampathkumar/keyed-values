@@ -1,0 +1,18 @@
+name: unpack
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o keyed-values-v0.4.1-update.zip -d .
+          rm -f keyed-values-v0.4.1-update.zip
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Keyed Values v0.4.1: cache inventory" || echo "nothing to commit"
+          git push
