@@ -444,6 +444,17 @@ class Cache:
     def __len__(self):
         return len(self._store)
 
+    def efficiency(self):
+        """How much of the cache is redundant: (entries, distinct_values, redundant_fraction).
+        When several keys hold the same value, those extra entries are wasted - usually a sign
+        the key includes an input that does not change the result. redundant_fraction is the
+        share of entries that could be collapsed (0.0 = none wasted, 0.5 = half are duplicates)."""
+        entries = len(self._store)
+        if entries == 0:
+            return (0, 0, 0.0)
+        distinct = len({_fp(e.value) for e in self._store.values()})
+        return (entries, distinct, 1.0 - distinct / entries)
+
 
 _NOPE = object()
 _MARK = "\u2063kv"

@@ -50,7 +50,26 @@ pytest --keyed-values=strict --keyed-values-cost   # also print the over-keying 
 ```
 
 Any test that exercises a `@kv.cached` function is checked. Drop the included
-`.github/workflows/keyed-values.yml` into a repository to run it on every pull request.
+`.github/workflows/keyed-values.yml` into a repository to run it on every pull request; it
+posts the findings as a comment on the PR.
+
+### Drop-in adapter for `functools.lru_cache`
+
+You don't have to rewrite your caches to check them. Swap the import:
+
+```python
+from keyed_values.adapters import lru_cache   # instead of functools.lru_cache
+
+@lru_cache(maxsize=256)
+def price(sku, currency):
+    return look_up(sku, currency)
+```
+
+In tests this checks that the function reads nothing outside its arguments (a hidden read of the
+current user or tenant is a leak) and flags arguments that never change the result (over-keying).
+In production (`mode="off"`) it is exactly `functools.lru_cache` — same cache, speed, `cache_clear`
+and `cache_info`. `Cache.efficiency()` reports how many stored entries are redundant, so you can
+put a number on the saving.
 
 ## Try it in 2 minutes
 

@@ -20,4 +20,4 @@ DOI = "https://doi.org/10.5281/zenodo.25232784"
 keyed_values = "keyed_values.pytest_plugin"
 
 [tool.setuptools]
-packages = ["keyed_values"]
+packages = ["keyed_values", "keyed_values.adapters"]

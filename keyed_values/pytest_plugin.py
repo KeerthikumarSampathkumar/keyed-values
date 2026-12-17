@@ -27,6 +27,10 @@ def pytest_addoption(parser):
     group.addoption(
         "--keyed-values-cost", action="store_true", dest="keyed_values_cost", default=False,
         help="Also report over-keying: cache-key inputs that never change the result.")
+    group.addoption(
+        "--keyed-values-report", action="store", dest="keyed_values_report", default=None,
+        metavar="FILE",
+        help="Write a Markdown summary of the findings to FILE (for posting as a PR comment).")
 
 
 def pytest_configure(config):
@@ -34,6 +38,7 @@ def pytest_configure(config):
     config._kv_enabled = mode != "off"
     config._kv_strict = mode == "strict"
     config._kv_overs = []
+    config._kv_leaks = []
     if config._kv_enabled:
         # Collect in 'warn' internally so findings never raise mid-test; the plugin
         # decides pass/fail at teardown, giving a clean pytest failure message.
@@ -54,6 +59,9 @@ def pytest_runtest_call(item):
         for o in kv.over_keys():                 # stash before the next test clears them
             if str(o) not in {str(x) for x in config._kv_overs}:
                 config._kv_overs.append(o)
+        for v in kv.violations():
+            if str(v) not in {str(x) for x in config._kv_leaks}:
+                config._kv_leaks.append(v)
     leaks = kv.violations()
     if leaks and config._kv_strict:
         lines = "\n".join("  - " + str(v) for v in leaks)
@@ -65,6 +73,7 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
     if not getattr(config, "_kv_enabled", False):
         return
     overs = getattr(config, "_kv_overs", [])
+    leaks = getattr(config, "_kv_leaks", [])
     if overs:
         terminalreporter.section("Keyed Values: over-keying (cost)")
         terminalreporter.write_line(
@@ -72,3 +81,27 @@ def pytest_terminal_summary(terminalreporter, exitstatus, config):
             "Dropping them would raise the cache hit rate. Review before removing.")
         for o in overs:
             terminalreporter.write_line("  - " + str(o))
+
+    path = config.getoption("keyed_values_report")
+    if path:
+        _write_report(path, leaks, overs)
+
+
+def _write_report(path, leaks, overs):
+    lines = ["## Keyed Values cache-key report", ""]
+    if not leaks and not overs:
+        lines.append("No cache-key leaks or over-keying found in the checked tests. :white_check_mark:")
+    if leaks:
+        lines += [f"### Cache-key leaks ({len(leaks)}) :rotating_light:",
+                  "One caller could be served another's cached result. Add the missing input to the key.",
+                  ""]
+        lines += [f"- {v}" for v in leaks] + [""]
+    if overs:
+        lines += [f"### Over-keying - cost ({len(overs)}) :moneybag:",
+                  "These inputs never changed the result in the values tested. Dropping them raises the "
+                  "cache hit rate and lowers cost. Review before removing.",
+                  ""]
+        lines += [f"- {o}" for o in overs] + [""]
+    lines.append("<sub>Reported by [Keyed Values](https://github.com/KeerthikumarSampathkumar/keyed-values).</sub>")
+    with open(path, "w") as f:
+        f.write("\n".join(lines) + "\n")
