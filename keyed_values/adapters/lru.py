@@ -40,7 +40,10 @@ def lru_cache(maxsize=128, typed=False):
                 return real(*args, **kwargs)
             return checked(*args, **kwargs)
 
-        wrapper.cache_clear = real.cache_clear
+        def _clear():
+            real.cache_clear()
+            checked.cache.clear()
+        wrapper.cache_clear = _clear
         wrapper.cache_info = real.cache_info
         wrapper.__wrapped__ = fn
         return wrapper
