@@ -11,3 +11,7 @@
 ### Changed
 - Version labels are consistent at 0.4.2 (package, library docstring, README).
 - README: the Python requirement now matches `pyproject.toml` (3.9+).
+
+## Unreleased
+- Adapter docstring: corrected what is detected (plain globals are not seen) and documented
+  the differences between test modes and `off` mode (cache_info, maxsize, unhashable arguments).
