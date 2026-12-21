@@ -182,7 +182,7 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 ## Running
 
-Python 3.10+, no dependencies.
+Python 3.9+, no dependencies.
 
 ```
 python3 tests/test_core.py
