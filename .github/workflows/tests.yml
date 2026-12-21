@@ -20,5 +20,5 @@ jobs:
           pip install pytest
       - name: Run script-style adapter tests
         run: python tests/test_adapters.py
-      - name: Run regression test
-        run: pytest tests/test_adapter_cache_clear.py
+      - name: Run regression tests
+        run: pytest tests/test_adapter_cache_clear.py tests/test_warn_private.py
