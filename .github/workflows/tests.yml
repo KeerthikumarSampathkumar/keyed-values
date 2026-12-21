@@ -1,4 +1,4 @@
-# Runs the unit tests in tests/ on every push and pull request.
+# Runs the adapter tests (a plain script) and the pytest regression test on every push and pull request.
 name: tests
 on:
   push:
@@ -18,5 +18,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
           pip install pytest
-      - name: Run tests
-        run: pytest tests/
+      - name: Run script-style adapter tests
+        run: python tests/test_adapters.py
+      - name: Run regression test
+        run: pytest tests/test_adapter_cache_clear.py
