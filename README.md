@@ -210,7 +210,10 @@ python3 evaluation/real-bugs/evaluate.py        # the original 0.1 scorer
 A run-time check sees only code your tests run; inputs must be read through tracked objects
 (`kv.track`, `kv.source`/`kv.read`, or automatically for function arguments); the evaluation
 re-expresses code from four languages in Python and was done by the author; re-runs require the
-cached function and key to be free of side effects. Next: witness search on covered inputs too (TS-09), an
+cached function and key to be free of side effects. 
+Concurrent calls that miss the same key at the same moment may each compute the value, as with
+`functools.lru_cache`; the library's lock protects its own records, not the cached computation.
+Next: witness search on covered inputs too (TS-09), an
 independent conversion of a sample of cases, framework adapters, and a static checker.
 
 ## License and author
