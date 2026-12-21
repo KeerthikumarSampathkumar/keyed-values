@@ -1,8 +1,8 @@
 {
   "upload_type": "software",
   "title": "Keyed Values: checking that cache keys cover what cached values depend on",
-  "version": "0.3.0",
-  "description": "<p>Keyed Values is a Python run-time library and research prototype that checks, during ordinary tests, that a cached value does not depend on anything its cache key leaves out (the user, tenant, role, header, query parameter or system prompt). A key that misses such an input serves one caller's result to another, a bug class behind recent cross-user leaks in LLM semantic caches and web frameworks (CWE-524).</p><p>Release 0.3.0 contains the library, unit tests, a randomised soundness test with planted checker bugs, and an evaluation on 45 real, already-fixed cache-key bugs from 17 open-source projects in three sets, each later set chosen by a written rule after the library was frozen. On the newest set (10 bugs from 5 projects not used before), 0.3 caught 10 of 10, 9 from one ordinary call, with 1 false alarm on the 10 fixes; the best pattern rule caught 2. Every alarm shows two values that give the same key but different results. A record verifying every factual claim against primary sources is included.</p><p>Developed with the assistance of Claude (Anthropic).</p>",
+  "version": "0.4.2",
+  "description": "<p>Keyed Values is a Python run-time library and research prototype that checks, during ordinary tests, that a cached value does not depend on anything its cache key leaves out (the user, tenant, role, header, query parameter or system prompt). A key that misses such an input serves one caller's result to another, a bug class behind recent cross-user leaks in LLM semantic caches and web frameworks (CWE-524).</p><p>Release 0.4.2 contains the library, unit tests, a randomised soundness test with planted checker bugs, and the 0.4 additions: an over-keying (cost) check, a pytest plugin, a drop-in functools.lru_cache adapter and a cache inventory. This release fixes cache_clear() in the adapter in strict and warn modes. The evaluation figures are from 0.3: on 45 real, already-fixed cache-key bugs from 17 open-source projects in three sets, each later set chosen by a written rule after the library was frozen, 0.3 caught 45, 42 from one ordinary call, with 2 false alarms on the fixed versions. Every alarm shows two values that give the same key but different results. A record verifying every factual claim against primary sources is included.</p><p>Developed with the assistance of Claude (Anthropic).</p>",
   "creators": [
     {
       "name": "Sampathkumar, Keerthikumar",
@@ -12,7 +12,16 @@
   ],
   "license": "Apache-2.0",
   "access_right": "open",
-  "keywords": ["caching", "cache key", "data leakage", "multi-tenancy", "LLM semantic cache", "dynamic analysis", "CWE-524", "software testing"],
+  "keywords": [
+    "caching",
+    "cache key",
+    "data leakage",
+    "multi-tenancy",
+    "LLM semantic cache",
+    "dynamic analysis",
+    "CWE-524",
+    "software testing"
+  ],
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.25051098",
