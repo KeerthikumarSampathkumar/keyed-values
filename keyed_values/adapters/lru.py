@@ -7,12 +7,21 @@
         return look_up(sku, currency)
 
 functools.lru_cache keys on the function's arguments. So Keyed Values checks, during tests:
-  - leak: the function reads something that is NOT an argument (a global, the current user,
-    a request context via kv.read / kv.source) - two callers would then share one entry.
+  - leak: the function reads something that is NOT an argument and is read through Keyed Values
+    (kv.read / kv.source / kv.track), such as the current user or a request context - two callers
+    would then share one entry. A plain global variable is not seen: reads must go through
+    kv.read / kv.source / kv.track to be checked.
   - over-keying: an argument that never changes the result - it splits the cache for nothing.
 
 In production (`kv.configure(mode="off")`) this is exactly functools.lru_cache, with its real
 cache, speed, and `.cache_clear()` / `.cache_info()`.
+
+In strict and warn modes (tests) the checked Keyed Values cache is used instead:
+  - `.cache_info()` still reports the functools cache, so it shows zeros there, and `maxsize`
+    is not applied.
+  - `.cache_clear()` clears both caches.
+  - arguments are not required to be hashable: a list argument works in strict and warn modes
+    but raises TypeError in off mode (as it does with functools.lru_cache).
 """
 import functools
 
