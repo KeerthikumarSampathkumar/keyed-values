@@ -1,4 +1,4 @@
-"""Keyed Values 0.2: a cached value must not depend on anything its key leaves out.
+"""Keyed Values 0.4.2: a cached value must not depend on anything its key leaves out.
 
 New in 0.2 (counterfactual checks): whether the key covers an input is decided by re-running
 the key function with that one input changed and seeing whether the key changes. This works
