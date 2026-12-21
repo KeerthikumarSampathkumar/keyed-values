@@ -26,7 +26,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.4).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.4.2).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -68,7 +68,8 @@ def price(sku, currency):
 In tests this checks that the function reads nothing outside its arguments (a hidden read of the
 current user or tenant is a leak) and flags arguments that never change the result (over-keying).
 In production (`mode="off"`) it is exactly `functools.lru_cache` — same cache, speed, `cache_clear`
-and `cache_info`. `Cache.efficiency()` reports how many stored entries are redundant, so you can
+and `cache_info`.In `strict` and `warn` modes (tests) the checked cache is used instead, so `cache_info()` reports
+zeros and `maxsize` is not applied there. `Cache.efficiency()` reports how many stored entries are redundant, so you can
 put a number on the saving.
 
 ### Cache inventory
@@ -170,7 +171,7 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 | Path | Contents |
 | --- | --- |
-| `keyed_values/core.py` | The library (0.3, frozen) |
+| `keyed_values/core.py` | The library (0.4.2) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
 | `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
