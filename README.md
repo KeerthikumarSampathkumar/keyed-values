@@ -1,6 +1,6 @@
 # Keyed Values
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25232784.svg)](https://doi.org/10.5281/zenodo.25232784)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25489153.svg)](https://doi.org/10.5281/zenodo.25489153)
 
 **A cached value must not depend on anything its cache key leaves out.**
 
@@ -68,9 +68,12 @@ def price(sku, currency):
 In tests this checks that the function reads nothing outside its arguments (a hidden read of the
 current user or tenant is a leak) and flags arguments that never change the result (over-keying).
 In production (`mode="off"`) it is exactly `functools.lru_cache` — same cache, speed, `cache_clear`
-and `cache_info`.In `strict` and `warn` modes (tests) the checked cache is used instead, so `cache_info()` reports
-zeros and `maxsize` is not applied there. `Cache.efficiency()` reports how many stored entries are redundant, so you can
-put a number on the saving.
+and `cache_info`.
+
+In `strict` and `warn` modes (tests) the checked cache is used instead, so `cache_info()` reports
+zeros and `maxsize` is not applied there. `cache_clear()` clears that checked cache as well (fixed
+in 0.4.2). `Cache.efficiency()` reports how many stored entries are redundant, so you can put a
+number on the saving.
 
 ### Cache inventory
 
@@ -144,6 +147,12 @@ Modes: `strict` (raise, for tests), `warn` (record), `off` (production; plain me
 pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.md) and, for 0.2,
 [RESULTS_v02.md](evaluation/real-bugs/RESULTS_v02.md).
 
+## Changes in 0.4.2
+
+- **Adapter fix.** In `strict` and `warn` modes, `lru_cache(...).cache_clear()` now also clears the
+  Keyed Values cache. Before, clearing and then changing the underlying data still returned the old
+  value in those two modes. `off` mode was not affected. A regression test covers all three modes.
+
 ## Changes in 0.3
 
 - **Witness rule.** A coverage alarm is raised only when the library finds two values that give
@@ -210,7 +219,7 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.3.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232784
+(Version 0.4.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25489153
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
