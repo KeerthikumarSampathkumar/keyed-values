@@ -130,6 +130,9 @@ listed in `ignore=`, and results that must never go into a shared cache can be m
 | **C3 private** | a result marked private (e.g. it sets a session cookie) stored in a shared cache | one call |
 
 Modes: `strict` (raise, for tests), `warn` (record), `off` (production; plain memo cache).
+In `warn` mode a violation is recorded but nothing changes: a result marked private is still
+stored and served from a shared cache, so use `strict` in tests if you want it to fail. `strict`
+raises `PrivateError` in that case.
 
 ## Results at a glance
 
