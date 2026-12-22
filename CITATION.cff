@@ -12,3 +12,16 @@ date-released: 2026-12-21
 license: Apache-2.0
 keywords: [caching, cache key, data leakage, multi-tenancy, dynamic analysis, software testing, CWE-524]
 doi: 10.5281/zenodo.25489153
+references:
+  - type: article
+    status: preprint
+    title: "Witness-based testing of four bug classes, and a prospective test of Keyed Values 0.4.2"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25519571
+    publisher:
+      name: Zenodo
+    notes: "Report on a pre-registered test of this library. Evidence kit: 10.5281/zenodo.25518215"
