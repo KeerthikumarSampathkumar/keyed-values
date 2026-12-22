@@ -229,5 +229,11 @@ assistance of Claude (Anthropic).
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
 (Version 0.4.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25489153
 
+Report on a pre-registered test of this library (and of the witness-testing method behind it):
+Sampathkumar, K. (2026). *Witness-based testing of four bug classes, and a prospective test of Keyed Values 0.4.2*
+(Version 1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25519571
+Its plans, harness, case files, logs and hashes are in the evidence kit:
+https://doi.org/10.5281/zenodo.25518215
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
