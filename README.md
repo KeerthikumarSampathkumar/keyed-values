@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25489153.svg)](https://doi.org/10.5281/zenodo.25489153)
 
+📖 Read the story: [How Keyed Values caught 45/45 cache bugs across 17 projects](https://dev.to/keerthikumarsampathkumar/i-built-a-tool-that-catches-cache-key-bugs-in-python-and-it-found-all-45-in-my-test-set-311p)
+
 **A cached value must not depend on anything its cache key leaves out.**
 
 When a cache key forgets an input the cached result depends on (the user, the tenant, a role,
