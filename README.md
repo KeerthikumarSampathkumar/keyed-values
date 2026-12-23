@@ -235,5 +235,10 @@ Sampathkumar, K. (2026). *Witness-based testing of four bug classes, and a prosp
 Its plans, harness, case files, logs and hashes are in the evidence kit:
 https://doi.org/10.5281/zenodo.25518215
 
+Real-world corpus: a pre-registered scan of the GitHub Advisory Database found 52 fixed public bugs of this type
+(39 packages; labels not independently checked; it does not by itself show that this tool would catch them):
+Sampathkumar, K. (2026). *Keyed Values: a real-world corpus of fixed cache-key bugs from the GitHub Advisory Database (2022 to 2026)*
+(Version 1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25568028
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

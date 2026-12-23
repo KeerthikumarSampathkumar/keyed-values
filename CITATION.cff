@@ -25,3 +25,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Report on a pre-registered test of this library. Evidence kit: 10.5281/zenodo.25518215"
+  - type: data
+    title: "Keyed Values: a real-world corpus of fixed cache-key bugs from the GitHub Advisory Database (2022 to 2026)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25568028
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered scan; 52 fixed advisories of this bug type from 39 packages. Labels by the author and Claude, not independently checked."
