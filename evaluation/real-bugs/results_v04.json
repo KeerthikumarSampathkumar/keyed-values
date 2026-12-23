@@ -1,0 +1,353 @@
+{
+ "in_scope": {
+  "summary": {
+   "cases": 15,
+   "caught": 15,
+   "single_call": 13,
+   "pair_only": 2,
+   "missed": 0,
+   "false_alarms_on_fix": 1
+  },
+  "cases": [
+   {
+    "id": "FS-01",
+    "commit": "https://github.com/vercel/next.js/commit/025bf4a5f7b4",
+    "verdict": "C2, pair only",
+    "single_call": false,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FS-02",
+    "commit": "https://github.com/gradio-app/gradio/commit/1c609af6918b",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs2_save (cache 'FS-02'): the cached value read a.dtype, a.fmt, a.rate, a.shape, but the key does not include it. Callers that differ only in this would share one entry (a.dtype = 'int16' and 'int16\\u2063kv' give the same key but different results; a.fmt = 'wav' and 'wav\\u2063kv' give the same key but different results; a.rate = 16000 and 23919 give the same key but different results; a.shape = (4,) and (4, '\\u2063kv') give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-03",
+    "commit": "https://github.com/symfony/symfony/commit/e447e8b92148",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs3_page_before (cache 'FS-03'): the cached value read req.headers['x-original-url'], but the key does not include it. Callers that differ only in this would share one entry (req.headers['x-original-url'] = '/admin' and '/admin\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-04",
+    "commit": "https://github.com/nodemailer/nodemailer/commit/a6512dbcb3c6",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs4_resolve_before (cache 'FS-04'): the cached value read opt.servername, but the key does not include it. Callers that differ only in this would share one entry (opt.servername = 'tenant-a.example' and 'tenant-a.example\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-05",
+    "commit": "https://github.com/jenkinsci/active-directory-plugin/commit/57e78ea7bb96",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs5_login (cache 'FS-05'): the cached value read req.password, but the key does not include it. Callers that differ only in this would share one entry (req.password = 's3cret' and 's3cret\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-06",
+    "commit": "https://github.com/vercel/next.js/commit/062f66700b52",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs6_fetch (cache 'FS-06'): the cached value read init.body, init.method, but the key does not include it. Callers that differ only in this would share one entry (init.body = 'a=1' and 'a=1\\u2063kv' give the same key but different results; init.method = 'POST' and 'POST\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-07",
+    "commit": "https://github.com/isaacs/minimatch/commit/1c1198638b1d",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": true,
+    "fix_messages": [
+     "fs7_matcher (cache 'FS-07'): opts.own['nocase'] = <missing> and opts.own['nocase'] = None give the same key but different results. The key loses information that changes the result.",
+     "fs7_matcher (cache 'FS-07'): opts.inherited['nocase'] = <missing> and opts.inherited['nocase'] = None give the same key but different results. The key loses information that changes the result."
+    ],
+    "before_messages": [
+     "fs7_matcher (cache 'FS-07'): the cached value read opts.inherited['nocase'], but the key does not include it. Callers that differ only in this would share one entry (opts.inherited['nocase'] = True and False give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result.",
+     "fs7_matcher (cache 'FS-07'): opts.own['nocase'] = <missing> and opts.own['nocase'] = None give the same key but different results. The key loses information that changes the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-08",
+    "commit": "https://github.com/python-jsonschema/check-jsonschema/commit/c52714b85e67",
+    "verdict": "C2, pair only",
+    "single_call": false,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FS-09",
+    "commit": "https://github.com/honojs/hono/commit/0c45036d6b0d",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs9_component (cache 'FS-09'): the cached value read ctx.user, but the key does not include it. Callers that differ only in this would share one entry (ctx.user = 'u1' and 'u1\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-10",
+    "commit": "https://github.com/api-platform/core/commit/7af65aad1303",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs10_may_read (cache 'FS-10'): the cached value read ctx.user, obj.id, but the key does not include it. Callers that differ only in this would share one entry (ctx.user = 'ann' and 'ann\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-11",
+    "commit": "https://github.com/modelscope/ms-swift/commit/27426a643175",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs11_save (cache 'FS-11'): the cached value read img.height, img.mode, img.width, but the key does not include it. Callers that differ only in this would share one entry (img.height = 2 and 7921 give the same key but different results; img.mode = 'RGB' and 'RGB\\u2063kv' give the same key but different results; img.width = 2 and 7921 give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-12",
+    "commit": "https://github.com/rails/rails/commit/7a955ca36779",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs12_render (cache 'FS-12'): the cached value read req.content_type, req.xhr, but the key does not include it. Callers that differ only in this would share one entry (req.content_type = 'application/json' and 'application/json\\u2063kv' give the same key but different results; req.xhr = True and False give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-13",
+    "commit": "https://github.com/ory/oathkeeper/commit/198a2bc82a99",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs13_introspect (cache 'FS-13'): the cached value read req.cfg.introspection_url, but the key does not include it. Callers that differ only in this would share one entry (req.cfg.introspection_url = 'https://idp-a/introspect' and 'https://idp-a/introspect\\u2063kv' give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-14",
+    "commit": "https://github.com/semihalev/sdns/commit/4a639ea60734",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs14_answer (cache 'FS-14'): the cached value read q.cd, but the key does not include it. Callers that differ only in this would share one entry (q.cd = True and False give the same key but different results). Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   },
+   {
+    "id": "FS-15",
+    "commit": "https://github.com/kubeflow/pipelines/commit/620d0cc89ae0",
+    "verdict": "C1, single call",
+    "single_call": true,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [
+     "fs15_lookup (cache 'FS-15'): the cached value read req.namespace, but the key does not include it. Callers that differ only in this would share one entry. Add it to the key, or list it in ignore= if it cannot change the result."
+    ],
+    "notes": ""
+   }
+  ],
+  "baselines": {
+   "identity_rule": {
+    "caught": 3,
+    "false_alarms_on_fix": 3
+   },
+   "all_arguments_rule": {
+    "caught": 3,
+    "false_alarms_on_fix": 2
+   },
+   "either_rule": {
+    "caught": 4,
+    "false_alarms_on_fix": 3
+   }
+  }
+ },
+ "out_of_scope": {
+  "summary": {
+   "cases": 5,
+   "caught": 3,
+   "single_call": 0,
+   "pair_only": 3,
+   "missed": 2,
+   "false_alarms_on_fix": 0
+  },
+  "cases": [
+   {
+    "id": "FO-01",
+    "commit": "https://github.com/dunglas/mercure/commit/4964a69be904",
+    "verdict": "C2, pair only",
+    "single_call": false,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FO-02",
+    "commit": "https://github.com/traefik/traefik/commit/b5ace8eb5d6779",
+    "verdict": "C2, pair only",
+    "single_call": false,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FO-03",
+    "commit": "https://github.com/open-telemetry/opentelemetry-collector/commit/24210a766960",
+    "verdict": "missed",
+    "single_call": false,
+    "caught": false,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FO-04",
+    "commit": "https://github.com/angular/angular/commit/6867f77ec779",
+    "verdict": "missed",
+    "single_call": false,
+    "caught": false,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   },
+   {
+    "id": "FO-05",
+    "commit": "https://github.com/openfga/openfga/commit/049b50ccd2cc",
+    "verdict": "C2, pair only",
+    "single_call": false,
+    "caught": true,
+    "false_alarm_on_fix": false,
+    "fix_messages": [],
+    "before_messages": [],
+    "notes": ""
+   }
+  ],
+  "baselines": {
+   "identity_rule": {
+    "caught": 0,
+    "false_alarms_on_fix": 0
+   },
+   "all_arguments_rule": {
+    "caught": 0,
+    "false_alarms_on_fix": 0
+   },
+   "either_rule": {
+    "caught": 0,
+    "false_alarms_on_fix": 0
+   }
+  }
+ },
+ "earlier_sets_rerun": {
+  "original 21": {
+   "cases": 21,
+   "caught": 21,
+   "single_call": 21,
+   "pair_only": 0,
+   "missed": 0,
+   "false_alarms_on_fix": 1
+  },
+  "held-out 14": {
+   "cases": 14,
+   "caught": 14,
+   "single_call": 12,
+   "pair_only": 2,
+   "missed": 0,
+   "false_alarms_on_fix": 0
+  },
+  "third 10": {
+   "cases": 10,
+   "caught": 10,
+   "single_call": 9,
+   "pair_only": 1,
+   "missed": 0,
+   "false_alarms_on_fix": 1
+  }
+ },
+ "pass_bar": {
+  "caught >= 80%": {
+   "value": 15,
+   "needed": 12,
+   "met": true
+  },
+  "false alarms <= 1 per 10 fixes": {
+   "value": 1,
+   "needed": 2,
+   "met": true
+  },
+  "beats the better pattern rule": {
+   "value": 15,
+   "needed": 4,
+   "met": true
+  },
+  "no earlier bug lost": {
+   "value": [],
+   "needed": [],
+   "met": true
+  }
+ },
+ "kill": false
+}
