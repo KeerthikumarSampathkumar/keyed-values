@@ -142,6 +142,7 @@ raises `PrivateError` in that case.
 | --- | --- |
 | Unit tests | 31/31 |
 | **10 new real bugs, third set** (Superset, Mastodon, Outline, Ghost, n8n), chosen after 0.3 was frozen | **10/10 caught, 9 from one call**; 1 false alarm on the 10 fixes; best pattern rule 2/10. Passes the pre-written bar |
+| **15 bugs from a public advisory database, fourth set** (found by a fixed keyword filter, drawn by a seeded shuffle, rules committed before any case was converted) | **15/15 caught, 13 from one call**; 1 false alarm on the 15 fixes; best pattern rule 4/15. Passes the pre-written bar. Out of scope (ambiguous keys, collisions): 3/5 caught. See [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md) |
 | 10,000 random programs, injective and lossy keys | 0 leaks unflagged with the full library; C1 flags 6,213 of 6,245 leaky programs on their first call |
 | Planted bugs in the checker | all three detected |
 | **14 held-out real bugs** (Discourse, Directus, Django, undici, axios-cache-interceptor, Wagtail, Nuxt) | **14/14 caught, 12 from one ordinary call**; 1 false alarm on the 14 fixes; best pattern rule 5/14 |
@@ -151,6 +152,8 @@ raises `PrivateError` in that case.
 45 bugs, 0.3 catches 45 (42 from one call) with 2 false alarms on the fixed versions; the better
 pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.md) and, for 0.2,
 [RESULTS_v02.md](evaluation/real-bugs/RESULTS_v02.md).
+
+A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
 ## Changes in 0.4.2
 
@@ -204,6 +207,7 @@ python3 tests/fuzz_soundness.py 10000
 python3 tests/fuzz_soundness.py 10000 --weakened
 python3 evaluation/real-bugs/evaluate_v03.py    # 0.3 vs 0.2 on all three bug sets, with the pass bar
 python3 evaluation/real-bugs/evaluate_v02.py    # 0.1, 0.1-lenient and 0.2 on the first two sets
+python3 evaluation/real-bugs/evaluate_v04.py    # 0.4.2 on the fourth set (15 in scope, 5 out of scope)
 python3 evaluation/real-bugs/evaluate.py        # the original 0.1 scorer
 ```
 
