@@ -4,4 +4,4 @@ from .core import (cached, Cache, track, source, read, mark_private, untracked, 
                    clear_inventory, encode_key, Violation, CoverageError,
                    ConsistencyError, PrivateError, OverKey, InventoryEntry, MISSING)
 
-__version__ = "0.4.2"
+__version__ = "0.5.0"
