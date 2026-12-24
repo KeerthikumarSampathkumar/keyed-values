@@ -1,0 +1,7 @@
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_session_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_username_password_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_requests_are_bounded_by_the_request_deadline
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_request_is_not_sent_after_the_request_deadline
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_cache_ignores_the_timeout
+=================== 6 failed, 5 passed, 3 warnings in 1.08s ====================

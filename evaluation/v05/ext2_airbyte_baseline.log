@@ -1,0 +1,4 @@
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_session_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_username_password_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token_unauthorized
+=================== 3 failed, 8 passed, 3 warnings in 0.60s ====================

@@ -1,0 +1,9 @@
+240c240,245
+<         assert hashlib.sha256(f.read()).hexdigest() == FROZEN[name]
+---
+>         data = f.read()
+>     if name in ("core.py", "__init__.py"):
+>         # ADDENDUM 1 (plan v05): only the version label may differ, exactly once per file.
+>         assert data.count(b"0.5.0") == 1
+>         data = data.replace(b"0.5.0", b"0.4.2")
+>     assert hashlib.sha256(data).hexdigest() == FROZEN[name]

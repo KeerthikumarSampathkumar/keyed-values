@@ -1,0 +1,5 @@
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_session_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_username_password_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_cache_ignores_the_timeout
+=================== 4 failed, 7 passed, 3 warnings in 0.59s ====================
