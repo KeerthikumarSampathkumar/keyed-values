@@ -244,13 +244,14 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.4.2) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25489153
+(Version 0.5.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25602245
+(Version 0.4.2, the version the evaluations below were run on: https://doi.org/10.5281/zenodo.25489153)
 
 Report on a pre-registered test of this library (and of the witness-testing method behind it):
 Sampathkumar, K. (2026). *Witness-based testing of four bug classes, and a prospective test of Keyed Values 0.4.2*
-(Version 1) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25519571
-Its plans, harness, case files, logs and hashes are in the evidence kit:
-https://doi.org/10.5281/zenodo.25518215
+(Version 2) [Preprint]. Zenodo. https://doi.org/10.5281/zenodo.25597475
+Its plans, harness, case files, logs and hashes are in the evidence kit (version 22):
+https://doi.org/10.5281/zenodo.25597103
 
 Real-world corpus: a pre-registered scan of the GitHub Advisory Database found 52 fixed public bugs of this type
 (39 packages; labels not independently checked; it does not by itself show that this tool would catch them):
@@ -260,6 +261,10 @@ Sampathkumar, K. (2026). *Keyed Values: a real-world corpus of fixed cache-key b
 Fourth bug set (method, cases, results; the cases are Python models, not the real libraries):
 Sampathkumar, K. (2026). *Keyed Values 0.4.2 on a fourth bug set drawn from a public advisory corpus: method, cases and results*
 (Version 1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25594265
+
+Second external test (a pre-registered scan of the 5,000 most-downloaded PyPI packages; 1 usable project, 0 findings):
+Sampathkumar, K. (2026). *Second external test of Keyed Values 0.4.2: a mechanical scan of the top 5000 PyPI packages*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25599016
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

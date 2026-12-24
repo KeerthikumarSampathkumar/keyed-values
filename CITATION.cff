@@ -11,7 +11,7 @@ version: 0.5.0
 date-released: 2026-12-24
 license: Apache-2.0
 keywords: [caching, cache key, data leakage, multi-tenancy, dynamic analysis, software testing, CWE-524]
-doi: 10.5281/zenodo.25489153
+doi: 10.5281/zenodo.25602245
 references:
   - type: article
     status: preprint
@@ -21,10 +21,10 @@ references:
         family-names: Sampathkumar
         orcid: "https://orcid.org/0009-0005-5615-015X"
     year: 2026
-    doi: 10.5281/zenodo.25519571
+    doi: 10.5281/zenodo.25597475
     publisher:
       name: Zenodo
-    notes: "Report on a pre-registered test of this library. Evidence kit: 10.5281/zenodo.25518215"
+    notes: "Report on a pre-registered test of this library. Evidence kit (version 22): 10.5281/zenodo.25597103"
   - type: data
     title: "Keyed Values: a real-world corpus of fixed cache-key bugs from the GitHub Advisory Database (2022 to 2026)"
     authors:
@@ -47,3 +47,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered test on 15 in-scope bugs (15 caught, 1 false alarm) and 5 out-of-scope bugs. Cases are Python models; one author with Claude selected, converted and scored."
+  - type: data
+    title: "Second external test of Keyed Values 0.4.2: a mechanical scan of the top 5000 PyPI packages"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25599016
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered scan; 37 of 4,999 packages declare a listed cache library, 1 qualified, 0 findings. One author with Claude selected, converted and classified."
