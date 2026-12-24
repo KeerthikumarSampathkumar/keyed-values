@@ -1,0 +1,8 @@
+ref_test.py::test_off_mode_uses_the_projects_own_cache_object_and_eviction PASSED [ 14%]
+ref_test.py::test_off_mode_attributes PASSED                             [ 28%]
+ref_test.py::test_off_mode_info PASSED                                   [ 42%]
+ref_test.py::test_cache_clear_gives_fresh_value[off] PASSED              [ 57%]
+ref_test.py::test_default_key_on_a_pure_function_is_silent PASSED        [ 71%]
+ref_test.py::test_lock_argument_is_accepted[off] PASSED                  [ 85%]
+ref_test.py::test_cachedmethod_off_mode_keeps_one_cache_per_instance PASSED [100%]
+======================= 7 passed, 14 deselected in 0.02s =======================
