@@ -6,3 +6,5 @@ so you don't have to write `@kv.cached(key=...)` by hand.
 from .lru import lru_cache
 
 __all__ = ["lru_cache"]
+# cachetools adapter (needs cachetools; imported on demand, not here):
+#     from keyed_values.adapters.cachetools_cache import cached, cachedmethod
