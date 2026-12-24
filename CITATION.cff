@@ -36,3 +36,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered scan; 52 fixed advisories of this bug type from 39 packages. Labels by the author and Claude, not independently checked."
+  - type: data
+    title: "Keyed Values 0.4.2 on a fourth bug set drawn from a public advisory corpus: method, cases and results"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25594265
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered test on 15 in-scope bugs (15 caught, 1 false alarm) and 5 out-of-scope bugs. Cases are Python models; one author with Claude selected, converted and scored."

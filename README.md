@@ -244,5 +244,9 @@ Real-world corpus: a pre-registered scan of the GitHub Advisory Database found 5
 Sampathkumar, K. (2026). *Keyed Values: a real-world corpus of fixed cache-key bugs from the GitHub Advisory Database (2022 to 2026)*
 (Version 1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25568028
 
+Fourth bug set (method, cases, results; the cases are Python models, not the real libraries):
+Sampathkumar, K. (2026). *Keyed Values 0.4.2 on a fourth bug set drawn from a public advisory corpus: method, cases and results*
+(Version 1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25594265
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
