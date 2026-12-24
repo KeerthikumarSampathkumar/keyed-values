@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.4.2).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.5.0).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -155,6 +155,18 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.5.0
+
+- **cachetools adapter.** `from keyed_values.adapters.cachetools_cache import cached, cachedmethod` replaces `from cachetools import cached`
+  and leaves the decorator line untouched. In `off` mode it is the real cachetools decorator (same cache object, eviction and attributes).
+  In `strict` and `warn` mode the checks run with the same `key`, and `cache_clear()` works. Tested with cachetools 8.0.5 only.
+- **Why.** The second external test ([record](https://doi.org/10.5281/zenodo.25599016)) found that swapping the decorator by hand dropped the project's own
+  cache and its `cache_clear()`. The plan, tests and results are in [`evaluation/v05/`](evaluation/v05/).
+- **Limits.** The checks re-run the cached function, so a test that counts how often the underlying function is called can fail in `strict` and `warn` mode
+  (one airbyte-cdk test does). For `cachedmethod`, reads of `self` are not checked, because cachetools keeps a separate cache per instance.
+- The logic of the library is unchanged: only the version label differs in `core.py` and `__init__.py`. The evaluations (the 45-bug sets and the fourth set)
+  were run on 0.4.2 and stay tied to the `v0.4.2` tag; check that tag out to reproduce them.
+
 ## Changes in 0.4.2
 
 - **Adapter fix.** In `strict` and `warn` modes, `lru_cache(...).cache_clear()` now also clears the
@@ -188,7 +200,8 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 
 | Path | Contents |
 | --- | --- |
-| `keyed_values/core.py` | The library (0.4.2) |
+| `keyed_values/core.py` | The library (0.5.0; logic as in 0.4.2) |
+| `keyed_values/adapters/` | Drop-in adapters: `lru_cache`, and `cachetools_cache` (`cached`, `cachedmethod`) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
 | `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
