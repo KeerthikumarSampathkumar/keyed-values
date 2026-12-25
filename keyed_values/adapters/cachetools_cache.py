@@ -11,6 +11,11 @@ Off mode (`kv.configure(mode="off")`, the default) returns the real cachetools d
 In strict and warn mode the checks run with the same `key`, and results are served from a Keyed Values store (as in the lru_cache adapter), so the
 project's own cache object is not filled. `cache_clear()` clears both. Tested with cachetools 8.0.5 only.
 
+Deliberate omissions (0.7.0): `ignore=("timeout",)` declares that a read of `timeout` (or of anything below it, such as `timeout.x` or `timeout[0]`)
+cannot change the result, so it is not reported even though the key leaves it out. It has the meaning it has in `keyed_values.cached(..., ignore=...)`,
+and a bare string counts as one entry. It is a promise by the person who writes it: the tool does not check it, and a wrong promise hides a real leak.
+It does nothing in off mode and is not passed to cachetools.
+
 Methods: `cachetools.cachedmethod` keeps a separate cache per instance, so the checked path keeps a separate Keyed Values store per instance and does not
 check reads of `self`. Only the other arguments are checked. The mode is read when the method is looked up (`obj.method`), not when it is called.
 """
@@ -44,14 +49,19 @@ def _kwargs(key, lock, condition, info):
     return out
 
 
-def cached(cache, key=None, lock=None, condition=None, info=False):
-    """Like `cachetools.cached(cache, key=hashkey, lock=None, condition=None, info=False)`."""
+def _entries(ignore):
+    """`ignore` as a tuple of entries; a bare string is one entry (the core would iterate its letters)."""
+    return (ignore,) if isinstance(ignore, str) else tuple(ignore)
+
+
+def cached(cache, key=None, lock=None, condition=None, info=False, ignore=()):
+    """Like `cachetools.cached(cache, key=hashkey, lock=None, condition=None, info=False)`, plus `ignore=` (see the module notes)."""
     ct = _cachetools()
     opts = _kwargs(key, lock, condition, info)
 
     def deco(fn):
         real = ct.cached(cache, **opts)(fn)
-        checked = kv.cached(key=key if key is not None else ct.keys.hashkey)(fn)
+        checked = kv.cached(key=key if key is not None else ct.keys.hashkey, ignore=_entries(ignore))(fn)
         store = checked.cache
 
         @functools.wraps(fn)
@@ -81,9 +91,10 @@ def cached(cache, key=None, lock=None, condition=None, info=False):
 class _CheckedMethod:
     """The descriptor returned by `cachedmethod`."""
 
-    def __init__(self, fn, real, cache, key_fn, first_param):
+    def __init__(self, fn, real, cache, key_fn, first_param, ignore=()):
         self._fn, self._real, self._cache = fn, real, cache
         self._key_fn, self._first = key_fn, first_param
+        self._ignore = (first_param,) + _entries(ignore)
         self._stores = weakref.WeakKeyDictionary()
         self._stores_by_id = {}
         functools.update_wrapper(self, fn)
@@ -92,12 +103,12 @@ class _CheckedMethod:
         try:
             found = self._stores.get(obj)
             if found is None:
-                found = self._stores[obj] = kv.cached(key=self._key_fn, ignore=(self._first,))(self._fn)
+                found = self._stores[obj] = kv.cached(key=self._key_fn, ignore=self._ignore)(self._fn)
             return found
         except TypeError:                                  # not weak-referenceable or not hashable
             found = self._stores_by_id.get(id(obj))
             if found is None:
-                found = self._stores_by_id[id(obj)] = kv.cached(key=self._key_fn, ignore=(self._first,))(self._fn)
+                found = self._stores_by_id[id(obj)] = kv.cached(key=self._key_fn, ignore=self._ignore)(self._fn)
             return found
 
     def __set_name__(self, owner, name):
@@ -130,8 +141,8 @@ class _CheckedMethod:
         return bound
 
 
-def cachedmethod(cache, key=None, lock=None, condition=None, info=False):
-    """Like `cachetools.cachedmethod(cache, key=methodkey, lock=None, condition=None, info=False)`."""
+def cachedmethod(cache, key=None, lock=None, condition=None, info=False, ignore=()):
+    """Like `cachetools.cachedmethod(cache, key=methodkey, lock=None, condition=None, info=False)`, plus `ignore=` (added to the `self` entry)."""
     ct = _cachetools()
     opts = _kwargs(key, lock, condition, info)
 
@@ -139,6 +150,6 @@ def cachedmethod(cache, key=None, lock=None, condition=None, info=False):
         real = ct.cachedmethod(cache, **opts)(fn)
         params = list(inspect.signature(fn).parameters)
         first = params[0] if params else "self"
-        return _CheckedMethod(fn, real, cache, key if key is not None else ct.keys.methodkey, first)
+        return _CheckedMethod(fn, real, cache, key if key is not None else ct.keys.methodkey, first, ignore)
 
     return deco
