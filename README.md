@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.5.0).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.6.0).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -49,6 +49,7 @@ A **pytest plugin** runs both checks as part of your normal test suite:
 pip install git+https://github.com/KeerthikumarSampathkumar/keyed-values
 pytest --keyed-values=strict              # a leaking key fails the test, with the witness pair
 pytest --keyed-values=strict --keyed-values-cost   # also print the over-keying cost report
+pytest --keyed-values=deferred            # checks run after each test body; call counts stay correct (0.6.0)
 ```
 
 Any test that exercises a `@kv.cached` function is checked. Drop the included
@@ -155,6 +156,18 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.6.0
+
+- **Deferred mode.** `pytest --keyed-values=deferred` (or `kv.configure(mode="deferred")`) keeps the call counts right: a cached function runs once on a miss and not at all on a hit,
+  like a normal cache. The checks run afterwards, when `kv.flush()` replays the recorded calls through the same checker as strict mode (the plugin calls it after each test body).
+  Use it when a test counts calls to the cached function, which fails in `strict` and `warn` mode because those re-run the function.
+- **Result, stated plainly.** 33 acceptance tests, written before the code, pass; findings equal warn mode on all five real-bug sets. On the one real project tried (airbyte-cdk) the pre-set bar
+  was **not met**: the call-count test now gets through, then fails on a true finding (a key that leaves out `timeout` on purpose). Details: [`evaluation/v06/RESULTS_v06.md`](evaluation/v06/RESULTS_v06.md).
+- **A correction.** The 0.5.0 record said "0 alarms" on that project; that was not supported, because strict mode hid the finding. See `evaluation/v05/RESULTS_v05_CORRECTION.md`.
+- **Limits.** The queue holds at most 1000 calls (extra ones are dropped and counted); uncopyable arguments are skipped and counted; only registered `kv.source` values are snapshotted.
+  `--keyed-values=off` disables the plugin only; the library default is still `strict`.
+- The evaluations of the 45-bug sets and the fourth set were run on 0.4.2 and stay tied to the `v0.4.2` tag.
+
 ## Changes in 0.5.0
 
 - **cachetools adapter.** `from keyed_values.adapters.cachetools_cache import cached, cachedmethod` replaces `from cachetools import cached`
@@ -200,12 +213,13 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 
 | Path | Contents |
 | --- | --- |
-| `keyed_values/core.py` | The library (0.5.0; logic as in 0.4.2) |
+| `keyed_values/core.py` | The library (0.6.0; checking logic as in 0.4.2, plus deferred mode) |
 | `keyed_values/adapters/` | Drop-in adapters: `lru_cache`, and `cachetools_cache` (`cached`, `cachedmethod`) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
 | `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
 | `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
+| `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
 | `evaluation/js-key-omission/` | Third external test (JavaScript): plan, scripts, tests, results; archived at the DOI under Citing |
 | `results/` | JSON output |
 | `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
