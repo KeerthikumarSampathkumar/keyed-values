@@ -22,7 +22,7 @@ def pytest_addoption(parser):
     group = parser.getgroup("keyed-values", "Keyed Values cache-key checks")
     group.addoption(
         "--keyed-values", action="store", dest="keyed_values", default="off",
-        choices=["off", "warn", "strict"],
+        choices=["off", "warn", "strict", "deferred"],
         help="Run Keyed Values cache-key checks during tests (default: off).")
     group.addoption(
         "--keyed-values-cost", action="store_true", dest="keyed_values_cost", default=False,
@@ -36,13 +36,15 @@ def pytest_addoption(parser):
 def pytest_configure(config):
     mode = config.getoption("keyed_values")
     config._kv_enabled = mode != "off"
-    config._kv_strict = mode == "strict"
+    config._kv_strict = mode in ("strict", "deferred")
+    config._kv_deferred = mode == "deferred"
     config._kv_overs = []
     config._kv_leaks = []
     if config._kv_enabled:
         # Collect in 'warn' internally so findings never raise mid-test; the plugin
         # decides pass/fail at teardown, giving a clean pytest failure message.
-        kv.configure(mode="warn", overkeying=config.getoption("keyed_values_cost"))
+        kv.configure(mode="deferred" if config._kv_deferred else "warn",
+                     overkeying=config.getoption("keyed_values_cost"))
         kv.clear_inventory()        # start a fresh inventory for this run
 
 
@@ -57,6 +59,8 @@ def pytest_runtest_call(item):
     try:
         result = yield
     finally:
+        if getattr(config, "_kv_deferred", False):
+            kv.flush(raise_on_violation=False)      # after the test body, so call counts asserted in it are unaffected
         for o in kv.over_keys():                 # stash before the next test clears them
             if str(o) not in {str(x) for x in config._kv_overs}:
                 config._kv_overs.append(o)

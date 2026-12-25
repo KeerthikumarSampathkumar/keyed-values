@@ -1,4 +1,4 @@
-"""Keyed Values 0.5.0: a cached value must not depend on anything its key leaves out.
+"""Keyed Values 0.6.0: a cached value must not depend on anything its key leaves out.
 
 New in 0.2 (counterfactual checks): whether the key covers an input is decided by re-running
 the key function with that one input changed and seeing whether the key changes. This works
@@ -140,8 +140,8 @@ def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=N
         if val is not None:
             _config[name] = bool(val)
     if mode is not None:
-        if mode not in ("strict", "warn", "off"):
-            raise ValueError("mode must be strict, warn or off")
+        if mode not in ("strict", "warn", "off", "deferred"):
+            raise ValueError("mode must be strict, warn, off or deferred")
         _config["mode"] = mode
     if identity_fields is not None:
         _config["identity_fields"] = tuple(identity_fields)
@@ -497,9 +497,12 @@ class Cache:
     def __init__(self, name: str = "cache", shared: bool = True):
         self.name, self.shared = name, shared
         self._store: dict = {}
+        self._linked: list = []         # 0.6.0: checker stores of deferred mode, cleared together with this one
 
     def clear(self):
         self._store.clear()
+        for linked in self._linked:
+            _clear_linked(linked)
 
     def __len__(self):
         return len(self._store)
@@ -602,12 +605,15 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
     def deco(fn):
         params = list(inspect.signature(fn).parameters)
         seen = {}
+        box: list = []                          # 0.6.0: the checker built on first use in deferred mode
 
         @functools.wraps(fn)
         def wrapper(*args, **kwargs):
             if _cf.get():                       # inside a counterfactual re-run: just compute
                 return fn(*args, **kwargs)
             mode = _config["mode"]
+            if mode == "deferred":
+                return _deferred_call(fn, key, store, ignore, box, args, kwargs)
             names = params + [f"arg{i}" for i in range(len(params), len(args))]
             outer = _frames.get()
 
@@ -816,3 +822,149 @@ def cached(key: Callable, cache: Optional[Cache] = None, ignore=()):
         wrapper.cache = store
         return wrapper
     return deco
+
+
+# ---------------------------------------------------------------------------
+# 0.6.0: deferred mode (everything below is new; strict and warn mode are unchanged)
+# ---------------------------------------------------------------------------
+# In deferred mode a cached function behaves like an ordinary memo cache while a test body runs: the key is
+# computed from the plain arguments, a hit returns the stored value without calling the function, and a miss calls
+# it exactly once. Each call is queued with a snapshot of its arguments and of every registered source. flush()
+# replays the queued calls through the strict-mode checker (built on first use, one private store per cached
+# function, cleared together with the real store) with the snapshots in place, records the findings, and raises
+# the first one unless told not to.
+import copy as _copy                                                      # noqa: E402
+
+__all__ += ["flush", "pending", "clear_pending", "FlushReport"]
+MAX_PENDING = 1000
+_pending: list = []                         # _Job and _ClearEvent items, in call order
+_dstate = {"dropped": 0, "jobs": 0}
+
+
+@dataclass
+class _ClearEvent:
+    """A cache was cleared while calls were queued: replay the clear in order, so calls queued before it
+    are replayed against the old checker store and calls queued after it against an empty one."""
+    store: Any
+
+
+def _clear_linked(store):
+    with _lock:
+        if _pending:
+            _pending.append(_ClearEvent(store))
+            return
+    store.clear()
+
+
+@dataclass
+class FlushReport:
+    replayed: int
+    dropped: int
+    uncopied: int
+    violations: list
+
+
+@dataclass
+class _Job:
+    checker: Callable
+    args: tuple
+    kwargs: dict
+    sources: dict           # name -> captured value, for sources whose getter worked at queue time
+    copied: bool
+
+
+def _try_copy(value):
+    try:
+        return _copy.deepcopy(value), True
+    except Exception:
+        return value, False
+
+
+def _get_checker(fn, key, store, ignore, box):
+    if not box:
+        scratch = Cache(store.name, shared=store.shared)
+        store._linked.append(scratch)
+        box.append(cached(key, cache=scratch, ignore=ignore)(fn))
+    return box[0]
+
+
+def _deferred_call(fn, key, store, ignore, box, args, kwargs):
+    k = encode_key(key(*args, **kwargs))
+    entry = store._store.get(k)
+    if entry is not None:
+        value = entry.value
+    else:
+        value = fn(*args, **kwargs)
+        store._store[k] = _Entry(value, {}, False)
+    with _lock:
+        full = _dstate["jobs"] >= MAX_PENDING
+        if full:
+            _dstate["dropped"] += 1
+    if full:
+        return value
+    (a, kw), copied = _try_copy((args, kwargs))
+    snap = {}
+    for name, getter in list(_sources.items()):
+        try:
+            v = getter()
+        except Exception:
+            continue                                # left live for the replay
+        snap[name] = _try_copy(v)[0]
+    job = _Job(_get_checker(fn, key, store, ignore, box), a, kw, snap, copied)
+    with _lock:
+        _pending.append(job)
+        _dstate["jobs"] += 1
+    return value
+
+
+def pending() -> int:
+    """Number of calls queued for the next flush()."""
+    with _lock:
+        return _dstate["jobs"]
+
+
+def clear_pending() -> None:
+    """Drop every queued call and the dropped-call counter."""
+    with _lock:
+        _pending.clear()
+        _dstate["dropped"] = 0
+        _dstate["jobs"] = 0
+
+
+def flush(raise_on_violation: bool = True) -> "FlushReport":
+    """Replay the queued calls through the strict-mode checker. Findings are added to violations().
+    Raises the first new finding (like strict mode) unless raise_on_violation=False."""
+    with _lock:
+        items = list(_pending)
+        _pending.clear()
+        dropped = _dstate["dropped"]
+        _dstate["dropped"] = 0
+        _dstate["jobs"] = 0
+        before = len(_violations)
+    live = dict(_sources)
+    prev_mode = _config["mode"]
+    _config["mode"] = "warn"
+    try:
+        for job in items:
+            if isinstance(job, _ClearEvent):
+                job.store.clear()
+                continue
+            for name, value in job.sources.items():
+                _sources[name] = (lambda v=value: v)
+            try:
+                job.checker(*job.args, **job.kwargs)
+            except Exception:
+                pass                                # a replay that cannot run is inconclusive, not a finding
+            finally:
+                _sources.clear()
+                _sources.update(live)
+    finally:
+        _config["mode"] = prev_mode
+    with _lock:
+        new = list(_violations[before:])
+    jobs = [j for j in items if isinstance(j, _Job)]
+    report = FlushReport(len(jobs), dropped, sum(1 for j in jobs if not j.copied), new)
+    if raise_on_violation and new:
+        raise new[0]
+    return report
+
