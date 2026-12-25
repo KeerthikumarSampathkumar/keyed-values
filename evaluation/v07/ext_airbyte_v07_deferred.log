@@ -1,0 +1,199 @@
+============================= test session starts ==============================
+collecting ... collected 11 items
+
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_auth_header PASSED [  9%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_valid_session 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:43 [    INFO] Connection check for source is successful. (token.py:302)
+PASSED                                                                   [ 18%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_session_unauthorized FAILED [ 27%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_username_password_unauthorized 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:43 [    INFO] Using generated session token by username and password (token.py:264)
+FAILED                                                                   [ 36%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_username_password 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:43 [    INFO] Using generated session token by username and password (token.py:264)
+PASSED                                                                   [ 45%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:43 [    INFO] Connection check for source is successful. (token.py:302)
+PASSED                                                                   [ 54%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token_unauthorized FAILED [ 63%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_new_session_token PASSED [ 72%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_requests_are_bounded_by_the_request_deadline 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:44 [    INFO] Using generated session token by username and password (token.py:264)
+PASSED                                                                   [ 81%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_request_is_not_sent_after_the_request_deadline 
+-------------------------------- live log call ---------------------------------
+2026-12-25 10:34:44 [    INFO] Using generated session token by username and password (token.py:264)
+PASSED                                                                   [ 90%]
+unit_tests/sources/declarative/auth/test_session_token_auth.py::test_session_token_cache_ignores_the_timeout PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_get_token_invalid_session_unauthorized __________________
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:761: in urlopen
+    self._prepare_proxy(conn)
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:1064: in _prepare_proxy
+    conn.connect()
+../venv/lib/python3.13/site-packages/urllib3/connection.py:870: in connect
+    self._tunnel()
+/usr/local/lib/python3.13/http/client.py:1029: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+../venv/lib/python3.13/site-packages/requests/adapters.py:696: in send
+    resp = conn.urlopen(
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:837: in urlopen
+    retries = retries.increment(
+../venv/lib/python3.13/site-packages/urllib3/util/retry.py:564: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/user/current (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+unit_tests/sources/declarative/auth/test_session_token_auth.py:114: in test_get_token_invalid_session_unauthorized
+    ).token
+      ^^^^^
+airbyte_cdk/sources/declarative/auth/token.py:256: in token
+    if self.is_valid_session_token():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+airbyte_cdk/sources/declarative/auth/token.py:289: in is_valid_session_token
+    response = requests.get(
+../venv/lib/python3.13/site-packages/requests/api.py:87: in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/api.py:71: in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:651: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:784: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/adapters.py:723: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/user/current (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+____________ test_get_token_invalid_username_password_unauthorized _____________
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:761: in urlopen
+    self._prepare_proxy(conn)
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:1064: in _prepare_proxy
+    conn.connect()
+../venv/lib/python3.13/site-packages/urllib3/connection.py:870: in connect
+    self._tunnel()
+/usr/local/lib/python3.13/http/client.py:1029: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+../venv/lib/python3.13/site-packages/requests/adapters.py:696: in send
+    resp = conn.urlopen(
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:837: in urlopen
+    retries = retries.increment(
+../venv/lib/python3.13/site-packages/urllib3/util/retry.py:564: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/session (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+unit_tests/sources/declarative/auth/test_session_token_auth.py:130: in test_get_token_invalid_username_password_unauthorized
+    ).token
+      ^^^^^
+airbyte_cdk/sources/declarative/auth/token.py:265: in token
+    return get_new_session_token(
+/tmp/v20/kv/keyed_values/adapters/cachetools_cache.py:71: in wrapper
+    return checked(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/v20/kv/keyed_values/core.py:616: in wrapper
+    return _deferred_call(fn, key, store, ignore, box, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/v20/kv/keyed_values/core.py:897: in _deferred_call
+    value = fn(*args, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^
+airbyte_cdk/sources/declarative/auth/token.py:184: in get_new_session_token
+    response = requests.post(
+../venv/lib/python3.13/site-packages/requests/api.py:134: in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/api.py:71: in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:651: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:784: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/adapters.py:723: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/session (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+----------------------------- Captured stdout call -----------------------------
+{"type":"LOG","log":{"level":"INFO","message":"Using generated session token by username and password"}}
+------------------------------ Captured log call -------------------------------
+INFO     airbyte:token.py:264 Using generated session token by username and password
+________________ test_check_is_valid_session_token_unauthorized ________________
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:761: in urlopen
+    self._prepare_proxy(conn)
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:1064: in _prepare_proxy
+    conn.connect()
+../venv/lib/python3.13/site-packages/urllib3/connection.py:870: in connect
+    self._tunnel()
+/usr/local/lib/python3.13/http/client.py:1029: in _tunnel
+    raise OSError(f"Tunnel connection failed: {code} {message.strip()}")
+E   OSError: Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)
+
+The above exception was the direct cause of the following exception:
+urllib3.exceptions.ProxyError: ('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)'))
+
+The above exception was the direct cause of the following exception:
+../venv/lib/python3.13/site-packages/requests/adapters.py:696: in send
+    resp = conn.urlopen(
+../venv/lib/python3.13/site-packages/urllib3/connectionpool.py:837: in urlopen
+    retries = retries.increment(
+../venv/lib/python3.13/site-packages/urllib3/util/retry.py:564: in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/user/current (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+
+During handling of the above exception, another exception occurred:
+unit_tests/sources/declarative/auth/test_session_token_auth.py:172: in test_check_is_valid_session_token_unauthorized
+    assert not LegacySessionTokenAuthenticator(
+airbyte_cdk/sources/declarative/auth/token.py:289: in is_valid_session_token
+    response = requests.get(
+../venv/lib/python3.13/site-packages/requests/api.py:87: in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/api.py:71: in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:651: in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/sessions.py:784: in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../venv/lib/python3.13/site-packages/requests/adapters.py:723: in send
+    raise ProxyError(e, request=request)
+E   requests.exceptions.ProxyError: HTTPSConnectionPool(host='airbyte.metabaseapp.com', port=443): Max retries exceeded with url: /api/user/current (Caused by ProxyError('Unable to connect to proxy', OSError('Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)')))
+=============================== warnings summary ===============================
+<frozen abc>:106
+<frozen abc>:106
+<frozen abc>:106
+  ExperimentalClassWarning: This class is experimental. Use at your own risk.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /home/claude/v06/ab/build/test-results/pytest-results.xml -
+=========================== short test summary info ============================
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_session_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_get_token_invalid_username_password_unauthorized
+FAILED unit_tests/sources/declarative/auth/test_session_token_auth.py::test_check_is_valid_session_token_unauthorized
+=================== 3 failed, 8 passed, 3 warnings in 1.04s ====================
