@@ -1,0 +1,91 @@
+============================= test session starts ==============================
+collecting ... collected 33 items
+tests/test_deferred.py::test_1_call_count_equals_an_ordinary_memo_cache_before_any_flush PASSED [  3%]
+tests/test_deferred.py::test_2_a_hit_does_not_call_the_function_and_a_miss_calls_it_once PASSED [  6%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[0] PASSED [  9%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[1] PASSED [ 12%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[2] PASSED [ 15%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[3] PASSED [ 18%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[4] PASSED [ 21%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[5] PASSED [ 24%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[6] PASSED [ 27%]
+tests/test_deferred.py::test_4a_published_numbers_in_warn_mode_are_unchanged PASSED [ 30%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[original-cases] PASSED [ 33%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[heldout-cases_heldout] PASSED [ 36%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[third-cases_third] PASSED [ 39%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth-cases_fourth] PASSED [ 42%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth_out-cases_fourth_out] PASSED [ 45%]
+tests/test_deferred.py::test_5a_clearing_a_core_cache_also_clears_the_checker_store FAILED [ 48%]
+tests/test_deferred.py::test_5b_cachetools_adapter_cache_clear_in_deferred_mode FAILED [ 51%]
+tests/test_deferred.py::test_5c_lru_adapter_cache_clear_in_deferred_mode PASSED [ 54%]
+tests/test_deferred.py::test_6_queue_is_bounded_and_the_report_says_what_was_dropped PASSED [ 57%]
+tests/test_deferred.py::test_7_flush_raises_the_first_finding_and_a_second_flush_is_empty PASSED [ 60%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_core.py] PASSED [ 63%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_adapters.py] PASSED [ 66%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_inventory.py] PASSED [ 69%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_overkeying.py] PASSED [ 72%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_adapter_cache_clear.py] PASSED [ 75%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_warn_private.py] PASSED [ 78%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_cachetools_adapter.py] PASSED [ 81%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[ci_tests/test_cache_keys.py] PASSED [ 84%]
+tests/test_deferred.py::test_9_plugin_deferred_mode_keeps_call_counts_and_fails_on_a_leak PASSED [ 87%]
+tests/test_deferred.py::test_10_core_change_is_additive PASSED           [ 90%]
+tests/test_deferred.py::test_12_source_snapshot_keeps_a_state_dependent_finding PASSED [ 93%]
+tests/test_deferred.py::test_13a_argument_snapshot_replays_call_time_values PASSED [ 96%]
+tests/test_deferred.py::test_13b_uncopyable_arguments_are_counted_and_still_replayed PASSED [100%]
+=================================== FAILURES ===================================
+_________ test_5a_clearing_a_core_cache_also_clears_the_checker_store __________
+    def test_5a_clearing_a_core_cache_also_clears_the_checker_store():
+        reset()
+    
+        @kv.cached(key=lambda r: (r.path, r.user.id), cache=kv.Cache("clr"))
+        def ident(r):
+            return r.user.name
+    
+        ident(req(1))
+        ident.cache.clear()
+        ident(_renamed())
+        kv.flush(raise_on_violation=False)
+>       assert kv.violations() == []
+E       assert [ConsistencyE...the result.")] == []
+E         
+E         Left contains one more item: ConsistencyError("test_5a_clearing_a_core_cache_also_clears_the_checker_store.<locals>.ident (cache 'clr'): two calls produced the same key but read different values of r.user.name. The key loses information that changes the result.")
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     ConsistencyError("test_5a_clearing_a_core_cache_also_clears_the_checker_store.<locals>.ident (cache 'clr'): two calls produced the same key but read different values of r.user.name. The key loses information that changes the result."),
+E         + ]
+tests/test_deferred.py:221: AssertionError
+___________ test_5b_cachetools_adapter_cache_clear_in_deferred_mode ____________
+    def test_5b_cachetools_adapter_cache_clear_in_deferred_mode():
+        cachetools = pytest.importorskip("cachetools")
+        from keyed_values.adapters.cachetools_cache import cached as ct_cached
+        reset()
+        calls = []
+    
+        @ct_cached(cachetools.LRUCache(maxsize=16), key=lambda r: (r.path, r.user.id))
+        def ident(r):
+            calls.append(1)
+            return r.user.name
+    
+        ident(req(1))
+        ident.cache_clear()
+        ident(_renamed())
+        assert len(calls) == 2                              # the real store was cleared
+        kv.flush(raise_on_violation=False)
+>       assert kv.violations() == []
+E       assert [ConsistencyE...the result.")] == []
+E         
+E         Left contains one more item: ConsistencyError("test_5b_cachetools_adapter_cache_clear_in_deferred_mode.<locals>.ident (cache 'cache'): two calls produced the same key but read different values of r.user.name. The key loses information that changes the result.")
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     ConsistencyError("test_5b_cachetools_adapter_cache_clear_in_deferred_mode.<locals>.ident (cache 'cache'): two calls produced the same key but read different values of r.user.name. The key loses information that changes the result."),
+E         + ]
+tests/test_deferred.py:251: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_deferred.py::test_5a_clearing_a_core_cache_also_clears_the_checker_store
+FAILED tests/test_deferred.py::test_5b_cachetools_adapter_cache_clear_in_deferred_mode
+========================= 2 failed, 31 passed in 1.97s =========================
