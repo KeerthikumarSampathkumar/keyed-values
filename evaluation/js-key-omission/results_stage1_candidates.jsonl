@@ -1,0 +1,8 @@
+{"rank":2037,"name":"@formatjs/intl-localematcher","status":"ok","version":"0.10.4","unpacked_size":228623,"matches":{"@formatjs/fast-memoize":["dependencies"]},"candidate":true}
+{"rank":2083,"name":"ts-jest","status":"ok","version":"29.4.15","unpacked_size":329872,"matches":{"lodash.memoize":["dependencies"]},"candidate":true}
+{"rank":2201,"name":"intl-messageformat","status":"ok","version":"13.0.0","unpacked_size":121185,"matches":{"@formatjs/fast-memoize":["dependencies"]},"candidate":true}
+{"rank":2654,"name":"@formatjs/ecma402-abstract","status":"ok","version":"3.2.0","unpacked_size":143445,"matches":{"@formatjs/fast-memoize":["dependencies"]},"candidate":true}
+{"rank":2740,"name":"react-native","status":"ok","version":"0.89.1","unpacked_size":21746343,"matches":{"memoize-one":["dependencies"]},"candidate":true}
+{"rank":4005,"name":"react-select","status":"ok","version":"5.10.2","unpacked_size":725500,"matches":{"memoize-one":["dependencies"]},"candidate":true}
+{"rank":4082,"name":"react-native-web","status":"ok","version":"0.22.0","unpacked_size":898820,"matches":{"memoize-one":["dependencies"]},"candidate":true}
+{"rank":4122,"name":"use-intl","status":"ok","version":"4.16.2","unpacked_size":80925,"matches":{"@formatjs/fast-memoize":["dependencies"]},"candidate":true}

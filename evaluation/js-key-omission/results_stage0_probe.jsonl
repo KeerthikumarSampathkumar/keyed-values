@@ -1,0 +1,11 @@
+{"lib":"lodash.memoize","class":"first_arg_only","version":"4.1.2","detail":{"second_call_b":2,"calls":1},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"memoizee","class":"all_args","version":"0.4.18","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"mem","class":"first_arg_only","version":"9.0.2","detail":{"second_call_b":2,"calls":1},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"p-memoize","class":"first_arg_only","version":"9.0.0","detail":{"second_call_b":2,"calls":1},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"fast-memoize","class":"all_args","version":"2.5.2","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"@formatjs/fast-memoize","class":"all_args","version":"3.1.8","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"nano-memoize","class":"all_args","version":"3.0.16","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"moize","class":"all_args","version":"6.1.7","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"memoize-one","class":"all_args","version":"7.0.0","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"micro-memoize","class":"probe_error","version":"5.2.4","detail":"callable(...) is not a function","run_utc":"2026-12-25T07:24:33.820Z"}
+{"lib":"memoizerific","class":"all_args","version":"1.11.3","detail":{"second_call_b":3,"calls":2},"run_utc":"2026-12-25T07:24:33.820Z"}

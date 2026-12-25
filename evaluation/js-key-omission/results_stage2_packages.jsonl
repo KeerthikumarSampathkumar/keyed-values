@@ -1,0 +1,8 @@
+{"package":"@formatjs/intl-localematcher","rank":2037,"version":"0.10.4","status":"scanned","files":1,"parse_errors":0,"sites":3,"result":"sites_found"}
+{"package":"ts-jest","rank":2083,"version":"29.4.15","status":"scanned","files":53,"parse_errors":0,"sites":0,"result":"no_pattern"}
+{"package":"intl-messageformat","rank":2201,"version":"13.0.0","status":"scanned","files":2,"parse_errors":0,"sites":3,"result":"sites_found"}
+{"package":"@formatjs/ecma402-abstract","rank":2654,"version":"3.2.0","status":"scanned","files":50,"parse_errors":0,"sites":5,"result":"sites_found"}
+{"package":"react-native","rank":2740,"version":"0.89.1","status":"scanned","files":656,"parse_errors":170,"sites":0,"result":"no_pattern"}
+{"package":"react-select","rank":4005,"version":"5.10.2","status":"scanned","files":51,"parse_errors":0,"sites":2,"result":"sites_found"}
+{"package":"react-native-web","rank":4082,"version":"0.22.0","status":"scanned","files":203,"parse_errors":0,"sites":1,"result":"sites_found"}
+{"package":"use-intl","rank":4122,"version":"4.16.2","status":"scanned","files":16,"parse_errors":0,"sites":8,"result":"sites_found"}

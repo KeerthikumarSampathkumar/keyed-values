@@ -1,0 +1,63 @@
+{
+  "stage1": {
+    "run_utc": "2026-12-25T07:25:37.053Z",
+    "top_file": "/tmp/v2/hi/lib/top.js",
+    "n_requested": 5000,
+    "n_listed": 5000,
+    "ok": 5000,
+    "not_found": 0,
+    "failed": 0,
+    "candidates": 8,
+    "by_library": {
+      "lodash.memoize": 1,
+      "memoizee": 0,
+      "mem": 0,
+      "p-memoize": 0,
+      "fast-memoize": 0,
+      "@formatjs/fast-memoize": 4,
+      "nano-memoize": 0,
+      "moize": 0,
+      "memoize-one": 3,
+      "micro-memoize": 0,
+      "memoizerific": 0
+    }
+  },
+  "stage2": {
+    "run_utc": "2026-12-25T07:25:49.688Z",
+    "packages": 8,
+    "sites": 22,
+    "by_class": {
+      "custom_key": 5,
+      "all_args_default": 8,
+      "single_param": 2,
+      "unresolved": 7
+    },
+    "pkg_status": {
+      "sites_found": 6,
+      "no_pattern": 2
+    }
+  },
+  "stage2_sensitivity": {
+    "run_utc": "2026-12-25T07:26:32.980Z",
+    "packages": 8,
+    "sites": 32,
+    "by_class": {
+      "custom_key": 5,
+      "unresolved": 17,
+      "all_args_default": 8,
+      "single_param": 2
+    },
+    "pkg_status": {
+      "sites_found": 7,
+      "no_pattern": 1
+    }
+  },
+  "micro_memoize_supplementary": {
+    "note": "written after the Stage 0 result; not part of the pre-registered classification",
+    "package": "micro-memoize@5.2.4",
+    "export_used": "named export memoize",
+    "second_call_b": 3,
+    "calls": 2,
+    "class_if_probed_this_way": "all_args"
+  }
+}
