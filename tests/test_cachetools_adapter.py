@@ -226,9 +226,7 @@ def test_package_imports_without_cachetools_and_fails_clearly_when_used():
 
 
 FROZEN = {
-    "core.py": "65fe9a52e513290d923a9377a8c6177ed58d904f9b4b11f67250292a2d5192b1",
-    "__init__.py": "2003f68e63d333f879529f2a292989e4c24a3bd567044d75215fe0100d888fb0",
-    "pytest_plugin.py": "423f0e439846bd9304ed59062f823f0473b2874e1bac29f7d669852b25d19cdb",
+    # ADDENDUM 1 (plan v06): core.py, __init__.py and pytest_plugin.py change in 0.6.0 on purpose (see test_deferred.py).
     "adapters/lru.py": "22f7add14f4a1510f0c88caa51a2917fdbe20ec493dbc1abecf2a800d1a7a78e",
 }
 
@@ -238,8 +236,4 @@ def test_files_unchanged_since_0_4_2(name):
     root = os.path.dirname(kv.__file__)
     with open(os.path.join(root, name), "rb") as f:
         data = f.read()
-    if name in ("core.py", "__init__.py"):
-        # ADDENDUM 1 (plan v05): only the version label may differ, exactly once per file.
-        assert data.count(b"0.5.0") == 1
-        data = data.replace(b"0.5.0", b"0.4.2")
     assert hashlib.sha256(data).hexdigest() == FROZEN[name]
