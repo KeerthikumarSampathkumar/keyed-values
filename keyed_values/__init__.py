@@ -5,4 +5,4 @@ from .core import (cached, Cache, track, source, read, mark_private, untracked, 
                    ConsistencyError, PrivateError, OverKey, InventoryEntry, MISSING,
                    flush, pending, clear_pending, FlushReport)
 
-__version__ = "0.7.0"
+__version__ = "0.8.0"
