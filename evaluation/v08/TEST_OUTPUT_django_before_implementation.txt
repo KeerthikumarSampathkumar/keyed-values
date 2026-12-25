@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+collecting ... collected 14 items
+tests/test_django_views.py::test_11_a_view_reading_the_user_with_a_path_only_key_is_reported[strict] PASSED [  7%]
+tests/test_django_views.py::test_11_a_view_reading_the_user_with_a_path_only_key_is_reported[deferred] PASSED [ 14%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[GET.get-strict] PASSED [ 21%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[GET.get-deferred] PASSED [ 28%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[GET[...]-strict] PASSED [ 35%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[GET[...]-deferred] PASSED [ 42%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[META.get-strict] PASSED [ 50%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[META.get-deferred] PASSED [ 57%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[headers.get-strict] PASSED [ 64%]
+tests/test_django_views.py::test_12_reads_of_query_string_and_headers_are_reported[headers.get-deferred] PASSED [ 71%]
+tests/test_django_views.py::test_13_a_clean_view_gives_no_finding[strict] PASSED [ 78%]
+tests/test_django_views.py::test_13_a_clean_view_gives_no_finding[deferred] PASSED [ 85%]
+tests/test_django_views.py::test_13_a_key_that_covers_the_input_read_gives_no_finding[strict] PASSED [ 92%]
+tests/test_django_views.py::test_13_a_key_that_covers_the_input_read_gives_no_finding[deferred] PASSED [100%]
+============================== 14 passed in 0.21s ==============================
