@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.8.0 - 2026-12-25
+
+### Added
+- `keyed_values.adapters.flask_caching_cache.checked`: `cache = checked(Cache(app))` makes `@cache.memoize(...)` also run the checks, with the decorator lines unchanged.
+  The key is Flask-Caching's own (its public `make_cache_key`), so `args_to_ignore` and the other key options are honoured. An argument left out of the key with `args_to_ignore` is reported if the function uses it.
+  `ignore=` declares a deliberate omission (an unchecked promise). `delete_memoized` clears both stores. Off mode is the real Flask-Caching decorator.
+- Tests showing that ordinary Django views are already checked by the cachetools adapter (user, `request.GET`, `request.META`, `request.headers`). No library change was needed for these.
+- Acceptance tests, written and committed before the code: `tests/test_flask_caching_adapter.py` (29) and `tests/test_django_views.py` (14); plan, addendum and results in `evaluation/v08/`.
+
+### Known limits
+- **No third-party project was tried.** The tests use small functions with the real Flask-Caching 2.5.1 and real Django 6.1.4 request objects. Nothing is claimed about how often real projects can use this.
+- If `unless`, `forced_update`, `is_stale`, `response_filter` or `cache_none` is passed, the function is not checked: the real decorator is used and a warning says so.
+- Not covered: Flask `@cache.cached` views, Django `cache_page`, `memoize` on methods. `ignore=` is a promise the tool does not check.
+- The new tests need `flask-caching`, `flask` and `django` installed.
+
+### Unchanged
+- The checking logic. `core.py` and `__init__.py` differ from 0.7.0 only in the version label; `pytest_plugin.py`, `adapters/lru.py` and `adapters/cachetools_cache.py` are byte-identical.
+
 ## 0.7.0 - 2026-12-25
 
 ### Added

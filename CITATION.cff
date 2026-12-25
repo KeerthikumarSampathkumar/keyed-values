@@ -7,7 +7,7 @@ authors:
     family-names: Sampathkumar
     affiliation: "Independent Researcher, Chengalpattu, India"
     orcid: "https://orcid.org/0009-0005-5615-015X"
-version: 0.7.0
+version: 0.8.0
 date-released: 2026-12-25
 license: Apache-2.0
 keywords: [caching, cache key, data leakage, multi-tenancy, dynamic analysis, software testing, CWE-524]

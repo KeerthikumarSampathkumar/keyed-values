@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.7.0).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.8.0).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -156,6 +156,18 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.8.0
+
+- **Flask-Caching.** `from keyed_values.adapters.flask_caching_cache import checked` and `cache = checked(Cache(app))`; the `@cache.memoize(...)` lines stay as they are.
+  The key is Flask-Caching's own, so `args_to_ignore` works as usual, and an argument you leave out with it is reported if the function uses it. `ignore=("b",)` on `memoize` declares a deliberate omission (an unchecked promise; a wrong one hides a real leak).
+  If you pass `unless`, `forced_update`, `is_stale`, `response_filter` or `cache_none`, that function is not checked and a warning says so.
+- **Django views** need no new code. Use the cachetools adapter with a key built from the request, for example
+  `@cached(cache, key=lambda request: hashkey(request.path))`; a view that also reads `request.user`, `request.GET`, `request.META` or `request.headers` is then reported.
+  Django's own `cache_page` and Flask `@cache.cached` views are **not** covered yet.
+- **Result, stated plainly.** 43 acceptance tests, written before the code, pass; nothing was skipped. **No third-party project was tried**, so this release says nothing about how often real projects can use it.
+  Details: [`evaluation/v08/RESULTS_v08.md`](evaluation/v08/RESULTS_v08.md). The new tests need `flask-caching`, `flask` and `django` installed.
+- The checking logic is unchanged. The evaluations of the bug sets were run on 0.4.2 and stay tied to the `v0.4.2` tag.
+
 ## Changes in 0.7.0
 
 - **`ignore=` in the cachetools adapter.** `@cached(cache, key=my_key, ignore=("timeout",))` declares that `timeout` cannot change the result, so leaving it out of the key is not reported.
@@ -222,12 +234,13 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 
 | Path | Contents |
 | --- | --- |
-| `keyed_values/core.py` | The library (0.7.0; checking logic as in 0.4.2, plus deferred mode) |
-| `keyed_values/adapters/` | Drop-in adapters: `lru_cache`, and `cachetools_cache` (`cached`, `cachedmethod`) |
+| `keyed_values/core.py` | The library (0.8.0; checking logic as in 0.4.2, plus deferred mode) |
+| `keyed_values/adapters/` | Adapters: `lru_cache`, `cachetools_cache` (`cached`, `cachedmethod`), `flask_caching_cache` (`checked`, for `memoize`) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
 | `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
 | `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
+| `evaluation/v08/` | 0.8.0 plan, spike notes, tests output and results (no third-party project tried) |
 | `evaluation/v07/` | 0.7.0 plan, tests output, airbyte-cdk acceptance logs and results (bar met) |
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
 | `evaluation/js-key-omission/` | Third external test (JavaScript): plan, scripts, tests, results; archived at the DOI under Citing |
