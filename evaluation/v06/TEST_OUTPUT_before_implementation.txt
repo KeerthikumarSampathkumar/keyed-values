@@ -1,0 +1,653 @@
+============================= test session starts ==============================
+collecting ... collected 33 items
+tests/test_deferred.py::test_1_call_count_equals_an_ordinary_memo_cache_before_any_flush FAILED [  3%]
+tests/test_deferred.py::test_2_a_hit_does_not_call_the_function_and_a_miss_calls_it_once FAILED [  6%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[0] FAILED [  9%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[1] FAILED [ 12%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[2] FAILED [ 15%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[3] FAILED [ 18%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[4] FAILED [ 21%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[5] FAILED [ 24%]
+tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[6] FAILED [ 27%]
+tests/test_deferred.py::test_4a_published_numbers_in_warn_mode_are_unchanged PASSED [ 30%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[original-cases] FAILED [ 33%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[heldout-cases_heldout] FAILED [ 36%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[third-cases_third] FAILED [ 39%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth-cases_fourth] FAILED [ 42%]
+tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth_out-cases_fourth_out] FAILED [ 45%]
+tests/test_deferred.py::test_5a_clearing_a_core_cache_also_clears_the_checker_store FAILED [ 48%]
+tests/test_deferred.py::test_5b_cachetools_adapter_cache_clear_in_deferred_mode FAILED [ 51%]
+tests/test_deferred.py::test_5c_lru_adapter_cache_clear_in_deferred_mode FAILED [ 54%]
+tests/test_deferred.py::test_6_queue_is_bounded_and_the_report_says_what_was_dropped FAILED [ 57%]
+tests/test_deferred.py::test_7_flush_raises_the_first_finding_and_a_second_flush_is_empty FAILED [ 60%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_core.py] PASSED [ 63%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_adapters.py] PASSED [ 66%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_inventory.py] PASSED [ 69%]
+tests/test_deferred.py::test_8a_existing_script_suites_still_pass[tests/test_overkeying.py] PASSED [ 72%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_adapter_cache_clear.py] PASSED [ 75%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_warn_private.py] PASSED [ 78%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[tests/test_cachetools_adapter.py] PASSED [ 81%]
+tests/test_deferred.py::test_8b_existing_pytest_suites_still_pass[ci_tests/test_cache_keys.py] PASSED [ 84%]
+tests/test_deferred.py::test_9_plugin_deferred_mode_keeps_call_counts_and_fails_on_a_leak FAILED [ 87%]
+tests/test_deferred.py::test_10_core_change_is_additive PASSED           [ 90%]
+tests/test_deferred.py::test_12_source_snapshot_keeps_a_state_dependent_finding FAILED [ 93%]
+tests/test_deferred.py::test_13a_argument_snapshot_replays_call_time_values FAILED [ 96%]
+tests/test_deferred.py::test_13b_uncopyable_arguments_are_counted_and_still_replayed FAILED [100%]
+=================================== FAILURES ===================================
+_______ test_1_call_count_equals_an_ordinary_memo_cache_before_any_flush _______
+    def test_1_call_count_equals_an_ordinary_memo_cache_before_any_flush():
+        plain, memo = [], {}
+        for x in SEQUENCE:
+            if x not in memo:
+                plain.append(x)
+                memo[x] = x * 10
+>       calls, out = counted("deferred")
+                     ^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:57: in counted
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_______ test_2_a_hit_does_not_call_the_function_and_a_miss_calls_it_once _______
+    def test_2_a_hit_does_not_call_the_function_and_a_miss_calls_it_once():
+>       reset("deferred")
+tests/test_deferred.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[0] ____________
+i = 0
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[1] ____________
+i = 1
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[2] ____________
+i = 2
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[3] ____________
+i = 3
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[4] ____________
+i = 4
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[5] ____________
+i = 5
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_3_deferred_gives_the_same_findings_as_warn_mode[6] ____________
+i = 6
+    @pytest.mark.parametrize("i", range(7))
+    def test_3_deferred_gives_the_same_findings_as_warn_mode(i):
+        name, key, fn, steps, shared, expected = _scenarios()[i]
+        baseline = _run_scenario("warn", key, fn, steps, shared, i)
+>       deferred = _run_scenario("deferred", key, fn, steps, shared, i)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_deferred.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:128: in _run_scenario
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_______ test_4b_deferred_matches_warn_mode_case_by_case[original-cases] ________
+name = 'original'
+casemod = <module 'cases' from '/home/claude/v06/repo/evaluation/real-bugs/cases.py'>
+    @pytest.mark.parametrize("name,casemod", CASE_SETS)
+    def test_4b_deferred_matches_warn_mode_case_by_case(name, casemod):
+        mismatches = []
+        for case in casemod.CASES:
+            kv.configure(mode="warn")
+            base = _all_runs(casemod, case, deferred=False)
+>           kv.configure(mode="deferred")
+tests/test_deferred.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = None
+runtime_consistency = None, synthesize = None, overkeying = None
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+____ test_4b_deferred_matches_warn_mode_case_by_case[heldout-cases_heldout] ____
+name = 'heldout'
+casemod = <module 'cases_heldout' from '/home/claude/v06/repo/evaluation/real-bugs/cases_heldout.py'>
+    @pytest.mark.parametrize("name,casemod", CASE_SETS)
+    def test_4b_deferred_matches_warn_mode_case_by_case(name, casemod):
+        mismatches = []
+        for case in casemod.CASES:
+            kv.configure(mode="warn")
+            base = _all_runs(casemod, case, deferred=False)
+>           kv.configure(mode="deferred")
+tests/test_deferred.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = None
+runtime_consistency = None, synthesize = None, overkeying = None
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+______ test_4b_deferred_matches_warn_mode_case_by_case[third-cases_third] ______
+name = 'third'
+casemod = <module 'cases_third' from '/home/claude/v06/repo/evaluation/real-bugs/cases_third.py'>
+    @pytest.mark.parametrize("name,casemod", CASE_SETS)
+    def test_4b_deferred_matches_warn_mode_case_by_case(name, casemod):
+        mismatches = []
+        for case in casemod.CASES:
+            kv.configure(mode="warn")
+            base = _all_runs(casemod, case, deferred=False)
+>           kv.configure(mode="deferred")
+tests/test_deferred.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = None
+runtime_consistency = None, synthesize = None, overkeying = None
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_____ test_4b_deferred_matches_warn_mode_case_by_case[fourth-cases_fourth] _____
+name = 'fourth'
+casemod = <module 'cases_fourth' from '/home/claude/v06/repo/evaluation/real-bugs/cases_fourth.py'>
+    @pytest.mark.parametrize("name,casemod", CASE_SETS)
+    def test_4b_deferred_matches_warn_mode_case_by_case(name, casemod):
+        mismatches = []
+        for case in casemod.CASES:
+            kv.configure(mode="warn")
+            base = _all_runs(casemod, case, deferred=False)
+>           kv.configure(mode="deferred")
+tests/test_deferred.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = None
+runtime_consistency = None, synthesize = None, overkeying = None
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_ test_4b_deferred_matches_warn_mode_case_by_case[fourth_out-cases_fourth_out] _
+name = 'fourth_out'
+casemod = <module 'cases_fourth_out' from '/home/claude/v06/repo/evaluation/real-bugs/cases_fourth_out.py'>
+    @pytest.mark.parametrize("name,casemod", CASE_SETS)
+    def test_4b_deferred_matches_warn_mode_case_by_case(name, casemod):
+        mismatches = []
+        for case in casemod.CASES:
+            kv.configure(mode="warn")
+            base = _all_runs(casemod, case, deferred=False)
+>           kv.configure(mode="deferred")
+tests/test_deferred.py:196: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = None
+runtime_consistency = None, synthesize = None, overkeying = None
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_________ test_5a_clearing_a_core_cache_also_clears_the_checker_store __________
+    def test_5a_clearing_a_core_cache_also_clears_the_checker_store():
+>       reset()
+tests/test_deferred.py:211: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+___________ test_5b_cachetools_adapter_cache_clear_in_deferred_mode ____________
+    def test_5b_cachetools_adapter_cache_clear_in_deferred_mode():
+        cachetools = pytest.importorskip("cachetools")
+        from keyed_values.adapters.cachetools_cache import cached as ct_cached
+>       reset()
+tests/test_deferred.py:238: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_______________ test_5c_lru_adapter_cache_clear_in_deferred_mode _______________
+    def test_5c_lru_adapter_cache_clear_in_deferred_mode():
+        from keyed_values.adapters import lru_cache
+>       reset()
+tests/test_deferred.py:256: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_________ test_6_queue_is_bounded_and_the_report_says_what_was_dropped _________
+    def test_6_queue_is_bounded_and_the_report_says_what_was_dropped():
+>       reset()
+tests/test_deferred.py:274: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+______ test_7_flush_raises_the_first_finding_and_a_second_flush_is_empty _______
+    def test_7_flush_raises_the_first_finding_and_a_second_flush_is_empty():
+>       reset()
+tests/test_deferred.py:289: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+______ test_9_plugin_deferred_mode_keeps_call_counts_and_fails_on_a_leak _______
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-5/test_9_plugin_deferred_mode_ke0')
+    def test_9_plugin_deferred_mode_keeps_call_counts_and_fails_on_a_leak(tmp_path):
+        good = _plugin_run(tmp_path, "(r.path, r.user.id)", "deferred")
+>       assert good.returncode == 0, good.stdout[-800:]
+E       AssertionError: 
+E       assert 4 == 0
+E        +  where 4 = CompletedProcess(args=['/usr/local/bin/python3', '-m', 'pytest', '-q', '-p', 'keyed_values.pytest_plugin', '--keyed-values=deferred', '/tmp/pytest-of-root/pytest-5/test_9_plugin_deferred_mode_ke0/test_sample.py'], returncode=4, stdout='', stderr="ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: argument --keyed-values: invalid choice: 'deferred' (choose from 'off', 'warn', 'strict')\n  inifile: None\n  rootdir: /tmp/pytest-of-root/pytest-5/test_9_plugin_deferred_mode_ke0\n\n").returncode
+tests/test_deferred.py:366: AssertionError
+___________ test_12_source_snapshot_keeps_a_state_dependent_finding ____________
+    def test_12_source_snapshot_keeps_a_state_dependent_finding():
+        cur = {"u": NS(id=1, name="a")}
+        kv.source("t12_user", lambda: cur["u"])
+    
+        def run(mode):
+            reset(mode)
+    
+            @kv.cached(key=lambda q: (q, kv.read("t12_user").id), cache=kv.Cache("t12-" + mode))
+            def f(q):
+                return f"{q}:{kv.read('t12_user').name}"
+    
+            cur["u"] = NS(id=1, name="a")
+            f("q")
+            cur["u"] = NS(id=1, name="b")                   # same id, different data, between the calls
+            f("q")
+            if mode == "deferred":
+                kv.flush(raise_on_violation=False)
+            return kinds()
+    
+        assert run("warn") == ["consistency"]
+>       assert run("deferred") == ["consistency"]
+               ^^^^^^^^^^^^^^^
+tests/test_deferred.py:414: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:399: in run
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_____________ test_13a_argument_snapshot_replays_call_time_values ______________
+    def test_13a_argument_snapshot_replays_call_time_values():
+        def run(mode):
+            reset(mode)
+    
+            @kv.cached(key=lambda r: (r.path, r.user.id), cache=kv.Cache("t13a-" + mode))
+            def ident(r):
+                return r.user.name
+    
+            r = req(1)
+            ident(r)
+            r.user.name = "changed after the first call"    # the same object, mutated
+            ident(r)
+            if mode == "deferred":
+                kv.flush(raise_on_violation=False)
+            return kinds()
+    
+        assert run("warn") == ["consistency"]
+>       assert run("deferred") == ["consistency"]
+               ^^^^^^^^^^^^^^^
+tests/test_deferred.py:434: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:419: in run
+    reset(mode)
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+_________ test_13b_uncopyable_arguments_are_counted_and_still_replayed _________
+    def test_13b_uncopyable_arguments_are_counted_and_still_replayed():
+>       reset()
+tests/test_deferred.py:438: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_deferred.py:29: in reset
+    kv.configure(mode=mode, overkeying=False, verify_compute=True, runtime_consistency=True, synthesize=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+mode = 'deferred', identity_fields = None, verify_compute = True
+runtime_consistency = True, synthesize = True, overkeying = False
+    def configure(mode: Optional[str] = None, identity_fields=None, verify_compute=None,
+                  runtime_consistency=None, synthesize=None, overkeying=None):
+        for name, val in (("verify_compute", verify_compute), ("runtime_consistency", runtime_consistency),
+                          ("synthesize", synthesize), ("overkeying", overkeying)):
+            if val is not None:
+                _config[name] = bool(val)
+        if mode is not None:
+            if mode not in ("strict", "warn", "off"):
+>               raise ValueError("mode must be strict, warn or off")
+E               ValueError: mode must be strict, warn or off
+keyed_values/core.py:144: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_deferred.py::test_1_call_count_equals_an_ordinary_memo_cache_before_any_flush
+FAILED tests/test_deferred.py::test_2_a_hit_does_not_call_the_function_and_a_miss_calls_it_once
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[0]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[1]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[2]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[3]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[4]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[5]
+FAILED tests/test_deferred.py::test_3_deferred_gives_the_same_findings_as_warn_mode[6]
+FAILED tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[original-cases]
+FAILED tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[heldout-cases_heldout]
+FAILED tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[third-cases_third]
+FAILED tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth-cases_fourth]
+FAILED tests/test_deferred.py::test_4b_deferred_matches_warn_mode_case_by_case[fourth_out-cases_fourth_out]
+FAILED tests/test_deferred.py::test_5a_clearing_a_core_cache_also_clears_the_checker_store
+FAILED tests/test_deferred.py::test_5b_cachetools_adapter_cache_clear_in_deferred_mode
+FAILED tests/test_deferred.py::test_5c_lru_adapter_cache_clear_in_deferred_mode
+FAILED tests/test_deferred.py::test_6_queue_is_bounded_and_the_report_says_what_was_dropped
+FAILED tests/test_deferred.py::test_7_flush_raises_the_first_finding_and_a_second_flush_is_empty
+FAILED tests/test_deferred.py::test_9_plugin_deferred_mode_keeps_call_counts_and_fails_on_a_leak
+FAILED tests/test_deferred.py::test_12_source_snapshot_keeps_a_state_dependent_finding
+FAILED tests/test_deferred.py::test_13a_argument_snapshot_replays_call_time_values
+FAILED tests/test_deferred.py::test_13b_uncopyable_arguments_are_counted_and_still_replayed
+======================== 23 failed, 10 passed in 1.64s =========================
