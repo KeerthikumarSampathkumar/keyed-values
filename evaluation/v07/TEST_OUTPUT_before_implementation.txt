@@ -1,0 +1,731 @@
+============================= test session starts ==============================
+collecting ... collected 36 items
+tests/test_adapter_ignore.py::test_1_off_mode_accepts_ignore_and_is_the_real_cachetools FAILED [  2%]
+tests/test_adapter_ignore.py::test_2_control_without_ignore_reports_the_omitted_input[strict] PASSED [  5%]
+tests/test_adapter_ignore.py::test_2_control_without_ignore_reports_the_omitted_input[warn] PASSED [  8%]
+tests/test_adapter_ignore.py::test_2_control_without_ignore_reports_the_omitted_input[deferred] PASSED [ 11%]
+tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[strict] FAILED [ 13%]
+tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[warn] FAILED [ 16%]
+tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[deferred] FAILED [ 19%]
+tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[strict] FAILED [ 22%]
+tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[warn] FAILED [ 25%]
+tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[deferred] FAILED [ 27%]
+tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[strict] FAILED [ 30%]
+tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[warn] FAILED [ 33%]
+tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[deferred] FAILED [ 36%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[strict] FAILED [ 38%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[warn] FAILED [ 41%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[deferred] FAILED [ 44%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[strict] FAILED [ 47%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[warn] FAILED [ 50%]
+tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[deferred] FAILED [ 52%]
+tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[strict] FAILED [ 55%]
+tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[warn] FAILED [ 58%]
+tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[deferred] FAILED [ 61%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[strict] FAILED [ 63%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[warn] FAILED [ 66%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[deferred] FAILED [ 69%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[strict] FAILED [ 72%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[warn] FAILED [ 75%]
+tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[deferred] FAILED [ 77%]
+tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[off] FAILED [ 80%]
+tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[strict] FAILED [ 83%]
+tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[warn] FAILED [ 86%]
+tests/test_adapter_ignore.py::test_8_deferred_with_ignore_gives_no_finding_and_the_call_count_of_a_normal_cache FAILED [ 88%]
+tests/test_adapter_ignore.py::test_9_references_are_the_060_files PASSED [ 91%]
+tests/test_adapter_ignore.py::test_9_plugin_and_lru_adapter_are_byte_identical_to_060 PASSED [ 94%]
+tests/test_adapter_ignore.py::test_9_core_and_init_differ_from_060_only_in_the_version_label PASSED [ 97%]
+tests/test_adapter_ignore.py::test_10_existing_suites_still_pass PASSED  [100%]
+=================================== FAILURES ===================================
+__________ test_1_off_mode_accepts_ignore_and_is_the_real_cachetools ___________
+    def test_1_off_mode_accepts_ignore_and_is_the_real_cachetools():
+        kv.configure(mode="off")
+        calls = []
+        cache = cachetools.LRUCache(maxsize=2)
+    
+>       @cached(cache, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:68: TypeError
+________ test_2_with_ignore_the_declared_input_is_not_reported[strict] _________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_2_with_ignore_the_declared_input_is_not_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0):
+                return a * 100 + b
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1}), ((1,), {"b": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:96: TypeError
+_________ test_2_with_ignore_the_declared_input_is_not_reported[warn] __________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_2_with_ignore_the_declared_input_is_not_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0):
+                return a * 100 + b
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1}), ((1,), {"b": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:96: TypeError
+_______ test_2_with_ignore_the_declared_input_is_not_reported[deferred] ________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_2_with_ignore_the_declared_input_is_not_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0):
+                return a * 100 + b
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1}), ((1,), {"b": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:100: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:96: TypeError
+_____________ test_3_an_undeclared_leak_is_still_reported[strict] ______________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_3_an_undeclared_leak_is_still_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0, c=0):
+                return a * 100 + b + c * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:109: TypeError
+______________ test_3_an_undeclared_leak_is_still_reported[warn] _______________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_3_an_undeclared_leak_is_still_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0, c=0):
+                return a * 100 + b + c * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:109: TypeError
+____________ test_3_an_undeclared_leak_is_still_reported[deferred] _____________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_3_an_undeclared_leak_is_still_reported(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+            def f(a, b=0, c=0):
+                return a * 100 + b + c * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:113: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:109: TypeError
+______________ test_4_a_name_prefix_is_not_a_path_prefix[strict] _______________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_a_name_prefix_is_not_a_path_prefix(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+            def f(a, timeout=0):
+                return a * 100 + timeout
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1}), ((1,), {"timeout": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:123: TypeError
+_______________ test_4_a_name_prefix_is_not_a_path_prefix[warn] ________________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_a_name_prefix_is_not_a_path_prefix(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+            def f(a, timeout=0):
+                return a * 100 + timeout
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1}), ((1,), {"timeout": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:123: TypeError
+_____________ test_4_a_name_prefix_is_not_a_path_prefix[deferred] ______________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_a_name_prefix_is_not_a_path_prefix(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+            def f(a, timeout=0):
+                return a * 100 + timeout
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1}), ((1,), {"timeout": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("time",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:123: TypeError
+____________ test_4_an_entry_hides_attribute_reads_below_it[strict] ____________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_attribute_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts.timeout
+                return f
+            return build
+        calls = [((1, NS(timeout=1)), {}), ((1, NS(timeout=2)), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:135: TypeError
+_____________ test_4_an_entry_hides_attribute_reads_below_it[warn] _____________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_attribute_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts.timeout
+                return f
+            return build
+        calls = [((1, NS(timeout=1)), {}), ((1, NS(timeout=2)), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:135: TypeError
+___________ test_4_an_entry_hides_attribute_reads_below_it[deferred] ___________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_attribute_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts.timeout
+                return f
+            return build
+        calls = [((1, NS(timeout=1)), {}), ((1, NS(timeout=2)), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:135: TypeError
+______________ test_4_an_entry_hides_item_reads_below_it[strict] _______________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_item_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts["timeout"]
+                return f
+            return build
+        calls = [((1, {"timeout": 1}), {}), ((1, {"timeout": 2}), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:149: TypeError
+_______________ test_4_an_entry_hides_item_reads_below_it[warn] ________________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_item_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts["timeout"]
+                return f
+            return build
+        calls = [((1, {"timeout": 1}), {}), ((1, {"timeout": 2}), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:149: TypeError
+_____________ test_4_an_entry_hides_item_reads_below_it[deferred] ______________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_4_an_entry_hides_item_reads_below_it(mode):
+        def mk(ignore):
+            def build():
+                @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+                def f(a, opts):
+                    return a * 100 + opts["timeout"]
+                return f
+            return build
+        calls = [((1, {"timeout": 1}), {}), ((1, {"timeout": 2}), {})]
+>       assert about(observe(mode, mk(()), calls), "opts")            # control
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=ignore)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:149: TypeError
+__________ test_5_a_bare_string_is_one_entry_not_its_letters[strict] ___________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_5_a_bare_string_is_one_entry_not_its_letters(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+            def f(a, timeout=0, tail=0):
+                return a * 100 + timeout + tail * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1, "tail": 1}), ((1,), {"timeout": 2, "tail": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:164: TypeError
+___________ test_5_a_bare_string_is_one_entry_not_its_letters[warn] ____________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_5_a_bare_string_is_one_entry_not_its_letters(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+            def f(a, timeout=0, tail=0):
+                return a * 100 + timeout + tail * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1, "tail": 1}), ((1,), {"timeout": 2, "tail": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:164: TypeError
+_________ test_5_a_bare_string_is_one_entry_not_its_letters[deferred] __________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_5_a_bare_string_is_one_entry_not_its_letters(mode):
+        def build():
+            @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+            def f(a, timeout=0, tail=0):
+                return a * 100 + timeout + tail * 10
+            return f
+>       texts = observe(mode, build, [((1,), {"timeout": 1, "tail": 1}), ((1,), {"timeout": 2, "tail": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    def build():
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore="timeout")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:164: TypeError
+_______ test_6_cachedmethod_ignore_hides_the_declared_input_only[strict] _______
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_ignore_hides_the_declared_input_only(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+                def m(self, a, b=0, c=0):
+                    return a * 100 + b + c * 10
+            return C().m
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:178: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:182: TypeError
+________ test_6_cachedmethod_ignore_hides_the_declared_input_only[warn] ________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_ignore_hides_the_declared_input_only(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+                def m(self, a, b=0, c=0):
+                    return a * 100 + b + c * 10
+            return C().m
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:178: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:182: TypeError
+______ test_6_cachedmethod_ignore_hides_the_declared_input_only[deferred] ______
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_ignore_hides_the_declared_input_only(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+                def m(self, a, b=0, c=0):
+                    return a * 100 + b + c * 10
+            return C().m
+>       texts = observe(mode, build, [((1,), {"b": 1, "c": 1}), ((1,), {"b": 2, "c": 2})])
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:178: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a, b=0, c=0: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:182: TypeError
+____________ test_6_cachedmethod_still_does_not_check_self[strict] _____________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_still_does_not_check_self(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+                    self.k = 1
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+                def m(self, a):
+                    return a + self.k
+            return C().m
+>       assert observe(mode, build, [((1,), {}), ((1,), {})]) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:194: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+            self.k = 1
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:199: TypeError
+_____________ test_6_cachedmethod_still_does_not_check_self[warn] ______________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_still_does_not_check_self(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+                    self.k = 1
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+                def m(self, a):
+                    return a + self.k
+            return C().m
+>       assert observe(mode, build, [((1,), {}), ((1,), {})]) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:194: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+            self.k = 1
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:199: TypeError
+___________ test_6_cachedmethod_still_does_not_check_self[deferred] ____________
+mode = 'deferred'
+    @pytest.mark.parametrize("mode", CHECKED_MODES)
+    def test_6_cachedmethod_still_does_not_check_self(mode):
+        def build():
+            class C:
+                def __init__(self):
+                    self.cache = cachetools.LRUCache(10)
+                    self.k = 1
+    
+                @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+                def m(self, a):
+                    return a + self.k
+            return C().m
+>       assert observe(mode, build, [((1,), {}), ((1,), {})]) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_adapter_ignore.py:203: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_adapter_ignore.py:39: in observe
+    f = build()
+        ^^^^^^^
+tests/test_adapter_ignore.py:194: in build
+    class C:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+    class C:
+        def __init__(self):
+            self.cache = cachetools.LRUCache(10)
+            self.k = 1
+    
+>       @cachedmethod(lambda self: self.cache, key=lambda self, a: hashkey(a), ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cachedmethod() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:199: TypeError
+___________ test_7_attributes_and_clear_still_work_with_ignore[off] ____________
+mode = 'off'
+    @pytest.mark.parametrize("mode", ["off", "strict", "warn"])
+    def test_7_attributes_and_clear_still_work_with_ignore(mode):
+        kv.configure(mode=mode)
+        cache = cachetools.LRUCache(10)
+        ran = []
+    
+>       @cached(cache, key=lambda a: hashkey(a), info=True, ignore=("zzz",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:214: TypeError
+__________ test_7_attributes_and_clear_still_work_with_ignore[strict] __________
+mode = 'strict'
+    @pytest.mark.parametrize("mode", ["off", "strict", "warn"])
+    def test_7_attributes_and_clear_still_work_with_ignore(mode):
+        kv.configure(mode=mode)
+        cache = cachetools.LRUCache(10)
+        ran = []
+    
+>       @cached(cache, key=lambda a: hashkey(a), info=True, ignore=("zzz",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:214: TypeError
+___________ test_7_attributes_and_clear_still_work_with_ignore[warn] ___________
+mode = 'warn'
+    @pytest.mark.parametrize("mode", ["off", "strict", "warn"])
+    def test_7_attributes_and_clear_still_work_with_ignore(mode):
+        kv.configure(mode=mode)
+        cache = cachetools.LRUCache(10)
+        ran = []
+    
+>       @cached(cache, key=lambda a: hashkey(a), info=True, ignore=("zzz",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:214: TypeError
+_ test_8_deferred_with_ignore_gives_no_finding_and_the_call_count_of_a_normal_cache _
+    def test_8_deferred_with_ignore_gives_no_finding_and_the_call_count_of_a_normal_cache():
+        kv.configure(mode="deferred")
+        ran = []
+    
+>       @cached(cachetools.LRUCache(10), key=key_a, ignore=("b",))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: cached() got an unexpected keyword argument 'ignore'
+tests/test_adapter_ignore.py:235: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_adapter_ignore.py::test_1_off_mode_accepts_ignore_and_is_the_real_cachetools
+FAILED tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[strict]
+FAILED tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[warn]
+FAILED tests/test_adapter_ignore.py::test_2_with_ignore_the_declared_input_is_not_reported[deferred]
+FAILED tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[strict]
+FAILED tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[warn]
+FAILED tests/test_adapter_ignore.py::test_3_an_undeclared_leak_is_still_reported[deferred]
+FAILED tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[strict]
+FAILED tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[warn]
+FAILED tests/test_adapter_ignore.py::test_4_a_name_prefix_is_not_a_path_prefix[deferred]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[strict]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[warn]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_attribute_reads_below_it[deferred]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[strict]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[warn]
+FAILED tests/test_adapter_ignore.py::test_4_an_entry_hides_item_reads_below_it[deferred]
+FAILED tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[strict]
+FAILED tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[warn]
+FAILED tests/test_adapter_ignore.py::test_5_a_bare_string_is_one_entry_not_its_letters[deferred]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[strict]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[warn]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_ignore_hides_the_declared_input_only[deferred]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[strict]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[warn]
+FAILED tests/test_adapter_ignore.py::test_6_cachedmethod_still_does_not_check_self[deferred]
+FAILED tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[off]
+FAILED tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[strict]
+FAILED tests/test_adapter_ignore.py::test_7_attributes_and_clear_still_work_with_ignore[warn]
+FAILED tests/test_adapter_ignore.py::test_8_deferred_with_ignore_gives_no_finding_and_the_call_count_of_a_normal_cache
+========================= 29 failed, 7 passed in 2.84s =========================
