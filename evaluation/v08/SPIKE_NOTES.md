@@ -1,0 +1,6 @@
+# Spike notes (exploratory, before PLAN_v08.md)
+
+- **Django views.** The existing cachetools adapter, with a hand-written key, already catches leaks through `request.user.name`, `request.GET`, `request.META` and `request.headers` (strict and deferred), and is quiet for a clean view and for a key that covers the query string. No new library code is needed for ordinary views.
+- **Django `cache_page`** was not tried: its key depends on `Vary` headers learned from the response, which would have to be emulated.
+- **Flask-Caching `memoize`.** `make_cache_key` is a public attribute of the decorated function. It was stable, differed by an argument that is in the key, did not call the function and did not add cache entries. Whether it works outside an app context was not established.
+- **Flask-Caching `cached` views.** Swapping the tracked request into Flask's request context so the view's reads are seen is possible in principle. In the run, one of my routes was set up wrongly (`BuildError`: the view function was not registered as a route), so that result says nothing. One failure is real: in strict mode the key built with `query_string=True` failed with `TypeError: _DictMethod.__call__() got an unexpected keyword argument 'multi'`, because the core's tracking wrapper does not pass keyword arguments such as `items(multi=True)`. Fixing it changes the core.

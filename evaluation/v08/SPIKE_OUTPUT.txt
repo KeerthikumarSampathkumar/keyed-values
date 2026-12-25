@@ -1,0 +1,40 @@
+# Exploratory spike outputs, 25 Dec 2026 (Django 6.1.4, Flask 3.1.3, Flask-Caching 2.5.1, cachetools 8.0.5; keyed-values 0.7.0 from a fresh clone)
+# Not a result: written before the 0.8.0 plan, to learn what is feasible. The first Django file had a flaw (both requests had the same query and header), so only the second file's GET/META cases count.
+
+===== SPIKE_django_user_view.py
+leaky user view    strict    ["ConsistencyError: leaky_view (cache 'cache'): two calls produced the same key but read different values of request.user.name. The key loses informat"]
+leaky user view    deferred  ['hello ann', 'hello ann', "leaky_view (cache 'cache'): two calls produced the same key but read different values of request.use"]
+GET/META view      strict    ['q= ua=x', 'q= ua=x']
+GET/META view      deferred  ['q= ua=x', 'q= ua=x']
+clean view         strict    ['page /dash/', 'page /dash/']
+clean view         deferred  ['page /dash/', 'page /dash/']
+key covers user    strict    ['hello ann', 'hello bob']
+key covers user    deferred  ['hello ann', 'hello bob']
+
+===== SPIKE_django_get_meta.py
+GET.get          strict    ["ConsistencyError: get_only (cache 'cache'): two calls produced the same key but read different values of request.GET['q']. The key loses information"]
+GET.get          deferred  ['q=a', 'q=a', "get_only (cache 'cache'): two calls produced the same key but read different values of request.GET['"]
+META.get         strict    ["ConsistencyError: meta_only (cache 'cache'): two calls produced the same key but read different values of request.META['HTTP_USER_AGENT']. The key l"]
+META.get         deferred  ['ua=A', 'ua=A', "meta_only (cache 'cache'): two calls produced the same key but read different values of request.META"]
+GET[...]         strict    ["ConsistencyError: getitem (cache 'cache'): two calls produced the same key but read different values of request.GET['q']. The key loses information "]
+GET[...]         deferred  ['q=a', 'q=a', "getitem (cache 'cache'): two calls produced the same key but read different values of request.GET['q"]
+request.headers  strict    ["ConsistencyError: headers (cache 'cache'): two calls produced the same key but read different values of request.headers.get('User-Agent', ''). The k"]
+request.headers  deferred  ['ua=A', 'ua=A', "headers (cache 'cache'): two calls produced the same key but read different values of request.header"]
+-- covered: key includes the query string
+GET covered      strict    ['q=a', 'q=b']
+GET covered      deferred  ['q=a', 'q=b']
+
+===== SPIKE_flask_memoize_key.py
+keys: ZAn1N75MwwIYVpdzv6zlo8 01XhK/PbWeI7WVRrv6zlo8 ZAn1N75MwwIYVpdzv6zlo8 stable: True differs by b: True
+calls so far (key building must not call f): []
+cache entries before/after building a key: 1 1
+11 11 calls: [(1, 1)]
+outside context: 
+
+===== SPIKE_flask_cached_views.py
+leaky view, key=path             strict    ["BuildError: Could not build url for endpoint 'leaky'. Did you mean 'static' instead?"]
+leaky view, key=path             deferred  ["BuildError: Could not build url for endpoint 'leaky'. Did you mean 'static' instead?"]
+q covered by query_string=True   strict    ["TypeError: _DictMethod.__call__() got an unexpected keyword argument 'multi'"]
+q covered by query_string=True   deferred  ['q=a', 'q=b']
+clean view                       strict    ["BuildError: Could not build url for endpoint 'clean'. Did you mean 'static' instead?"]
+clean view                       deferred  ["BuildError: Could not build url for endpoint 'clean'. Did you mean 'static' instead?"]
