@@ -1,0 +1,8 @@
+project,file,line,function,final_class,leaves_arg_out,caller_like_arg,qualifies,note
+JackStouffer/Flask-Foundation,appname/controllers/main.py,12,home,view_cached,n/a (no args),no,no,route '/' with @cache.cached(timeout=1000) returns a static template; last commit 2021-08-14 (also fails the date rule)
+flaskbb/flaskbb,flaskbb/forum/views.py,123,board_statistics,other_cached,no (no args),no,no,key_prefix only; counts rows in the database; function takes no arguments
+flaskbb/flaskbb,flaskbb/settings/models.py,86,as_dict,other_cached,no (no args),no,no,staticmethod with key_prefix; loads all settings from the database; takes no arguments
+flaskbb/flaskbb,flaskbb/user/models.py,100,_load_groups,memoize_default,no (version is in the key),no,no,single int argument 'version' that is in the key
+flaskbb/flaskbb,flaskbb/user/models.py,105,_load_group_permissions,memoize_default,no (version is in the key),no,no,single int argument 'version' that is in the key
+skylines-project/skylines,skylines/api/views/tracking.py,34,get_nearest_airport,memoize_default,no (track is in the key by default),no,no,nested function inside a request handler; all arguments are in the default key
+simple-login/app,app/email_utils.py,1575,get_smtp_server,ct_default,no (no args),no,no,cachetools TTLCache on a function with no arguments; reads global config.POSTFIX_SERVERS (a global Keyed Values cannot see)

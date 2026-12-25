@@ -1,0 +1,8 @@
+owner,repo,path,line,lib,receiver,decorator,func,params,caller_like,args_to_ignore,key_kw,route_near,provisional_class,parse
+JackStouffer,Flask-Foundation,appname/controllers/main.py,12,flask_caching?,cache,cached,home,,,,,True,view_cached,ast
+flaskbb,flaskbb,flaskbb/forum/views.py,123,flask_caching?,cache,cached,board_statistics,,,,key_prefix,False,other_cached,ast
+flaskbb,flaskbb,flaskbb/settings/models.py,86,flask_caching?,cache,cached,as_dict,,,,key_prefix,False,other_cached,ast
+flaskbb,flaskbb,flaskbb/user/models.py,100,flask_caching?,cache,memoize,_load_groups,version,,,,False,memoize_default,ast
+flaskbb,flaskbb,flaskbb/user/models.py,105,flask_caching?,cache,memoize,_load_group_permissions,version,,,,False,memoize_default,ast
+skylines-project,skylines,skylines/api/views/tracking.py,34,flask_caching?,cache,memoize,get_nearest_airport,track,,,,False,memoize_default,ast
+simple-login,app,app/email_utils.py,1575,cachetools,,cached,get_smtp_server,,,,,False,ct_default,ast
