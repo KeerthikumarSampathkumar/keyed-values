@@ -58,3 +58,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered scan; 37 of 4,999 packages declare a listed cache library, 1 qualified, 0 findings. One author with Claude selected, converted and classified."
+  - type: data
+    title: "Third external test: a pre-registered scan of the 5,000 most used npm packages for memoizers whose key leaves out an input (no findings)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25623757
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered JavaScript scan; 8 of 5,000 packages declare a listed memoizer, 22 call sites, 0 qualified, 0 findings. Tests the rule, not this library. One author with Claude wrote the scripts, ran them and classified the sites." 
