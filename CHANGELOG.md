@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.7.0 - 2026-12-25
+
+### Added
+- `ignore=` on the cachetools adapter (`cached` and `cachedmethod`): declare that a read of an input, or of anything below it, cannot change the result, so a deliberate key omission is not reported.
+  Same meaning as `ignore=` in `keyed_values.cached`. A bare string counts as one entry. No effect in off mode. Not passed to cachetools.
+- Acceptance tests, written and committed before the code: `tests/test_adapter_ignore.py` (36 cases; plan, addendum and results in `evaluation/v07/`).
+
+### Result on real code
+- airbyte-cdk v7.53.0, import line changed and `ignore=("timeout",)` added to one decorator: 8 passed and the same 3 network failures as the unmodified baseline, 0 findings (deferred mode). Without the `ignore` argument the finding on `timeout` returns. The declaration is the author's, based on the project's own test; the maintainers have not been asked.
+
+### Known limits
+- `ignore` is a promise by the person who writes it. The tool does not check it, and a wrong promise hides a real leak.
+- One real project and one test file. Strict mode still re-runs the function, so call-count tests fail there; use deferred mode.
+
+### Unchanged
+- The checking logic. `core.py` and `__init__.py` differ from 0.6.0 only in the version label; `pytest_plugin.py` and `adapters/lru.py` are byte-identical.
+
 ## 0.6.0 - 2026-12-25
 
 ### Added
