@@ -244,6 +244,7 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | `evaluation/v07/` | 0.7.0 plan, tests output, airbyte-cdk acceptance logs and results (bar met) |
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
 | `evaluation/js-key-omission/` | Third external test (JavaScript): plan, scripts, tests, results; archived at the DOI under Citing |
+| `evaluation/flask-apps-scan/` | Fourth external test (74 Flask projects from a pinned list; usability bar failed, 0 qualified): plan, scripts, tests, results; archived at the DOI under Citing |
 | `results/` | JSON output |
 | `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
 | `VERIFICATION.md` | Every factual claim re-checked against primary sources |
@@ -310,6 +311,10 @@ Sampathkumar, K. (2026). *Second external test of Keyed Values 0.4.2: a mechanic
 Third external test (a pre-registered scan of the 5,000 most used npm packages for memoizers whose key leaves out an input, in JavaScript; 8 packages declare one, 0 qualifying call sites, 0 findings; it tests the rule, not this Python library):
 Sampathkumar, K. (2026). *Third external test: a pre-registered scan of the 5,000 most used npm packages for memoizers whose key leaves out an input (no findings)*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25623757
+
+Fourth external test (a pre-registered scan of 74 cloned Flask projects from a pinned public list; 7 real cache call sites in 4 projects, none leaves an argument out of its key, 0 qualified against a bar of 4, the tool was never applied, 0 findings):
+Sampathkumar, K. (2026). *Keyed Values 0.8.0 on 74 Flask projects from a pinned public list: a pre-registered scan (fourth external test)*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25629338
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

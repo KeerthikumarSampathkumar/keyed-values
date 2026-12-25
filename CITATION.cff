@@ -69,3 +69,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered JavaScript scan; 8 of 5,000 packages declare a listed memoizer, 22 call sites, 0 qualified, 0 findings. Tests the rule, not this library. One author with Claude wrote the scripts, ran them and classified the sites." 
+  - type: data
+    title: "Keyed Values 0.8.0 on 74 Flask projects from a pinned public list: a pre-registered scan (fourth external test)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25629338
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered scan; 83 repositories listed, 74 cloned, 4 projects with 7 real cache call sites, 0 qualified (bar was 4), tool never applied, 0 findings. One author with Claude wrote the scripts, ran them and classified the sites."
