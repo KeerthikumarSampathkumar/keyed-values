@@ -1,0 +1,44 @@
+PASS stage0 lodash.memoize -> first_arg_only (got first_arg_only)
+PASS stage0 mem -> first_arg_only (got first_arg_only)
+PASS stage0 p-memoize -> first_arg_only (got first_arg_only)
+PASS stage0 memoizee -> all_args (got all_args)
+PASS stage0 fast-memoize -> all_args (got all_args)
+PASS stage0 @formatjs/fast-memoize -> all_args (got all_args)
+PASS stage0 nano-memoize -> all_args (got all_args)
+PASS stage0 moize -> probe_error (got probe_error)
+PASS stage0 micro-memoize -> other (got other)
+PASS stage0 memoizerific -> all_args (got all_args)
+PASS stage0 memoize-one -> all_args (got all_args)
+PASS stage1 respects --n 9 (got 9)
+PASS stage1 alpha is a candidate (dependencies)
+PASS stage1 beta is not
+PASS stage1 scoped name + peerDependencies
+PASS stage1 devDependencies do not count
+PASS stage1 optionalDependencies count
+PASS stage1 two matches recorded
+PASS stage1 404 -> not_found
+PASS stage1 retries twice then succeeds
+PASS stage1 persistent 5xx -> failed
+PASS stage1 does not look past --n
+PASS stage1 summary candidates = 4 (got 4)
+PASS stage2 site s1 -> default_multiparam (got default_multiparam)
+PASS stage2 site s2 -> single_param (got single_param)
+PASS stage2 site s3 -> all_args_default (got all_args_default)
+PASS stage2 site s4 -> custom_key (got custom_key)
+PASS stage2 site s5 -> custom_key (got custom_key)
+PASS stage2 site s6 -> unresolved (got unresolved)
+PASS stage2 site s7 -> default_multiparam (got default_multiparam)
+PASS stage2 site s8 -> default_multiparam (got default_multiparam)
+PASS stage2 site s9 -> default_multiparam (got default_multiparam)
+PASS stage2 site s10 -> default_multiparam (got default_multiparam)
+PASS stage2 site s11 -> all_args_default (got all_args_default)
+PASS stage2 site s12 -> default_not_examined (got default_not_examined)
+PASS stage2 reads TypeScript
+PASS stage2 TS sites (named default import and namespace .default)
+PASS stage2 excludes test, min, d.ts, node_modules (files: index.js, src/b.ts)
+PASS stage2 ignores a local function that merely shares the name
+PASS stage2 records which parameters are read in the body
+PASS stage2 pkgB -> no_pattern
+PASS stage2 total sites = 14 (got 14)
+
+42 passed, 0 failed
