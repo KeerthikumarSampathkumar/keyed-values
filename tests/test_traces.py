@@ -97,6 +97,13 @@ t("unknown vendor flag is not a hit by default", traces.check_model(traces.spans
 t("extra cache flag can be declared",
   len(traces.check_model(traces.spans_from(d), cache_flags=traces.CACHE_FLAGS + ("vendor.hit",))) == 1)
 
+# --- Real OpenInference trace: no served model, no cache flag (documented blind spot) ----------
+oi = traces.load(os.path.join(DIR, "openinference_real_caching_groups.json"))
+t("OpenInference trace: 4 LLM spans read", len(oi) == 4)
+t("OpenInference trace: no cache flag or served model recorded",
+  not any(traces._is_hit(s.attributes, traces.CACHE_FLAGS) or traces.RESPONSE_MODEL in s.attributes for s in oi))
+t("OpenInference trace: silent (blind spot, not a pass)", traces.check_model(oi) == [])
+
 # --- Command line ----------------------------------------------------------
 def cli(*args):
     p = subprocess.run([sys.executable, "-m", "keyed_values.traces", *args], cwd=ROOT,
