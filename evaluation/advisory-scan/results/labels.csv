@@ -1,0 +1,368 @@
+id,label,kind,omitted,note
+GHSA-237m-2qxv-ww7c,K,leak,tenant,semantic cache tenant scope key mismatch
+GHSA-23wf-92cp-8pcj,N,,,open redirect; cache poisoning only a side remark
+GHSA-2575-pghm-6qqx,N,,,world-writable kubectl cache dir
+GHSA-29r9-67vg-qj56,K,leak,argument,approval cached by tool name only; arguments not in key
+GHSA-2cw7-v8ff-p88r,N,,,use after free in parser key cache
+GHSA-2gx3-rcp4-g85q,N,,,JWKS fetch amplification DoS
+GHSA-2jfj-6hjv-fm6j,S,leak,header,Set-Cookie responses stored in shared cache
+GHSA-2m69-jmvh-6chr,N,,,XSS; cache key mismatch incidental
+GHSA-2mh4-2jfx-3h7r,K,leak,role,response cache key omits role and share scope
+GHSA-2mjp-6q6p-2qxm,N,,,request smuggling
+GHSA-2phq-3phc-84px,K,poison,other,key is caller-controlled request id; collisions replace victim entry
+GHSA-2r9m-wg35-rfvc,U,,,one line text; cache poisoning via local storage validation
+GHSA-2vc4-c4r6-p6v6,K,leak,query,path normalisation mismatch lets cache hit skip auth middleware (borderline)
+GHSA-2vgg-9h6w-m454,N,,,rate limit cache overflow
+GHSA-2x6f-rp82-ppmj,N,,,key derivable by attacker; params are in key
+GHSA-2xc6-348p-c2x6,N,,,IDOR
+GHSA-2xwh-426q-42c5,K,leak,tenant,namespace-blind execution cache key
+GHSA-33pv-vcgh-jfg9,N,,,upload DoS
+GHSA-355h-qmc2-wpwf,N,,,request smuggling
+GHSA-35hp-hqmv-8qg8,K,leak,query,default key generator ignores query string
+GHSA-375f-4r2h-f99j,N,,,trusts client URI scheme
+GHSA-3924-r96c-gp9w,K,poison,argument,matcher cache key ignores __proto__ option key
+GHSA-39pv-4j6c-2g6v,N,,,weak 32-bit hash key collision not omission
+GHSA-3cjh-p6pw-jhv9,N,,,expired keys not invalidated
+GHSA-3cmx-xjww-583x,N,,,query parameter injection
+GHSA-3g8h-86w9-wvmq,K,poison,header,CDN caches redirect without varying on x-nextjs-data header
+GHSA-3h9f-r86x-qvjx,K,leak,header,cache_page vary on cookies with unrelated cookies present
+GHSA-3hh9-752g-5g22,N,,,16-bit hash collision
+GHSA-3m5p-2c4r-xxw2,N,,,X-Forwarded spoofing; cache poisoning only an impact remark
+GHSA-3qmc-cj7q-62hv,N,,,host header validation bypass
+GHSA-3vp4-m3rf-835h,N,,,input validation; cache poisoning only potential
+GHSA-3w37-wq28-93x7,K,leak,other,pending use-cache fill shared across draft mode and regular requests
+GHSA-3wp3-xxj9-5jqq,K,leak,user,static cache key (aiocache key= misuse) for per-user list
+GHSA-3x8w-4f7p-xxc2,K,poison,other,redis keys missing instance prefix; cross-instance collision
+GHSA-428q-q3vv-3fq3,K,leak,argument,property grant cached across different objects
+GHSA-42cr-w2gr-m54q,K,leak,user,cache keys scoped by pk only
+GHSA-45m8-cpm2-3v65,N,,,stale role in session pool
+GHSA-46xp-26xh-hpqh,N,,,host file access logic bug
+GHSA-4cwx-7wf7-3272,S,leak,header,malformed Cache-Control private directive stored in shared cache
+GHSA-4f8h-vr72-p32c,N,,,temporary app-data links
+GHSA-4g6j-g789-rghm,N,,,forged agent results
+GHSA-4gfw-wf7c-w6g2,N,,,UID collision
+GHSA-4gxv-p5g5-j7w7,N,,,arbitrary file write
+GHSA-4jqv-mc3x-m676,U,,,page cache entry replaced with other route content; mechanism not stated
+GHSA-4mq7-pvjg-xp2r,K,leak,other,cache key omitted introspection server URL
+GHSA-4w3q-qpfq-v992,N,,,appId canonicalisation mismatch in auth lookup
+GHSA-4w7w-5xrc-9h26,K,poison,query,key built from original URL before redirect changes origin
+GHSA-4x9g-vw65-vvf9,N,,,image resize DoS
+GHSA-5479-gqqr-f9gj,K,poison,query,arbitrary URL arguments on home page cached (borderline; low impact)
+GHSA-54vg-pfh7-jq95,N,,,SSRF
+GHSA-57j5-qwp2-vqp6,K,leak,argument,different check requests with conditions produce same cache key
+GHSA-57q5-x8jf-g7h8,U,,,one line; server-side cache poisoning
+GHSA-5974-gfqc-wrcm,K,leak,argument,permission answer cached without the table it was about
+GHSA-597g-3phw-6986,N,,,TOCTOU directory creation
+GHSA-59fm-6x3q-q3q5,N,,,missing permission check
+GHSA-59qj-jcjv-662j,K,leak,user,cached tokens returned to other users (borderline: no permission check on cache hit)
+GHSA-5gj4-9gm7-2fx2,N,,,JSON key collision in WAF; not a cache
+GHSA-5h3f-q97h-ccvc,N,,,sandbox path prefix bypass
+GHSA-5hrc-gvxj-w55p,S,leak,header,responses with Vary star cached
+GHSA-5pvg-856g-cp85,N,,,DNS cache poisoning bailiwick validation
+GHSA-5v3h-x4wf-5c35,N,,,path traversal
+GHSA-5v7c-xpfp-p65m,N,,,missing step-up auth
+GHSA-62q6-4hv4-vjrw,K,poison,header,unkeyed x-ghost-preview header changes cached page
+GHSA-6655-8ph2-63j3,K,leak,argument,audio cache key ignores metadata
+GHSA-6757-hggm-hp2w,N,,,pickle deserialisation of shm cache handles
+GHSA-6758-979h-249x,K,leak,tenant,reflector cache keyed by service account name without namespace
+GHSA-676x-f7gg-47vc,N,,,DNS cache poisoning missing bailiwick check
+GHSA-67rr-84xm-4c7r,N,,,204 response cached for static pages; cacheability not scope
+GHSA-68g3-v927-f742,K,leak,argument,fetch cache ignores request body
+GHSA-68rp-wp8r-4726,K,leak,header,session access did not add Vary Cookie
+GHSA-68rr-p4fp-j59v,N,,,predictable uuid fallback
+GHSA-69hj-f68j-2879,N,,,lock file truncation
+GHSA-6qq8-5wq3-86rp,N,,,open redirect; cache poisoning only a remark
+GHSA-6v66-qxmf-99r3,K,poison,query,dot-segment path normalisation lets cache serve wrong url
+GHSA-6vcf-cfjp-qxcw,U,,,one line web cache poisoning
+GHSA-6vgg-xhvh-38ff,S,leak,header,response with private key lacks Cache-Control no-store
+GHSA-6vj9-mwq6-2f5v,K,leak,argument,process-global DNS cache keyed by host only; stores caller TLS servername
+GHSA-6wqw-2p9w-4vw4,S,leak,header,cache middleware ignores Cache-Control private
+GHSA-725m-w832-q973,K,poison,other,dist cache key lacks project or source identity; attacker can precompute
+GHSA-73rx-3f9r-x949,K,poison,header,CORS filter did not add Vary Origin
+GHSA-753j-mpmx-qq6g,N,,,request smuggling
+GHSA-7563-75j9-6h5p,N,,,browser back button cache after logout
+GHSA-75vq-qvhr-7ffr,K,leak,header,output cache does not vary by API key header
+GHSA-7648-jmwf-vw7j,N,,,prototype pollution
+GHSA-76g3-c3x4-crvx,N,,,plaintext S3 requests
+GHSA-777r-4v59-6486,N,,,approval gate bypass
+GHSA-78x9-fhhx-v2g6,N,,,collision: ambiguous key serialisation (collisions treated as out of class like earlier studies)
+GHSA-7fj7-39wj-c64f,N,,,CRLF response splitting
+GHSA-7fqc-p256-7pwj,K,leak,tenant,JWKS cache keyed by kid only; not namespaced by authority
+GHSA-7fqm-jm52-f9vc,S,leak,header,improper cache control exposes sensitive pages
+GHSA-7gcc-r8m5-44qm,N,,,host header parsing
+GHSA-7h2m-m8vj-598h,K,leak,header,responses do not vary on cookies when session unmodified
+GHSA-7jxj-rpx7-ph2c,S,leak,header,protected uploads served with aggressive cache headers via CDN
+GHSA-7p3p-8qv8-m2vh,N,,,host authority mismatch
+GHSA-7q8q-rj6j-mhjq,N,,,prototype pollution
+GHSA-7w99-5wm4-3g79,N,,,race in code redemption
+GHSA-8396-jffm-qx4w,N,,,collision: cache key delimiter injection
+GHSA-83hf-93m4-rgwq,N,,,DNS cache bailiwick
+GHSA-8689-gm9g-jgr6,N,,,replay key not canonical
+GHSA-882j-4vj5-7vmj,N,,,key injection: attacker sets cache key via id option
+GHSA-88fw-v6x4-3f58,N,,,unbounded cache DoS
+GHSA-8c42-7qj2-3j46,K,leak,header,CORS handler overwrites app Vary header
+GHSA-8cmm-j6c4-rr8v,N,,,missing authorization on related tasks
+GHSA-8fcf-v89g-xpg6,N,,,timing oracle from singleflight key
+GHSA-8fv2-88gg-hm7q,N,,,data race
+GHSA-8h4c-x2wg-6xp8,N,,,request smuggling
+GHSA-8h84-fhqq-q58v,N,,,key left in heap
+GHSA-8hjv-92q9-g4xj,N,,,unbounded cache DoS
+GHSA-8mcc-hrx5-hvxc,N,,,clone option denylist
+GHSA-8qv4-773j-c979,U,,,one line improper caching in HttpCache plugin
+GHSA-8r69-3cvp-wxc3,S,leak,header,batched requests merged cache-control header
+GHSA-8v99-48m9-c8pm,N,,,authorization check on manifest list
+GHSA-8w54-22w9-3g8f,N,,,XSS and redirect; caching only the delivery
+GHSA-8w9h-qcf8-jg86,N,,,collision: parser key cache hash collision; not a response cache
+GHSA-8wgj-6wx8-h5hq,K,poison,header,X-Original-URL header overrides path; titled web cache poisoning (borderline)
+GHSA-923m-gv2p-w5qp,K,leak,header,Vary values with whitespace not recognised
+GHSA-935w-9g4m-p28p,K,leak,tenant,cache_salt dropped on tool continuation so prefix cached unsalted
+GHSA-93c7-7xqw-w357,N,,,request smuggling on cache hits
+GHSA-93mf-426m-g6x9,N,,,ttl confusion
+GHSA-93ph-p7v4-hwh4,N,,,host regex bypass
+GHSA-95cv-r8x4-vh75,N,,,path traversal
+GHSA-95qp-cmmw-mgqv,N,,,service worker local cache policy stripped (client side cache)
+GHSA-976q-w6ch-6w82,N,,,view restrictions lost on copy
+GHSA-98w5-wqp9-w466,K,poison,unknown,incorrect cache context on password reset page
+GHSA-9998-894r-fwvr,N,,,request smuggling
+GHSA-9c38-2mcm-q7f7,K,leak,user,cached sandbox context shared across users (titled prototype pollution; borderline)
+GHSA-9c4x-gm8v-wgc4,N,,,lock directory ownership
+GHSA-9cmh-xcqm-5hqr,K,poison,user,module cache shared across all users
+GHSA-9cw3-j7wg-jwj8,K,leak,user,query cache key lacks user property used by entity security
+GHSA-9fw2-h3hf-293r,N,,,unbounded cache DoS
+GHSA-9h85-g7w3-rh49,N,,,reused component instances retain stale render context; not a cache key
+GHSA-9j3m-fr7q-jxfw,N,,,collision: MD5 cache key filenames
+GHSA-9jjv-524m-jm98,K,poison,header,unkeyed header sets image url; response cached globally
+GHSA-9p92-x77w-9fw2,N,,,collision: FNV-1 cache key hash
+GHSA-9pcc-gvx5-r5wm,N,,,pickle deserialisation
+GHSA-9pq4-5hcf-288c,S,leak,query,internal ISR parameter lets user-specific responses be cached
+GHSA-c2f9-4jmm-v45m,S,leak,header,404 page cached with session cookie
+GHSA-c3h8-g69v-pjrg,N,,,response splitting
+GHSA-c476-6w5q-jw77,N,,,server-wide credential map keyed by username; state map not a cache
+GHSA-c55v-343g-5xff,N,,,host header poisoning SSRF
+GHSA-c57f-mm3j-27q9,N,,,error response cached for a year; cacheability not scope
+GHSA-c5q4-97jw-jggh,N,,,deserialisation from shared cache
+GHSA-c65p-x677-fgj6,K,leak,argument,image hash omits shape and mode; different images share cache entry
+GHSA-c67f-gmxw-mj93,N,,,2FA brute force
+GHSA-c67r-gc9j-2qf7,N,,,request smuggling
+GHSA-c6w9-5g5j-jh2p,K,leak,role,cache key omits role share and policies
+GHSA-c83g-rgw3-j3cx,N,,,unbounded cache DoS
+GHSA-cff8-x7jv-4fm8,K,leak,user,auth callback response cached and served to next caller
+GHSA-cm33-6792-r9fm,N,,,DNS codec validation
+GHSA-crv4-6mhj-j5jh,N,,,lock file symlink race
+GHSA-crvj-82cr-hjcx,K,poison,query,cache key built without the url fragment part that app still read
+GHSA-cvm3-pp2j-chr3,N,,,broken access control
+GHSA-cwh2-q44x-5w3c,N,,,hardening of revision numbers; no mechanism stated
+GHSA-cwqr-hh33-gh44,N,,,lock database DoS
+GHSA-cxpq-8v7q-cg56,N,,,gzip bomb
+GHSA-f23p-vx2j-j53r,K,leak,user,memo compares props only; request context read ambiently not in comparison
+GHSA-f27v-pv5m-c5g6,K,leak,header,Vary wildcard values matched wrongly
+GHSA-f2gq-p6qv-ccw4,N,,,request smuggling
+GHSA-f44v-7qgw-9gh9,N,,,path traversal in cache path
+GHSA-f46r-rw29-r322,K,poison,header,unkeyed SPA mode header causes error page to be cached
+GHSA-f5mr-q85p-6hh6,N,,,SSRF; verifier cache poisoned through redirects
+GHSA-f7qw-5fgj-247x,N,,,XSS and open redirect; caching only the delivery
+GHSA-f89h-2fjh-2r9q,N,,,symlink checkout
+GHSA-f93w-pcj3-rggc,K,leak,header,default cache key uses only URI path; host excluded
+GHSA-f94h-j2qg-fxw3,N,,,symlink path
+GHSA-f9vr-g2g2-x9fg,N,,,CRLF injection
+GHSA-fc2g-4w5p-6whm,N,,,file permissions from cache
+GHSA-fcrh-fqxh-6fx6,N,,,SSRF
+GHSA-ffhc-5mcf-pf4q,N,,,XSS via nonce; caching only the delivery
+GHSA-fg6f-75jq-6523,K,poison,user,cache-backed oauth state not tied to initiating session
+GHSA-fh3f-q9qw-93j9,N,,,collision: SHA-1 sandbox identifier
+GHSA-fjgc-3mj7-8rg8,K,poison,header,x-proxy-path header reflected into cached admin pages
+GHSA-fpw6-hrg5-q5x5,N,,,token revocation
+GHSA-fpw7-8gjc-jwqj,K,leak,other,credential id used as cache key without credential store
+GHSA-fq2p-5p22-8g6j,N,,,token scope bypass
+GHSA-fqrj-m88p-qf3v,K,poison,tenant,replay dedupe cache keyed too broadly across accounts
+GHSA-fwjf-m4qw-9f2x,K,leak,header,page cache key ignores plugin declared vary headers
+GHSA-fwqx-8365-9983,N,,,debug mode enabled
+GHSA-g4c2-ghfg-g5rh,N,,,XSS and open redirect; caching only the delivery
+GHSA-g5mh-6738-qgh9,K,poison,other,DNS cache not keyed by CD bit validation state
+GHSA-g5qg-72qw-gw5v,K,leak,header,image optimisation cache ignores request headers the image varies on
+GHSA-g6vg-wj8f-48cj,K,leak,tenant,JWKS cache keyed by kid only across issuers
+GHSA-g7cv-rxg3-hmpx,N,,,supply chain malware; CI cache poisoning only part of chain
+GHSA-g8wj-3cr3-6w7v,K,poison,query,island endpoint not bound to props; path-keyed shared cache (borderline)
+GHSA-g96c-x7rh-99r3,N,,,DNS source port
+GHSA-gcgx-chcp-hxp9,N,,,CRLF injection
+GHSA-gggp-gh2p-996x,N,,,path traversal
+GHSA-gh4h-34gr-87r7,N,,,token disclosure via broadcast
+GHSA-gh98-4phw-6fmw,N,,,missing ownership check
+GHSA-gh9p-q46p-57g2,N,,,path traversal
+GHSA-gp8f-8m3g-qvj9,S,poison,header,crafted request makes non-cacheable route cached with s-maxage (borderline)
+GHSA-gv2q-mqqv-365m,N,,,service worker redirect policy
+GHSA-h2w2-v7j6-xqm4,N,,,approval after execution
+GHSA-h672-p7h7-97v9,N,,,path traversal via cache key string
+GHSA-h694-7cp9-m8p3,K,leak,argument,nested use cache entry key omits root param
+GHSA-h6c8-cww8-35hf,K,leak,argument,openfga conditions: different requests same cache key
+GHSA-h7wh-q2qr-458c,N,,,shared mutable scrubber state
+GHSA-h8m9-jgf8-vwvp,N,,,SAML tenant binding
+GHSA-h924-8g65-j9wg,N,,,open redirect
+GHSA-h92q-fgpp-qhrq,N,,,DNS birthday attack
+GHSA-hc5x-x2vx-497g,N,,,request smuggling
+GHSA-hf2g-6j7h-98wg,N,,,goroutine DoS
+GHSA-hf59-9xwc-2g4p,N,,,collision: prop serialisation hash collision
+GHSA-hhf9-qw4v-72xp,N,,,missing ownership check
+GHSA-hj7x-879w-vrp7,N,,,request smuggling
+GHSA-hm36-ffrh-c77c,N,,,rate limit key from spoofable header
+GHSA-hmcx-ch82-3fv2,N,,,path traversal
+GHSA-hq75-xg7r-rx6c,S,leak,query,web cache deception: session endpoint reachable under static-looking path
+GHSA-hq7v-mx3g-29hw,N,,,CRLF injection
+GHSA-hr2q-hp5q-x767,N,,,forwarded header URL manipulation
+GHSA-hw27-4v2q-5qff,N,,,CORS wildcard
+GHSA-hwr4-mq23-wcv5,N,,,collision: delimiter in cache key
+GHSA-hxx2-7vcw-mqr3,N,,,open redirect via forwarded host
+GHSA-j5r2-4c8j-xc3m,N,,,open redirect
+GHSA-j62c-4x62-9r35,N,,,SSRF and DoS
+GHSA-j8f7-rjxc-mr56,N,,,symlink following
+GHSA-j8pm-gj4c-rq4x,N,,,regex DoS
+GHSA-j93g-rp6m-j32m,N,,,debug endpoints
+GHSA-j9v4-rhgr-4m5f,N,,,key injection: request Vary header reflected
+GHSA-jfgx-wxx8-mp94,N,,,predictable temp paths
+GHSA-jhp4-jvq3-w5xr,K,leak,role,same cache key for master key and read-only master key
+GHSA-jhpw-976m-542j,N,,,collision: ambiguous key material for repeated params
+GHSA-jj36-9pvh-vj5r,N,,,DNS response spoofing
+GHSA-jjhc-v7c2-5hh6,K,leak,user,cache key is token first 20 characters (identity not in key)
+GHSA-jm85-8cpp-9cjc,N,,,array injection into version cache
+GHSA-jp7h-4f3c-9rc7,K,leak,tenant,auth cache did not include AWS account id; same role name impersonation
+GHSA-jp82-jpqv-5vv3,N,,,url reconstruction
+GHSA-jqc4-5cvw-7w85,N,,,directory deletion race
+GHSA-jr45-8vmc-qm54,S,leak,header,whitespace in Cache-Control directive; private response stored in shared cache
+GHSA-jrpm-956j-96jg,N,,,request smuggling
+GHSA-jvhm-gjrh-3h93,K,poison,query,crafted query makes JSON payload response; CDN ignores query
+GHSA-jw3m-8q7m-f35r,N,,,path injection
+GHSA-jw8g-5j46-44rp,N,,,CSRF
+GHSA-jwvj-g8pc-cx45,N,,,collision: list-valued context serialisation in dedup key
+GHSA-m2qf-hxjv-5gpq,K,leak,header,Vary Cookie not set when session only refreshed
+GHSA-m462-7rxw-wvpg,N,,,symlink race
+GHSA-m4w9-gch5-c2g4,N,,,open redirect
+GHSA-m547-hp4w-j6jx,N,,,rate limit bypass
+GHSA-m6wq-39m7-9xpp,N,,,DLL planting in shared cache directory
+GHSA-m7hp-ffpv-6jhv,K,leak,tenant,permission cache key lacks site
+GHSA-m8f9-9whg-f4xr,N,,,stored XSS via file extension
+GHSA-m8gf-v64p-gfmg,N,,,pickle deserialisation
+GHSA-m8xg-8xg9-mxhm,N,,,missing authorization
+GHSA-m98w-cqp3-qcqr,N,,,uuid fallback
+GHSA-m9w6-wp3h-vq8g,U,,,one line invalid cache entries
+GHSA-mcj8-r9mp-w47p,U,,,cache poisoning cross-user substitution; mechanism not stated
+GHSA-mfr8-8qww-v76h,K,leak,argument,unstable_cache stored result under key without root params
+GHSA-mhr3-j7m5-c7c9,N,,,pickle deserialisation
+GHSA-mhvj-jhpq-885v,N,,,request smuggling
+GHSA-mm2q-qcmx-gw4w,N,,,wrong admin action
+GHSA-mq64-j8f9-9gcj,U,,,static resource cache information disclosure; mechanism not stated
+GHSA-mqhr-6j6h-74p5,N,,,credential leak to other host
+GHSA-mqr2-w7wj-jjgr,N,,,key injection: colon in key fields
+GHSA-mwv2-398h-v489,K,leak,user,"LazyUser caches user across requests (old, borderline; user not in scope of cache)"
+GHSA-p297-fm68-3q8c,S,leak,header,transfer cache stores response of request that later got auth header
+GHSA-p2j4-vrgx-96qg,N,,,Host header XSS
+GHSA-p77j-g7h5-r2vw,S,leak,header,private tiles served with public cache control
+GHSA-p77w-8qqv-26rm,S,leak,header,cache middleware ignores Vary Authorization and Cookie
+GHSA-p83c-4wj9-p6w9,N,,,request smuggling
+GHSA-p84g-j2gh-83g3,K,poison,query,arbitrary arguments on home page URL cached
+GHSA-p88m-4jfj-68fv,N,,,header injection
+GHSA-p8mm-23gg-jc9r,N,,,missing fingerprint verification
+GHSA-p8pf-44ff-93gf,S,leak,header,authenticated responses lack anti-caching headers
+GHSA-p92p-rxj5-7p2x,N,,,"user supplied cache identity trusted; eviction drift, availability"
+GHSA-ph72-cqr5-qpp7,N,,,forged features trusted
+GHSA-ph9p-34f9-6g65,N,,,path traversal
+GHSA-pj6q-4vq4-r8cg,N,,,missing auth
+GHSA-pjhx-3c3w-9v23,K,leak,user,componentsCache keyed on cache_key without security-dependent user state
+GHSA-pjp5-fpmr-3349,K,leak,user,singleton access cache holds first user's client
+GHSA-pjr3-86v4-5p7w,N,,,permission resolution
+GHSA-pp64-wj43-xqcr,N,,,symlink copy
+GHSA-pr7r-676h-xcf6,S,leak,header,whitespace in private no-cache directives; response stored in shared cache
+GHSA-prfw-69r3-wqxf,K,leak,argument,image cache key omits dimension metadata
+GHSA-prg7-hcfm-mfcr,N,,,ReDoS
+GHSA-prrh-5r25-ch75,N,,,unbounded cache DoS
+GHSA-pwhh-q4h6-w599,N,,,file permissions
+GHSA-pwqr-wmgm-9rr8,N,,,request smuggling
+GHSA-pxcx-fv34-x9p5,N,,,race condition onboarding
+GHSA-q27q-98j4-9pfv,N,,,code execution
+GHSA-q4xh-88c3-wmh7,N,,,parse DoS
+GHSA-q6f4-qqrg-jv6x,S,leak,header,credentialed responses stored in transfer cache then in shared HTML cache
+GHSA-q7jf-gf43-6x6p,N,,,key injection: request Vary header reflected
+GHSA-q7m5-3jmv-vm48,N,,,path traversal
+GHSA-q7q2-qf2q-rw3w,K,leak,header,response lacks Vary Cookie or Cache-Control
+GHSA-q8f2-hxq5-cp4h,N,,,input validation
+GHSA-q9ff-3q93-fm8m,U,,,one line web cache poisoning
+GHSA-q9p4-hw9m-fj2v,U,,,distributed query plan cache returns wrong operation; mechanism not stated
+GHSA-qc2q-qhf3-235m,K,poison,tenant,JWKS cache shared across issuers; issuer checked only after fetch (borderline)
+GHSA-qh3v-q696-68m4,N,,,collision: hash from length first last element
+GHSA-qjpp-gffx-2wm9,N,,,race DoS
+GHSA-qpc8-7fxc-cm4p,K,leak,header,Vary omits Authorization
+GHSA-qpjv-v59x-3qc4,U,,,race condition cache poisoning pageProps; mechanism not stated
+GHSA-r2fc-ccr8-96c4,K,poison,header,omitted Vary header; RSC payload cached for HTML
+GHSA-r2q3-7m4h-63qg,N,,,XSS
+GHSA-r44w-v6gf-x3p6,K,leak,user,API key cache keyed by key id only; secret not part of key
+GHSA-r47g-fvhr-h676,N,,,XSS
+GHSA-r4vp-3vw6-r2x5,N,,,path traversal
+GHSA-r9jg-fmfx-2gv6,K,poison,header,Vary omits Accept and related headers
+GHSA-rcr6-4jqh-j84m,N,,,RCE
+GHSA-rfpc-qcw5-3pc4,N,,,lock marker
+GHSA-rg9h-vx28-xxp5,N,,,shared directory permissions
+GHSA-rgjc-h3x7-9mwg,N,,,DOM clobbering
+GHSA-rhh4-g77r-r9qj,K,leak,argument,binary arguments produce identical cache keys
+GHSA-rjqg-3h9m-fx5x,N,,,error backtrace cached; cacheability
+GHSA-rm2j-x595-q9cj,K,poison,header,"Host header builds URL; cache poisoning (old, borderline)"
+GHSA-rm76-4mrf-v9r8,N,,,collision: predictable hash
+GHSA-rp9m-7r4c-75qg,K,leak,user,developer custom cacheKeyBuilder omits token identity (borderline; library says developer supplied)
+GHSA-rpcg-ffqj-qpjw,K,leak,header,empty and missing Vary header give identical key (borderline)
+GHSA-rpjr-pcmr-9ppw,N,,,query string stripping
+GHSA-rrr2-jcr8-7q3x,K,poison,other,build cache key omits trust context of untrusted PR (borderline)
+GHSA-rx22-g9mx-qrhv,N,,,header injection
+GHSA-v25j-wqcw-fvhj,N,,,resource consumption
+GHSA-v2j5-22fr-j62r,K,leak,user,connection pool key omits identity (borderline; pool not cache)
+GHSA-v4x8-3wr5-3wq8,N,,,symlink and journal
+GHSA-v5mv-p594-2x33,N,,,host parsing differential
+GHSA-v753-g4cw-jm48,N,,,open redirect
+GHSA-v936-x3j5-c76j,K,leak,user,token cache lookup returns identifier for other user's cached token (borderline)
+GHSA-vfv6-92ff-j949,N,,,collision: _rsc cache busting hash
+GHSA-vfx2-hv2g-xj5f,K,poison,header,response lacks Vary X-Forwarded-Prefix; open redirect cached
+GHSA-vh6j-wv25-8qxr,K,leak,user,doctrine query cache reused across users with property-based entity security
+GHSA-vm32-9rqf-rh3r,K,poison,other,registry metadata cache keyed without workspace overrides
+GHSA-vm85-hxw5-5432,N,,,CRLF injection
+GHSA-vp8m-p9jh-q5pm,K,poison,other,cache and dedup keys built without destination origin
+GHSA-vqwp-45wm-r9r5,N,,,collision: weak hash
+GHSA-vr2x-7687-h6qv,K,leak,user,security rule result cached for first item and reused (key lacks item)
+GHSA-vvgp-ww4w-46vf,K,poison,argument,shared fallback shell key omits request param value (borderline)
+GHSA-vx2m-gpq4-8j5q,N,,,CORS wildcard
+GHSA-vxqx-rh46-q2pg,N,,,collision: non-injective filename mapping
+GHSA-vxrr-w42w-w76g,N,,,method override
+GHSA-w6f5-v2h6-g786,N,,,command injection
+GHSA-w853-jp5j-5j7f,N,,,symlink race
+GHSA-wc83-79hj-hpmq,N,,,DoS
+GHSA-wfc6-r584-vfw7,K,poison,header,RSC request headers not part of cache partition
+GHSA-wfhq-q4j2-c37m,N,,,symlink race
+GHSA-wg35-8jpf-2xv3,K,poison,header,resource cache keyed without encoding variant (borderline)
+GHSA-wg5q-m2ww-f3c9,N,,,forwarded header trust
+GHSA-wjrh-hj83-3wh7,K,leak,user,widget instance cache key shared across requests (borderline)
+GHSA-wjv8-pxr6-5f4r,N,,,gadget chain
+GHSA-wjwr-xfp9-r66p,N,,,stale cached role on socket; invalidation
+GHSA-wm8w-6qjm-cv43,K,leak,user,payload cache keyed on path only; no cookie or authorization
+GHSA-wv8q-qhhj-9h54,N,,,unbounded cache DoS
+GHSA-ww63-pv5x-vfc8,N,,,staleness; invalidation
+GHSA-x223-p2gf-v735,N,,,file upload
+GHSA-x26h-xmv8-gxf7,K,leak,tenant,tombstone scope cache has no tenant predicate
+GHSA-x2w3-23jr-hrpf,N,,,CRLF injection
+GHSA-x34h-54cw-9825,N,,,cache server missing auth
+GHSA-x4m5-4cw8-vc44,K,leak,header,cache key from URL only; Authorization and Vary ignored
+GHSA-x6fg-52vr-hj4w,N,,,routing takeover
+GHSA-x6mj-8jx9-qhqv,S,leak,header,Set-Cookie with session on cacheable public response
+GHSA-x845-2f78-7v36,K,poison,other,validation cache keyed by domain name only
+GHSA-x937-hj6v-793p,N,,,expiry deadline wrong; staleness
+GHSA-x9r9-c232-4q39,N,,,download before consent
+GHSA-xf7x-x43h-rpqh,N,,,DoS loop
+GHSA-xfqj-4cr9-9gr5,N,,,collision: weak hash prefix peek
+GHSA-xfv5-jqgp-vqhj,K,leak,user,cached Uni reuses first request context (borderline)
+GHSA-xgr6-pqjv-3pf8,N,,,PII disclosure
+GHSA-xh43-g2fq-wjrj,N,,,open redirect
+GHSA-xh8f-g2qw-gcm7,N,,,path traversal
+GHSA-xmv7-r254-6q78,N,,,DNS cache poisoning
+GHSA-xph5-278p-26qx,N,,,open redirect
+GHSA-xpv7-93cm-4mxv,S,leak,header,Cache-Control and Vary mishandled; private images cached publicly
+GHSA-xq2h-p299-vjwv,N,,,request smuggling
+GHSA-xvc3-826v-xf47,N,,,rate limit bucket key; counter not cached value
+GHSA-xvfq-4q6q-gxx7,N,,,unbounded cache DoS
+GHSA-xw73-rw38-6vjc,K,poison,other,build cache match ignores instructions and parent identity (borderline)
+GHSA-xxhq-69mf-w8cr,N,,,open redirect
+GHSA-xxqh-mfjm-7mv9,N,,,request smuggling
