@@ -304,7 +304,8 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.9.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232783 (all versions; resolves to the latest)
+(Version 0.9.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25711545
+(All versions, resolves to the latest: https://doi.org/10.5281/zenodo.25232783)
 (Version 0.8.0: https://doi.org/10.5281/zenodo.25628783)
 (Version 0.7.0: https://doi.org/10.5281/zenodo.25627210)
 (Version 0.6.0: https://doi.org/10.5281/zenodo.25626195)
