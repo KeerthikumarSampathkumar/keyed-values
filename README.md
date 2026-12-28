@@ -267,6 +267,7 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | `evaluation/flask-apps-scan/` | Fourth external test (74 Flask projects from a pinned list; usability bar failed, 0 qualified): plan, scripts, tests, results; archived at the DOI under Citing |
 | `evaluation/advisory-scan/` | Advisory scan (31,898 advisories since 2022; 367 candidates read by hand; 122 key-omission or shared-cache advisories in 100 packages): plan, scripts, tests, results; archived at the DOI under Citing |
 | `evaluation/advisory-recall/` | Recall check of the advisory scan's filter (150 of 856 non-candidates read by hand; 12 found; estimated recall 64%): plan, scripts, tests, results; archived at the DOI under Citing |
+| `evaluation/npm-static-rule/` | Static-rule test on the 51 known npm cases (one function-local rule; usability bar failed): plan, rule, scripts, tests, results; archived at the DOI under Citing |
 | `results/` | JSON output |
 | `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
 | `VERIFICATION.md` | Every factual claim re-checked against primary sources |
@@ -347,6 +348,10 @@ Sampathkumar, K. (2026). *Advisory scan: cache-key omission bugs in published se
 Recall check of the advisory scan (a pre-registered random sample of 150 of the 856 advisories that mention caching but were not candidates; 12 were key-omission or shared-cache cases; estimated filter recall 64%, interval 51% to 76%, so the scan's 122 is a floor that may be about 1.5 to 2 times higher; five of the 12 labels are borderline; one researcher plus one AI labelled them, no independent re-score):
 Sampathkumar, K. (2026). *Recall check for the Keyed Values advisory scan: how many cache key and shared-cache advisories did the filter miss?*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25712628
+
+Static-rule test (a pre-registered test of one function-local rule on the 51 known npm advisories from the scan; 46 testable; the rule flagged some function in a changed file for 26, but only 9 advisories in 3 packages were right-place hits and in 12 of 13 right-place cases it did not name the omitted input; the usability bar failed; one researcher plus one AI wrote, ran and judged it, the right-place criterion was set after the run, no independent re-score):
+Sampathkumar, K. (2026). *Can a simple static rule find known npm cache-key omissions? A pre-registered test of one rule on 51 advisories (negative result)*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25719473
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

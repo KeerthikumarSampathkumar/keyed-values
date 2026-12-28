@@ -102,3 +102,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered random sample of 150 of 856 non-candidate advisories that mention caching; 12 were key-omission or shared-cache cases; estimated recall of the scan filter 64% (interval 51% to 76%). One author with Claude wrote the plan and scripts and labelled the advisories; five labels borderline; no independent re-score."
+  - type: data
+    title: "Can a simple static rule find known npm cache-key omissions? A pre-registered test of one rule on 51 advisories (negative result)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25719473
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered test of one function-local static rule on 51 known npm advisories; 46 testable; 9 right-place hits in 3 packages; usability bar failed. One author with Claude wrote the plan, rule and scripts, ran them and judged the hits; the right-place criterion was set after the run; no independent re-score."
