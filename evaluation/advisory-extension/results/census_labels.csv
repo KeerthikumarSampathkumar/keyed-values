@@ -1,0 +1,707 @@
+id,label,kind,omitted,note
+GHSA-224p-v68g-5g8f,K,poison,argument,borderline: fragment depth memoized by fragment name only; parent depth left out; bypass of depth limit
+GHSA-22qq-2fwx-7p67,N,,,pickle deserialization of cache dir
+GHSA-23hh-2f47-3p4h,N,,,authz bug on cache view endpoint
+GHSA-245j-xjvr-xvm5,N,,,file editor
+GHSA-245v-p8fj-vwm2,N,,,missing authz on resource handler
+GHSA-2586-8ghr-69fj,N,,,session restore after destroy
+GHSA-258c-965c-p3hc,N,,,session not invalidated
+GHSA-25g4-p347-x748,N,,,stale: cache not invalidated
+GHSA-25gq-jvx2-vg9x,K,poison,header,borderline: X-Forwarded-Host used for base_url on cached pages
+GHSA-25h7-pfq9-p65f,N,,,recursion DoS
+GHSA-2657-3c98-63jq,N,,,path traversal
+GHSA-2679-6mx9-h9xc,N,,,missing auth
+GHSA-26vp-8gxg-v4pg,N,,,eval injection
+GHSA-26wh-cc3r-w6pj,N,,,token leak in logs
+GHSA-27g9-p43v-cw3v,N,,,sandbox escape
+GHSA-27hp-xhwr-wr2m,N,,,TOCTOU
+GHSA-27mf-ghqm-j3j8,N,,,memory leak cache growth
+GHSA-27mw-82g8-phjj,N,,,XSS
+GHSA-2827-2mxx-j8pv,N,,,cache exhaustion DoS
+GHSA-284h-m62q-gf8w,N,,,config injection
+GHSA-29g5-m8v7-v564,N,,,path traversal
+GHSA-2c4f-86xc-cr74,N,,,XSS validator bypass
+GHSA-2cjj-h43h-m6xj,N,,,CRL validation
+GHSA-2f9m-qhxg-w5v5,N,,,cache growth DoS
+GHSA-2hcp-gjrf-7fhc,N,,,unbounded cache DoS
+GHSA-2jjq-x548-rhpv,N,,,untrusted v8 cached data
+GHSA-2mhh-27v7-3vcx,N,,,command injection
+GHSA-2mvg-c6mg-3q63,K,poison,header,Host header trusted when page cached; stored and shown to later visitors
+GHSA-2pg6-44cx-c49v,N,,,CRLF injection
+GHSA-2qrr-c2gh-pr35,S,leak,user,privileged API responses cached publicly
+GHSA-2r5q-h53f-9rp3,N,,,unauthenticated endpoint
+GHSA-2rgj-gx5x-f62w,N,,,pixel cache server auth
+GHSA-2v2f-mvfg-ph56,N,,,auth bypass
+GHSA-2vg6-77g8-24mp,N,,,stale sessions after deletion
+GHSA-2w9f-fxwj-w2qf,N,,,serializer marks unsafe buffer safe
+GHSA-325j-mg25-8q58,N,,,prototype pollution
+GHSA-32g3-35g9-wc9g,N,,,failed adapter result cached as all clear; not key
+GHSA-32p6-cwhc-8r78,N,,,regex DoS
+GHSA-32q6-rr98-cjqv,K,poison,argument,borderline: check cache with contextual tuples/conditions gives authz bypass; key omission implied not stated
+GHSA-33g6-495w-v8j2,N,,,file permissions
+GHSA-33r3-4whc-44c2,N,,,path traversal
+GHSA-33x2-jv8j-4cxv,N,,,DNS rebinding
+GHSA-343g-5v7x-x325,N,,,DoS
+GHSA-34pj-2622-jvxq,N,,,SSRF via Host
+GHSA-35wc-cvqg-78fp,N,,,unbounded memoisation DoS; key includes args
+GHSA-36j9-mx87-2cff,N,,,command injection
+GHSA-36wv-v2qp-v4g4,N,,,DoS logging
+GHSA-37g7-8vjj-pjpj,N,,,hash flooding route cache
+GHSA-383p-xqxx-rrmp,N,,,DoS method cache
+GHSA-389x-67px-mjg3,N,,,unbounded cache DoS
+GHSA-38p6-h87p-r4cg,N,,,timing
+GHSA-38r7-794h-5758,N,,,allowlist bypass
+GHSA-38x2-fp9m-87mx,U,,,SAML token not validated when caching enabled; mechanism not stated
+GHSA-3936-cmfr-pm3m,N,,,cache filename traversal
+GHSA-3cw5-7cxw-v5qg,N,,,URI validation
+GHSA-3f6c-7fw2-ppm4,N,,,SSRF
+GHSA-3f7w-p8vr-4v5f,N,,,upload RCE
+GHSA-3fcr-jvgp-7f58,N,,,auth bypass
+GHSA-3fqm-frhg-7c85,N,,,stale session cache
+GHSA-3g4q-2f67-2gvh,N,,,resource leak
+GHSA-3g76-f9xq-8vp6,N,,,unbounded SNI cache
+GHSA-3g9q-v48f-hh9w,N,,,uncached fetch DoS
+GHSA-3gqm-fcw5-w839,N,,,SSRF fail open
+GHSA-3gx8-q682-38mx,N,,,nonce not validated
+GHSA-3hfp-gqgh-xc5g,N,,,supply chain
+GHSA-3hmc-phch-vq53,N,,,DoS alias amplification
+GHSA-3j3q-wp9x-585p,N,,,cache server without auth
+GHSA-3jhm-87m6-x959,N,,,path traversal
+GHSA-3mjv-375j-6h92,N,,,file read
+GHSA-3p65-76g6-3w7r,N,,,credential exfiltration
+GHSA-3pp3-77j6-8ph6,N,,,fixed size token cache DoS
+GHSA-3qx2-6f78-w2j2,N,,,recursion
+GHSA-3rfq-4wpf-qqw3,N,,,unbounded cache DoS
+GHSA-3v33-3wmw-3785,N,,,supply chain
+GHSA-3v48-283x-f2w4,N,,,unprotected link
+GHSA-3vmh-33xr-9cqh,K,poison,other,verification cache keyed by txid that excludes authorization data
+GHSA-3w93-6hmw-whh4,N,,,unsigned content type
+GHSA-3whq-64q2-qfj6,N,,,double eval
+GHSA-3x4c-7xq6-9pq8,N,,,unbounded disk cache
+GHSA-42r6-p4px-qvv6,N,,,borderline: framework policy object reused from previous login; not a key or response cache
+GHSA-439x-6767-44cv,N,,,unbounded cache
+GHSA-45c4-8wx5-qw6w,N,,,request smuggling
+GHSA-46r5-59fg-2fjc,N,,,deserialization
+GHSA-4744-96p5-mp2j,N,,,file write
+GHSA-474x-hrwr-fgx4,N,,,quadratic CPU
+GHSA-4753-cmc8-8j9v,N,,,path traversal
+GHSA-477h-4r7f-fvrx,N,,,DoS
+GHSA-47pj-3jcm-6whg,N,,,"borderline: namespace prefix match in store crosses tenants; a store query, not a cache key"
+GHSA-47xh-qxqv-mgvg,N,,,request forgery varnish
+GHSA-488m-w9fp-5mm2,N,,,circular references
+GHSA-489g-7rxv-6c8q,N,,,SSRF
+GHSA-494p-63j8-28p3,N,,,cache before verification
+GHSA-49f7-whx5-4256,N,,,missing authz on config
+GHSA-49m4-vp58-wgc9,N,,,command injection
+GHSA-49xw-hw94-fmv2,N,,,RCE
+GHSA-4c8j-mgm4-qqvp,N,,,XSS content type
+GHSA-4chg-4752-w88r,N,,,SSRF via forwarded host; no cache
+GHSA-4cx3-3c38-j9vv,N,,,session replay
+GHSA-4fc2-h7jh-287c,N,,,DoS
+GHSA-4fm3-ggg2-c6qx,N,,,missing middleware
+GHSA-4g2x-vq5p-5vj6,N,,,sandbox escape
+GHSA-4g75-9r48-jf92,N,,,race condition
+GHSA-4h8f-c635-25p7,N,,,BREACH compression
+GHSA-4hqw-qxg8-jxx2,N,,,header injection
+GHSA-4hwq-4cpm-8vmx,N,,,compiler evaluation order
+GHSA-4j6x-2764-m8gh,N,,,logic bug using wrong list
+GHSA-4j9v-h7pp-725h,N,,,deserialization
+GHSA-4jfq-pmq9-257h,N,,,DoS
+GHSA-4jw9-5hrc-m4j6,N,,,file read
+GHSA-4m69-67m6-prqp,K,poison,other,borderline: sent-hash set keyed by header hash only; poisoned body with same hash blocks valid block
+GHSA-4mfg-r38w-w8fg,N,,,SSRF
+GHSA-4mhg-xv73-xq2x,N,,,disk fill
+GHSA-4mph-v827-f877,N,,,prototype pollution
+GHSA-4mpw-cpwj-hxxj,N,,,cached buffer size bug
+GHSA-4v38-964c-xjmw,N,,,code injection
+GHSA-4v48-4q5m-8vx4,U,poison,,hash cache poisoned to bypass basic auth; key mechanism not stated
+GHSA-4v4h-m2qq-ppgw,N,,,header injection
+GHSA-4v58-8p28-2rq3,N,,,missing validation
+GHSA-4v9v-hfq4-rm2v,N,,,cross origin script
+GHSA-4vmc-gm8v-m35h,N,,,SSRF
+GHSA-4vrg-r928-h5vv,K,poison,argument,borderline: dispatch result cache gives unconditional result when request context differs; context left out implied
+GHSA-4w26-8p97-f4jp,N,,,evaluation order
+GHSA-4x49-vf9v-38px,N,,,malware
+GHSA-4xhp-xg4w-8ppm,N,,,file read
+GHSA-4xjf-493q-98p3,N,,,DoS
+GHSA-4xwx-hvv7-7prj,N,,,deserialization
+GHSA-528h-pc64-c93x,N,,,CPU complexity
+GHSA-53mq-f4w3-f7qv,N,,,malware
+GHSA-53pg-5qp8-mhvr,N,,,recursion
+GHSA-542g-h47m-68v8,N,,,unhandled error
+GHSA-54hh-g5mx-jqcp,N,,,integrity default
+GHSA-5587-2x54-jj6h,N,,,missing auth
+GHSA-5597-7rmh-97q5,N,,,stale UI state
+GHSA-565g-hwwr-4pp3,N,,,blocklist gap
+GHSA-56gj-mvh6-rp75,N,,,URI validation
+GHSA-58q2-7r52-jq62,N,,,path traversal
+GHSA-592j-995h-p23j,N,,,deserialization
+GHSA-595m-wc8g-6qgc,N,,,SSRF
+GHSA-5cwr-5jxg-pcf6,N,,,unsanitized value cached; key not at issue
+GHSA-5cxw-w2xg-2m8h,N,,,blocklist
+GHSA-5f7q-jpqc-wp7h,N,,,DoS
+GHSA-5ff5-9fcw-vg88,N,,,borderline: X-Forwarded-Host reflection; caching proxy only a side remark
+GHSA-5fhc-4v76-7q52,N,,,ReDoS
+GHSA-5h82-77p6-2wp3,N,,,unbounded cache DoS
+GHSA-5j53-63w8-8625,N,,,stateless OAuth state
+GHSA-5jpx-9hw9-2fx4,N,,,address parsing
+GHSA-5jrj-52x8-m64h,N,,,multiple evaluation
+GHSA-5qr3-w62x-jmwx,N,,,unverified download
+GHSA-5wr9-m6jw-xx44,K,poison,other,accessor cache keyed by Type only; built with current MemberFilter
+GHSA-5xc4-gpwg-p8wq,K,poison,other,compiled view cache file name omits echo format; default-format view reused
+GHSA-637h-v79h-mvqf,N,,,incorrect result cached after cancellation; not key
+GHSA-6447-269v-g68m,N,,,stale state overwrite
+GHSA-6454-5x88-m6jw,N,,,sandbox escape
+GHSA-649p-mmhf-85c7,K,poison,argument,permission check cached once per push and reused for all refs
+GHSA-6533-fhr2-f38h,N,,,client-side browser cache header
+GHSA-653j-g8j7-gh54,N,,,throttling
+GHSA-65p8-9433-jpcp,N,,,SSTI
+GHSA-66q5-cj5g-wrfx,N,,,XSS
+GHSA-673q-mjm6-r5xr,N,,,deserialization in use cache
+GHSA-675f-rq2r-jw82,N,,,"refresh semantics, not key"
+GHSA-6845-xw22-ffxv,N,,,codegen
+GHSA-685w-q87j-wqw3,N,,,digest not verified
+GHSA-687g-22h4-j4w4,N,,,validation bypass
+GHSA-68x5-h4fj-7x4j,N,,,token leak SSRF
+GHSA-6955-hrm5-c4qp,N,,,authz
+GHSA-69fq-xp46-6x23,N,,,supply chain
+GHSA-6fmw-82m7-jq6p,N,,,file read
+GHSA-6jh4-47v2-4g37,N,,,borderline: Referer injection; cache poisoning only a side remark
+GHSA-6mgf-v5j7-45cr,N,,,header forwarding
+GHSA-6p5q-h963-pwwf,N,,,SQL injection
+GHSA-6pm8-6f34-9v3g,N,,,SSRF
+GHSA-6q22-g298-grjh,N,,,DoS
+GHSA-6q4w-9x56-rmwq,N,,,fd close
+GHSA-6qh9-h6wf-jgqc,N,,,SQL injection
+GHSA-6qvp-39mm-95v8,N,,,RCE translations
+GHSA-6r3q-mjv7-xr8m,N,,,argument limit bypass
+GHSA-6r9h-4h75-7q4x,N,,,path traversal
+GHSA-6rqh-8465-2xcw,N,,,cache not invalidated
+GHSA-6v2g-fpxh-pmmh,N,,,SSRF
+GHSA-6v8j-33hc-mv84,N,,,XSS
+GHSA-6vhf-4wcm-2r83,N,,,symlink
+GHSA-6vp2-6r7m-2jvx,N,,,missing invalidation
+GHSA-6wvw-vrw4-363w,N,,,unbounded cache
+GHSA-6xwp-cp5h-q856,N,,,malware
+GHSA-6xx4-x46f-f897,N,,,file read
+GHSA-742j-jcfr-23w3,N,,,session cache
+GHSA-74r2-7ff9-mjj2,N,,,quadratic
+GHSA-75mw-h36v-2jv7,N,,,XSS
+GHSA-76g3-38jv-wxh4,N,,,invalid metadata cached
+GHSA-798h-hpph-m24j,N,,,command injection
+GHSA-79pf-vx4x-7jmm,N,,,permission check
+GHSA-7c32-79xj-j3jp,N,,,memory DoS
+GHSA-7c6m-4442-2x6m,N,,,CPU DoS
+GHSA-7cfq-5mhv-jrp9,N,,,parser crash
+GHSA-7cr3-h577-g38j,N,,,symlink
+GHSA-7fxw-r6jv-74c8,N,,,borderline: security check skipped for template reused from loaded-template cache; key not discussed
+GHSA-7g44-g9rc-x53w,N,,,recursion
+GHSA-7j7m-v7m3-jqm7,N,,,decompression bomb
+GHSA-7m2w-9gw7-c3xp,N,,,temp file
+GHSA-7mp4-25j8-hp5q,N,,,race
+GHSA-7p85-w9px-jpjp,N,,,code injection
+GHSA-7pq9-rf9p-wcrf,K,poison,other,justification verification result cached without message context
+GHSA-7r34-79r5-rcc9,N,,,SSRF
+GHSA-7r9j-r86q-7g45,N,,,SSRF
+GHSA-7rfg-6273-f5wp,S,leak,user,server-side fetch with user cookies; cached resource returned to all users
+GHSA-7rvh-xqp3-pr8j,N,,,stack overflow
+GHSA-7wwv-x6mc-pxqx,N,,,file upload
+GHSA-7wx4-6vff-v64p,N,,,TOCTOU
+GHSA-8394-6f8r-whxg,N,,,file deletion
+GHSA-8397-8qf6-f2gm,N,,,memory
+GHSA-8436-99hf-9mmv,N,,,"borderline: unsafe-method responses cached and replayed; cacheability policy, not key"
+GHSA-84hp-mqvj-3p8h,N,,,missing auth
+GHSA-8776-qf3h-26r3,N,,,signature enforcement
+GHSA-87mg-5grr-rhwh,N,,,SSRF
+GHSA-8823-qg2x-pv9f,N,,,decompression bomb
+GHSA-889w-m37p-88m5,N,,,session not invalidated
+GHSA-88h5-6w7m-5w56,N,,,path traversal
+GHSA-88h9-77c7-p6w4,N,,,attestation validation
+GHSA-88hf-wf7h-7w4m,N,,,unbounded cache
+GHSA-88q3-gch3-5396,N,,,integrity
+GHSA-8cfw-pcwh-v63w,N,,,sandbox escape
+GHSA-8cp3-qxj6-px34,N,,,trust boundary
+GHSA-8fgc-7cc6-rx7x,N,,,allowlist bypass
+GHSA-8fx7-8jr8-84rv,N,,,CPU
+GHSA-8g6g-w2rq-xcmc,N,,,XSS
+GHSA-8h22-8cf7-hq6g,S,leak,user,Set-Cookie with public Cache-Control; proxies may cache sessions
+GHSA-8hg6-c449-896m,N,,,resource consumption
+GHSA-8jgf-23q5-x7xx,N,,,signature bypass
+GHSA-8pcp-r83j-fc92,N,,,directory traversal
+GHSA-8pfc-jjgw-6g26,N,,,recursion
+GHSA-8pmp-678w-c8xx,N,,,wrong log entry selection
+GHSA-8qf9-62x2-82pp,N,,,symlink
+GHSA-8qq9-r6cc-qjv9,N,,,replay cache wiring
+GHSA-8r7q-cvjq-x353,N,,,temp file permissions
+GHSA-8rh5-4mvx-xj7j,N,,,guard fail open
+GHSA-8vmr-h7h5-cqhg,N,,,unauthenticated media cache
+GHSA-8www-cffh-4q98,N,,,permission check
+GHSA-8xqm-3qm5-qhfv,U,,,file cache lets attackers access cached pages; vector unknown
+GHSA-933x-5g7r-773q,N,,,CSRF
+GHSA-9347-9w64-q5wp,N,,,file permissions
+GHSA-9358-cpvx-c2qp,N,,,brute force
+GHSA-9369-69wj-7m2f,N,,,object injection
+GHSA-94p9-xgh2-xp45,N,,,integrity
+GHSA-94pf-92hw-2hjc,N,,,code injection
+GHSA-954f-xw44-56r2,K,leak,argument,authentication cache lookup ignored the password; any password accepted while a cached success exists
+GHSA-955p-x3mx-jcvp,N,,,endpoint disclosure
+GHSA-955r-262c-33jc,N,,,malware
+GHSA-95fr-cm4m-q5p9,N,,,precondition order
+GHSA-9654-pr4f-gh6m,N,,,zip slip
+GHSA-96h3-5x6v-m776,N,,,symlink
+GHSA-96xv-rmwj-6p9w,N,,,SSTI
+GHSA-9766-5277-j5hr,N,,,cache integrity
+GHSA-97rj-p794-wq6m,N,,,DoS
+GHSA-9837-48hr-q32j,N,,,pickle
+GHSA-9966-43cq-4mpr,N,,,XSS
+GHSA-9f42-57jx-vpp3,N,,,ReDoS
+GHSA-9ffx-f77r-756w,N,,,open redirect
+GHSA-9g9j-rggx-7fmg,N,,,malware
+GHSA-9gcf-pq99-rjw3,N,,,temp file spoof
+GHSA-9hgc-g3w5-67cm,N,,,SSRF
+GHSA-9hqh-fmhg-vq2j,N,,,eval injection
+GHSA-9hw3-4gvp-8mv5,U,,,XSS when caching framework enabled; mechanism not stated
+GHSA-9jfm-9rc6-2hfq,N,,,CORS
+GHSA-9m94-w2vq-hcf9,N,,,label impersonation
+GHSA-9mw5-7p28-rvv4,N,,,CLI validation
+GHSA-9pc2-x9qf-7j2q,N,,,eval injection
+GHSA-9ph3-v2vh-3qx7,N,,,memory leak
+GHSA-9pp9-cfwx-54rm,N,,,overflow
+GHSA-9q47-3cm2-2rp8,N,,,XFF spoofing
+GHSA-9rc6-8cjv-rcvx,N,,,host header injection
+GHSA-9v4j-7g44-qcqw,N,,,missing auth
+GHSA-9v7f-9g4p-ffgj,N,,,redirect
+GHSA-9v8p-frvj-2pcm,N,,,missing auth
+GHSA-9w88-79f8-m3vp,N,,,header injection via trailers
+GHSA-9wc7-mj3f-74xv,N,,,code injection
+GHSA-9xpj-62mm-24h2,N,,,client-side browser cache
+GHSA-9xrj-439h-62hg,N,,,session caching of auth info
+GHSA-c2j3-45gr-mqc4,N,,,sanitizer hook
+GHSA-c3h3-89qf-jqm5,N,,,privilege escalation
+GHSA-c59h-r6p8-q9wc,K,poison,header,"borderline: CDN cached empty prefetch response for same URL; request header difference implied, not stated"
+GHSA-c5f4-p5wv-2475,N,,,eval injection
+GHSA-c5v8-2q4r-5w9v,N,,,XSS
+GHSA-c647-pxm2-c52w,N,,,memory corruption
+GHSA-c67j-w6g6-q2cm,N,,,serialization injection
+GHSA-c6w6-57jj-62vh,N,,,authorization
+GHSA-c78m-c52x-jgwp,N,,,deserialization
+GHSA-c7hm-wqwp-f9v8,N,,,DNS rebinding
+GHSA-c7mq-gh6q-6q7c,N,,,SSRF
+GHSA-c7r6-vx3h-w5g2,N,,,path traversal
+GHSA-c8m5-c952-6cm4,N,,,secret in Debug output
+GHSA-c8w9-83vg-r8vv,N,,,credential exposure in location field
+GHSA-c978-59m8-c77v,N,,,shell injection
+GHSA-ccc9-jgj7-hxc7,N,,,CSRF
+GHSA-cffv-grgg-g429,N,,,analysis pass state
+GHSA-cfr5-7p54-4qg8,N,,,privilege
+GHSA-cj8f-5fp3-6m88,N,,,CPU
+GHSA-cjhr-43r9-cfmw,N,,,credential binding
+GHSA-cm2r-rg7r-p7gg,N,,,password policy
+GHSA-cp6g-6699-wx9c,N,,,symlink
+GHSA-cphf-4846-3xx9,N,,,collision: cache keyed on un-normalised URI; DoS by crafted path
+GHSA-cpj6-fhp6-mr6j,N,,,header spoof
+GHSA-cq87-8r7h-962v,N,,,CRLF injection
+GHSA-cqgf-f4x7-g6wc,N,,,SSRF
+GHSA-cqmh-pcgr-q42f,N,,,file permissions
+GHSA-cr7q-2w66-hjcm,N,,,predictable temp dir
+GHSA-cv65-7cg8-r623,N,,,path traversal
+GHSA-cvxm-645q-p574,N,,,"image tag poisoning, not key cache"
+GHSA-cwc9-cp4j-mcvv,N,,,CPU DoS
+GHSA-f228-chmx-v6j6,N,,,RCE
+GHSA-f2cx-463q-7m2c,U,poison,,JWKS resolver cache allows client impersonation; key mechanism not stated
+GHSA-f2g3-hh2r-cwgc,N,,,stale invalidation
+GHSA-f3fg-mf2q-fj3f,S,leak,user,session Set-Cookie responses cacheable by CDN
+GHSA-f3fj-9625-rv3m,N,,,stale record race
+GHSA-f42p-wjw5-97qh,N,,,log leak
+GHSA-f4vv-55c2-5789,N,,,auth bypass
+GHSA-f5v8-v6q3-q4h6,N,,,multiple gaps
+GHSA-f6m5-xw2g-xc4x,N,,,file write
+GHSA-f76x-f9vj-92jv,N,,,stale auth cache
+GHSA-f9jf-4cp4-4fq5,N,,,SSTI
+GHSA-fc42-5w56-qw7h,N,,,code injection
+GHSA-fc86-6rv6-2jpm,N,,,quadratic validation; memo keyed by fragment name
+GHSA-fcv2-xgw5-pqxf,N,,,path traversal
+GHSA-ffp3-3562-8cv3,K,poison,argument,"tool approval cached by tool name only, not invocation arguments"
+GHSA-ffx7-75gc-jg7c,N,,,validation
+GHSA-fg79-cr9c-7369,N,,,phar deserialization
+GHSA-fh39-c73x-5pjv,N,,,file permissions
+GHSA-fh4v-v779-4g2w,N,,,SSRF
+GHSA-fh7v-q458-7vmw,N,,,BREACH compression
+GHSA-fhgh-wq4q-r37x,N,,,signature check inverted
+GHSA-fhh6-4qxv-rpqj,N,,,missing auth
+GHSA-fhv5-28vv-h8m8,N,,,DoS
+GHSA-fm4g-76c9-7w69,N,,,unbounded growth
+GHSA-fmgp-q6jx-gg3x,N,,,DoS
+GHSA-fp27-88fp-2phg,N,,,CORS
+GHSA-fp43-vj7g-pg92,N,,,"forged ids, unbounded cache"
+GHSA-fpcp-9h7m-ffpx,N,,,null pointer
+GHSA-fpg8-7664-jc5q,N,,,integrity
+GHSA-fq23-g58m-799r,N,,,XSS
+GHSA-fq56-hvg6-wvm5,N,,,authz on events and token polling
+GHSA-fq6x-pvr9-888r,N,,,origin validation
+GHSA-frh7-2f84-v9mw,N,,,malware
+GHSA-fw38-pc54-jvx9,N,,,slot leak
+GHSA-g27h-8qhm-6pff,N,,,panic
+GHSA-g2j9-7rj2-gm6c,N,,,file write
+GHSA-g2vx-8v47-4vhh,N,,,unserialize
+GHSA-g377-x8rg-c9mf,N,,,deserialization
+GHSA-g3xq-3gmv-qq8g,N,,,code injection
+GHSA-g5mq-prx7-c588,N,,,command injection
+GHSA-g6g7-pvmx-m74p,N,,,command injection
+GHSA-g72g-r7m4-9x4g,N,,,token revocation
+GHSA-g735-7g2w-hh3f,N,,,allowlist
+GHSA-g8xc-6mf7-h28h,U,,,fine-grained access control not applied under race at query cache eviction; mechanism not stated
+GHSA-g9vw-6pvx-7gmw,N,,,use after free
+GHSA-g9wf-5777-gq43,N,,,class pollution
+GHSA-gg53-wf5x-r3r6,K,poison,other,security cache entry shared by document and space with the same reference; entity type left out
+GHSA-gg57-587f-h5v6,N,,,credentials in config output
+GHSA-gjgr-7834-rhxr,N,,,unauthenticated media cache
+GHSA-gm9m-gwc4-hwgp,N,,,redirect loop
+GHSA-gmvf-9v4p-v8jc,N,,,empty secret
+GHSA-gq25-78jf-v78c,N,,,client-side cache headers
+GHSA-gq4g-fpc9-vjfq,N,,,predictable fake credentials
+GHSA-gqqj-85qm-8qhf,N,,,inherited connector
+GHSA-gr3r-crp5-qrrm,N,,,supply chain
+GHSA-grhv-8jgq-r74x,N,,,ReDoS
+GHSA-gv8h-7v7w-r22q,N,,,path traversal
+GHSA-gvpp-v77h-5w8g,N,,,code execution
+GHSA-gvwx-54wh-qm9j,N,,,NUL byte DoS
+GHSA-gwfr-jfjf-92vv,N,,,deserialization
+GHSA-gx3x-vq4p-mhhv,N,,,crafted DNS cache entry panic
+GHSA-gx55-f84r-v3r7,N,,,pod spec
+GHSA-gx7w-56w6-g48x,N,,,prefix path match
+GHSA-h27v-ph7w-m9fp,N,,,installer
+GHSA-h3mw-4f23-gwpw,N,,,tarslip
+GHSA-h3qr-39j9-4r5v,S,leak,other,borderline: build cache entry holding secrets readable from untrusted workflows
+GHSA-h3rc-6mm3-gc2m,N,,,RCE
+GHSA-h3rw-77w7-92gf,N,,,stale expired session
+GHSA-h47f-gmjp-m7rr,N,,,SSRF
+GHSA-h4rm-mm56-xf63,N,,,detection gap
+GHSA-h5g6-xmh4-hc37,N,,,open redirect
+GHSA-h5x8-xp6m-x6q4,N,,,signing
+GHSA-h69g-9hx6-f3v4,N,,,allocation
+GHSA-h6gw-8f77-mmmp,N,,,DNS rebinding
+GHSA-h6w8-27ph-c385,N,,,client-side cache control
+GHSA-h78h-gj97-g737,N,,,quadratic build
+GHSA-h7cw-44vp-jq7h,N,,,privilege escalation
+GHSA-h998-hxxj-8q83,N,,,cached auth state not invalidated
+GHSA-h9f9-h6gm-wc85,N,,,missing auth
+GHSA-h9jm-vfr6-ppcp,N,,,LDAP injection
+GHSA-hcc4-c3v8-rx92,N,,,unbounded DNS cache
+GHSA-hcf7-66rw-9f5r,N,,,CSRF
+GHSA-hcvx-6gpv-2x44,N,,,missing auth on cache server route
+GHSA-hcwr-pq9g-rq3m,N,,,checksum not verified
+GHSA-hf3c-wxg2-49q9,N,,,unbounded cache DoS
+GHSA-hg58-x52p-859c,N,,,deserialization
+GHSA-hh7j-pg39-q563,K,leak,user,user-specific variables stored in a server-side cache without a per-user key
+GHSA-hhpj-h56m-9f2p,N,,,premature session caching
+GHSA-hhq4-97c2-p447,K,poison,other,replay dedupe cache keyed too broadly; target left out
+GHSA-hhvr-8m24-qqr3,N,,,token in URL
+GHSA-hjq4-87xh-g4fv,N,,,deserialization
+GHSA-hjqc-jx6g-rwp9,N,,,traversal
+GHSA-hjxc-462x-x77j,N,,,integrity check before cache write
+GHSA-hqmv-qgp3-jx75,N,,,unbounded cache
+GHSA-hqp2-7rr8-hf26,N,,,property path
+GHSA-hrgx-p36p-89q4,N,,,eval injection
+GHSA-hrp6-w4v2-8737,S,leak,user,shared cache stores Set-Cookie and sensitive headers
+GHSA-hrr4-3wgr-68x3,N,,,DoS size parameter
+GHSA-hrxh-9w67-g4cv,N,,,symlink permissions
+GHSA-hv79-p62r-wg3p,N,,,template injection
+GHSA-hvmj-356c-gpf4,U,,,"deleted minions read/write same id, related to caching; mechanism not stated"
+GHSA-hw6f-rjfj-j7j7,N,,,request smuggling
+GHSA-hwmc-4c8j-xxj7,N,,,prototype pollution
+GHSA-hwp8-w8pv-xq8f,N,,,billion laughs
+GHSA-hx3m-959f-v849,N,,,file inclusion
+GHSA-hxm8-2xgr-2p9m,N,,,revocation keyed by raw token; application composition
+GHSA-hxpf-9xvq-wph8,N,,,path traversal
+GHSA-j2c8-v969-8r5c,N,,,path traversal
+GHSA-j2xj-h7w5-r7vp,N,,,HTML injection
+GHSA-j3v8-v77f-fvgm,N,,,SSTI
+GHSA-j3xp-wfr4-hx87,N,,,permissions
+GHSA-j432-4w3j-3w8j,N,,,SSRF
+GHSA-j443-wcqq-xprh,N,,,stale session resumption
+GHSA-j44m-5v8f-gc9c,N,,,file read
+GHSA-j5h6-vqc3-phqh,N,,,SSRF
+GHSA-j6gc-4893-qwmp,N,,,race overwriting cached quota
+GHSA-j7r7-7qmf-xq87,N,,,replay cache missing
+GHSA-j82w-28jv-3pmj,N,,,ReDoS
+GHSA-j89j-5m6r-cr2q,N,,,sandbox escape
+GHSA-j8cv-x86q-rj85,N,,,missing auth
+GHSA-j8g8-j4j7-8j54,N,,,CPU DoS
+GHSA-j8ph-6fxj-g533,N,,,parse failure
+GHSA-j8rh-479h-cp32,N,,,header injection
+GHSA-j93m-3j9p-m5m8,N,,,nil dereference
+GHSA-j9rx-rppg-6hh4,N,,,path traversal
+GHSA-jf6w-2mvx-633j,N,,,XSS
+GHSA-jfwf-28xr-xw6q,N,,,unauthenticated RC
+GHSA-jg5c-8mvg-5wph,N,,,path traversal
+GHSA-jg6q-3qfh-r9f8,N,,,asserted wallet; cache not at issue
+GHSA-jgg6-4rpr-wfh7,N,,,supply chain
+GHSA-jgg7-w2rj-58cj,N,,,syntax injection
+GHSA-jggr-w7fw-pc2j,N,,,recursion
+GHSA-jhqp-vf4w-rpwq,N,,,DoS
+GHSA-jj8c-mmj3-mmgv,K,poison,user,borderline: auth state cache looked up by state parameter only; not bound to the initiating client
+GHSA-jm57-r6vj-mwg9,N,,,unbounded cache
+GHSA-jmmv-h3mp-59v8,N,,,filename
+GHSA-jp6h-mxhx-pgqh,S,leak,user,guest session response shared between customers when HTTP cache enabled
+GHSA-jpmf-8cj2-595g,N,,,symlink
+GHSA-jpmx-996v-48fm,K,leak,tenant,cached OIDC token reuse decision considered realm but not provider-url
+GHSA-jpxq-7h8p-2q76,N,,,CPU DoS
+GHSA-jq42-7mfv-hm57,N,,,symlink in tarball
+GHSA-jr33-mw75-7j8f,N,,,unauthenticated token endpoint
+GHSA-jr96-gvgh-j3r4,N,,,runtime
+GHSA-jrcc-j37m-v8fg,N,,,DoS in cache handler hash
+GHSA-jrfq-gw62-2f3j,N,,,ReDoS
+GHSA-jrq7-xrjx-pcfw,N,,,path traversal
+GHSA-jrrg-99xh-5j2q,N,,,path traversal
+GHSA-jv9m-vf54-chjj,N,,,file write
+GHSA-jxw3-mjmx-3pqm,N,,,weak key
+GHSA-m2w3-8f23-hxxf,N,,,double expansion
+GHSA-m344-f55w-2m6j,N,,,fail open
+GHSA-m34r-v34r-rf9q,N,,,code injection
+GHSA-m38g-vww2-mvgx,N,,,kernel page cache
+GHSA-m3r6-h7wv-7xxv,N,,,race
+GHSA-m3wp-48jr-vr4g,N,,,DoS
+GHSA-m492-gv72-xvxj,N,,,link reuse
+GHSA-m4gq-fm9h-8q75,N,,,credential in traces
+GHSA-m578-w5vf-rfcm,N,,,use after free
+GHSA-m5f5-28qr-9g9r,N,,,object injection
+GHSA-m6fh-58r7-x697,N,,,blocklist gap
+GHSA-m77w-p5jj-xmhg,N,,,sandbox bypass
+GHSA-m999-j542-5w3r,N,,,open redirect
+GHSA-mfj6-6p54-m98c,N,,,exponential traversal
+GHSA-mg66-mrh9-m8jx,N,,,connection exhaustion
+GHSA-mgfg-7533-7jf6,N,,,BREACH compression
+GHSA-mgh6-c957-m897,N,,,argument injection
+GHSA-mgrm-fgjv-mhv8,N,,,unbounded disk cache
+GHSA-mhpg-hpj5-73r2,N,,,client-side browser cache
+GHSA-mj4x-vf5c-5xg8,N,,,path traversal
+GHSA-mjfq-3qr2-6g84,N,,,partial state writes
+GHSA-mjgh-79qc-68w3,N,,,race umask
+GHSA-mmhr-3c5m-f64f,N,,,polynomial time
+GHSA-mp3g-vpm9-9vqv,N,,,use after free
+GHSA-mp92-3jfm-3575,N,,,cached info enumeration
+GHSA-mqcf-gqvg-rmhm,N,,,collision: caveat context with nested lists encodes to the same cache key
+GHSA-mqfw-f48p-2vc8,N,,,stale delegation via prefetch
+GHSA-mqg7-fw3f-mhp7,N,,,XSS
+GHSA-mr6q-rp88-fx84,N,,,path override
+GHSA-mr7c-36pq-2g89,N,,,unbounded cache
+GHSA-mr9r-h354-966r,N,,,IDOR
+GHSA-mw6r-2hvm-4rp2,N,,,code execution
+GHSA-mx22-3794-2vpv,N,,,panic
+GHSA-mxcg-2f2x-4q92,N,,,memory
+GHSA-p228-4mrh-ww7r,N,,,wrong cache searched
+GHSA-p293-qw3h-jr36,N,,,RCE windows
+GHSA-p2v6-84h2-5x4r,N,,,SSRF
+GHSA-p4fx-23fq-jfg6,N,,,missing authz
+GHSA-p4qw-vx5p-g984,N,,,filter list
+GHSA-p4xg-cpr9-vwvj,N,,,header cache DoS
+GHSA-p597-crqc-m349,N,,,sandbox
+GHSA-p5wc-9w9r-m232,N,,,billion laughs
+GHSA-p79r-mf8q-r78h,N,,,shell injection
+GHSA-p7w7-4929-vpj5,N,,,missing auth
+GHSA-p863-5fgm-rgq4,N,,,null pointer
+GHSA-p93h-f2jc-477j,N,,,heap overwrite
+GHSA-p9f5-h3rx-j5qw,N,,,missing authz
+GHSA-p9f8-wvj8-2fg8,N,,,truncation
+GHSA-p9mj-v5mf-m82x,N,,,eval injection
+GHSA-pc58-hwjq-p385,N,,,response framing mismatch
+GHSA-pcgw-qcv5-h8ch,N,,,unsigned message
+GHSA-pcw8-m77r-2528,N,,,code injection
+GHSA-pf96-p4fj-6566,N,,,header conflict
+GHSA-pfwp-q984-w7wh,N,,,unsanitized names for cache dirs
+GHSA-pgx6-7jcq-2qff,N,,,SSRF
+GHSA-ph3r-5jfg-f84f,N,,,mirrored cache desync
+GHSA-phwj-rprq-35pp,N,,,use after free
+GHSA-pjff-c2wc-f6jm,N,,,file write
+GHSA-pjv4-3c63-699f,N,,,auth bypass
+GHSA-pqf9-h8g4-8gmh,N,,,DoS
+GHSA-pr9q-v585-qv2w,N,,,cache files not executed as PHP; hashes exposed
+GHSA-pv9q-275h-rh7x,N,,,untrusted template code
+GHSA-pvh8-4vwp-j58p,N,,,symlink write
+GHSA-pw2q-qwvj-gh43,N,,,cache flooding
+GHSA-pw5c-xqf2-6xc2,N,,,permissions
+GHSA-pwgv-4x5q-6m9f,N,,,CPU DoS
+GHSA-pxcc-8665-phx8,N,,,path traversal
+GHSA-pxx3-g568-hxr4,N,,,malware
+GHSA-q2jf-h9jm-m7p4,N,,,unbounded cache DoS
+GHSA-q339-8rmv-2mhv,N,,,deserialization guard
+GHSA-q3jc-42cq-33fj,N,,,symlink
+GHSA-q4qf-9j86-f5mh,N,,,header rules path mismatch
+GHSA-q4w9-x3rv-4c8j,N,,,HTML injection
+GHSA-q588-3544-8g33,N,,,DoS
+GHSA-q5j5-6p94-4gwc,N,,,allocation
+GHSA-q6mv-284r-mp36,K,poison,other,schema cache file named by URL basename only; host and path left out
+GHSA-q6r4-3wmg-fwcq,N,,,symlink
+GHSA-q76h-p6jh-9rw3,N,,,weak hash
+GHSA-q7gf-2v9f-xq2p,N,,,overflow
+GHSA-q7qq-6mhp-9rc4,N,,,request smuggling
+GHSA-q8ff-7ffm-m3r9,N,,,stale cached secret after rotation
+GHSA-q8hw-4fvp-9rwv,N,,,SSRF
+GHSA-q8j7-fjh7-25v5,N,,,serialization loses fields
+GHSA-q97c-8qh3-fpc6,N,,,timing
+GHSA-qc2x-6f54-m6h9,N,,,parser corruption
+GHSA-qh36-44jv-c8xj,N,,,TOCTOU DNS
+GHSA-qhjc-hg94-245v,U,,,front controller path in URL; caching vulnerabilities unspecified
+GHSA-qj3p-xc97-xw74,N,,,supply chain
+GHSA-qj66-m88j-hmgj,N,,,hash flooding
+GHSA-qjh3-4j3h-vmwp,N,,,rename failure
+GHSA-qjjj-7g7h-54v3,N,,,deserialization
+GHSA-qjm3-cvp9-3jj3,N,,,deserialization
+GHSA-qjpc-qf9m-xwmr,N,,,scopes before pairing
+GHSA-qmv3-fv6v-rmhq,N,,,borderline: cache entry not verified against preload content; integrity
+GHSA-qp29-wxp5-wh82,N,,,overflow
+GHSA-qp59-x883-77qv,N,,,leak
+GHSA-qqq4-5773-pmw5,N,,,command injection
+GHSA-qr6x-7v33-6qmg,N,,,path traversal
+GHSA-qrch-52m5-vv85,N,,,error disclosure
+GHSA-qrmh-qg46-72pp,N,,,malware
+GHSA-qv78-c8hc-438r,N,,,XSS
+GHSA-qvh6-3j7x-3hq7,K,leak,other,git provider cache dir named identically across environments; environment left out
+GHSA-qvv7-cg9c-w4x3,N,,,DNS rebinding
+GHSA-qw8j-4xj7-6f28,N,,,DNS rebinding
+GHSA-qx36-8mw2-4r3x,N,,,socket endpoint
+GHSA-qx9h-c5v6-ghqh,N,,,eval injection
+GHSA-r277-6w6q-xmqw,N,,,fail open
+GHSA-r292-9mhp-454m,N,,,recursion
+GHSA-r2x6-cjg7-8r43,N,,,file permissions
+GHSA-r3hx-x5rh-p9vv,N,,,eval
+GHSA-r4f8-f93x-5qh3,K,poison,other,borderline: unfiltered PATH_INFO rendered into a cached page served to other visitors; XSS root cause
+GHSA-r4w2-hjmr-36m7,N,,,permission check
+GHSA-r4w5-6pfg-jxp5,K,leak,tenant,response cache of the default session reused across isolated session partitions
+GHSA-r546-h3ff-q585,N,,,path traversal
+GHSA-r54c-2xmf-2cf3,N,,,deserialization
+GHSA-r56x-j438-vw5m,N,,,double eval
+GHSA-r57f-7xw3-q2r9,N,,,CLI cache file auth
+GHSA-r5hp-3cgj-j6xv,N,,,world-writable cache dir
+GHSA-r7cg-qjjm-xhqq,N,,,recursion
+GHSA-r7h9-qx4h-77j5,N,,,SQL injection
+GHSA-r7v6-mfhq-g3m2,N,,,blocklist
+GHSA-r8cj-3554-33mr,N,,,DoS
+GHSA-r925-mgvr-h9cc,N,,,ReDoS
+GHSA-r937-wjx7-w2jp,N,,,deserialization
+GHSA-r9jc-w898-3fv6,N,,,ReDoS
+GHSA-rc52-c4hv-w89p,N,,,webhook binding
+GHSA-rf88-776r-rcq9,N,,,deserialization
+GHSA-rfgq-q3w2-pmv2,N,,,uninitialized memory
+GHSA-rg5q-pp8p-f7jm,N,,,SSRF
+GHSA-rgv9-w7jp-m23g,N,,,path traversal
+GHSA-rh5m-2482-966c,N,,,SQL injection
+GHSA-rhm9-gp5p-5248,N,,,file read
+GHSA-rj59-9f77-mvg5,N,,,path traversal
+GHSA-rj76-h87p-r3wf,N,,,request smuggling
+GHSA-rjh2-4xgw-p2hj,N,,,command injection
+GHSA-rm98-82fr-mcfx,N,,,missing permission check
+GHSA-rmwh-g367-mj4x,N,,,token in URL
+GHSA-rp38-24m3-rx87,N,,,cache clearing permission
+GHSA-rp4v-hhm6-rcv9,N,,,expiry
+GHSA-rp8h-vr48-4j8p,N,,,"request object recycling, not a keyed cache"
+GHSA-rpfr-x88x-xwcw,N,,,privilege escalation
+GHSA-rqp3-gf5h-mrqx,N,,,XSS
+GHSA-rr59-xxvx-96qr,N,,,argument injection
+GHSA-rrh3-cwwj-g5mg,N,,,tar slip
+GHSA-rv3q-xmfw-mcjv,N,,,CSRF
+GHSA-rwwr-mcmf-whxp,N,,,recursion
+GHSA-v23m-ccfg-pq9h,N,,,path traversal
+GHSA-v2ch-c8v8-fgr7,N,,,panic
+GHSA-v2f9-rv6w-vw8r,N,,,XSS
+GHSA-v2jf-442r-6mjh,N,,,replay cache bounded and in memory
+GHSA-v2rr-xw95-wcjx,N,,,code injection
+GHSA-v4p2-2w39-mhrj,N,,,deserialization
+GHSA-v5jw-96jm-7h2c,N,,,deserialization
+GHSA-v638-38fc-rhfv,K,poison,other,key cache shared between clients with different commitment policy; policy not in cache key
+GHSA-v6gf-x8fp-532v,N,,,XSS
+GHSA-v6hg-69pc-4f3f,N,,,quadratic time
+GHSA-v7c9-gjc9-fv7g,N,,,unverified webhook
+GHSA-vc3p-29h2-gpcp,N,,,unbounded cache
+GHSA-vf6j-6739-78m8,N,,,stale permissions
+GHSA-vf9j-h32g-2764,N,,,command injection
+GHSA-vfgh-jcmw-g37q,N,,,quadratic time
+GHSA-vfxr-r8f8-gfmp,N,,,constraint disabled
+GHSA-vgrc-hq28-p3xp,K,leak,argument,borderline: ACL decision made once per session though destination is per packet
+GHSA-vh4v-2xq2-g5cg,N,,,credential forwarding
+GHSA-vh66-26gq-q6x8,N,,,prototype pollution
+GHSA-vj3m-2g9h-vm4p,N,,,deserialization
+GHSA-vj8h-fx38-h3vc,N,,,quadratic
+GHSA-vjh5-4x84-xrqp,N,,,case-sensitive matcher
+GHSA-vjhx-2cqw-3q6q,N,,,parser DoS
+GHSA-vjjx-rfw4-rmfc,N,,,permission bypass
+GHSA-vm9c-39jx-q45w,S,leak,user,file responses lack Cache-Control private so a caching proxy stores them
+GHSA-vp3h-ghgh-jr7g,N,,,zip slip
+GHSA-vpq9-c67q-23fq,S,leak,user,CDN caches redirect responses of authenticated sessions
+GHSA-vpr3-rc99-2wpr,N,,,username in cache file path
+GHSA-vq4h-9ghm-qmrr,N,,,CPU cache timing
+GHSA-vqqj-9cmv-hx43,N,,,request smuggling
+GHSA-vqqp-x5qm-5qp4,N,,,credential binding
+GHSA-vrr8-fp7c-7qgp,N,,,code injection
+GHSA-vvxm-vxmr-624h,N,,,path traversal
+GHSA-vwmf-pq79-vjvx,N,,,RCE
+GHSA-vx2m-jpxr-xv7w,N,,,stale revocation state
+GHSA-vx32-xf7g-9ghr,N,,,zip slip
+GHSA-w222-m46c-mgh6,K,leak,other,borderline: check query cache entries reused across requests in a tuple cycle; resolution context not in key
+GHSA-w333-5f96-mjrr,N,,,corruption
+GHSA-w3f4-8pj2-599w,N,,,path traversal
+GHSA-w3j5-q8f2-3cqq,N,,,"processor object pool, not keyed cache"
+GHSA-w496-f5qq-m58j,N,,,memory
+GHSA-w4h6-9wrp-v5jq,N,,,DoS
+GHSA-w4mq-xh27-6xpx,N,,,global override
+GHSA-w4vj-r5pg-3722,N,,,race
+GHSA-w5f2-9q9c-ff4h,N,,,deserialization
+GHSA-w5r6-mcgq-7pq4,N,,,rate limit
+GHSA-w6q7-j642-7c25,N,,,ReDoS
+GHSA-w76h-q7c6-jpjp,N,,,SSRF
+GHSA-w7v9-fc49-4qg4,N,,,eval injection
+GHSA-w89x-c962-c44g,N,,,scope check
+GHSA-w8v5-vhqr-4h9v,N,,,deserialization
+GHSA-wcgj-f865-c7j7,U,,,improper lookup in token request cache under simultaneous requests; mechanism not stated
+GHSA-wcmj-x466-56mm,N,,,symlink
+GHSA-wcwh-7gfw-5wrr,N,,,request smuggling
+GHSA-wfv7-5x33-v22h,N,,,code injection
+GHSA-wg5p-8h9p-3mr7,N,,,command execution
+GHSA-wg86-r78f-74mp,N,,,sandbox escape
+GHSA-whr7-m3f8-mpm8,N,,,SSTI
+GHSA-wmj6-g64g-j7q5,N,,,request smuggling
+GHSA-wp2g-vpjj-g53r,N,,,recursion
+GHSA-wpp4-vqfq-v4hp,N,,,underflow
+GHSA-wppr-qmp4-w627,N,,,XSS
+GHSA-wq4w-vwvq-q3x9,N,,,stale token cache after revocation
+GHSA-wv3h-5fx7-966h,N,,,SSRF
+GHSA-wv7w-rj2x-556x,N,,,path traversal
+GHSA-wv8v-v4c5-v75j,N,,,file exfiltration
+GHSA-wwj6-vghv-5p64,N,,,VM privilege escalation
+GHSA-wwpw-hrx8-79r5,N,,,operator precedence
+GHSA-wxpp-56q6-5pcg,N,,,unbounded cache
+GHSA-wxvp-8q8h-r6rr,N,,,double caching tmp write
+GHSA-x27w-589x-frm2,N,,,path override
+GHSA-x36r-4347-pm5x,N,,,SSRF
+GHSA-x4vx-rjvf-j5p4,N,,,XSS
+GHSA-x5w9-xh9r-mvfc,N,,,authorization path mismatch
+GHSA-x6m9-38vm-2xhf,K,leak,tenant,"borderline: compiled include cache keyed by template path, loader content depends on tenant/user; framed as stale after Reset"
+GHSA-x6ph-r535-3vjw,N,,,permissions
+GHSA-x76f-jf84-rqj8,N,,,case sensitivity
+GHSA-x7w9-v9f4-288p,N,,,hardcoded secret
+GHSA-x83g-979r-f5fh,N,,,IDOR
+GHSA-x84v-g949-293w,N,,,missing auth
+GHSA-x87m-36g7-6mpw,N,,,XSS
+GHSA-x8gv-g2g3-65fj,N,,,SSRF
+GHSA-x965-fc75-jpqh,N,,,sandbox escape
+GHSA-x9vc-9ffq-p3gj,N,,,missing auth
+GHSA-xc93-q32j-cpcg,N,,,SSRF
+GHSA-xcmw-grxf-wjhj,N,,,code execution
+GHSA-xf96-w227-r7c4,U,,,DoS with proxy that caches 404 responses; mechanism not stated in text
+GHSA-xfg6-27c4-wr4r,N,,,ReDoS
+GHSA-xfhv-wqj6-rx99,N,,,permission check
+GHSA-xg6x-h9c9-2m83,N,,,premature session caching before 2FA
+GHSA-xh92-rqrq-227v,N,,,directory traversal
+GHSA-xhq7-xmqj-769h,N,,,normalization
+GHSA-xmj9-7625-f634,N,,,inverted time comparison
+GHSA-xq8m-7c5p-c2r6,U,,,improper proxy cache lookup under simultaneous requests; mechanism not stated
+GHSA-xqw3-x93m-887x,N,,,routing regex
+GHSA-xrjj-mj9h-534m,N,,,unbounded cache
+GHSA-xvj8-ph7x-65gf,K,poison,argument,verification cache reused across block heights; height not in key
+GHSA-xw6r-chmh-vpmj,N,,,XSS
+GHSA-xw8c-rrvx-f7xq,N,,,size cap
+GHSA-xwcr-wm99-g9jc,N,,,handler discovery
+GHSA-xxc3-xpmc-vmvr,N,,,recursion
+GHSA-xxpw-32hf-q8v9,N,,,exposed port
+GHSA-xxrh-5hgg-gj4h,N,,,SQL DoS
