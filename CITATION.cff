@@ -91,3 +91,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered scan of 31,898 reviewed advisories since 2022; 367 candidates read by hand; 122 advisories in 100 packages describe a key that left out an input (PyPI 20% of packages). One author with Claude wrote the plan and scripts and labelled the advisories; no independent re-score yet."
+  - type: data
+    title: "Recall check for the Keyed Values advisory scan: how many cache key and shared-cache advisories did the filter miss?"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25712628
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered random sample of 150 of 856 non-candidate advisories that mention caching; 12 were key-omission or shared-cache cases; estimated recall of the scan filter 64% (interval 51% to 76%). One author with Claude wrote the plan and scripts and labelled the advisories; five labels borderline; no independent re-score."

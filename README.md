@@ -266,6 +266,7 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | `evaluation/js-key-omission/` | Third external test (JavaScript): plan, scripts, tests, results; archived at the DOI under Citing |
 | `evaluation/flask-apps-scan/` | Fourth external test (74 Flask projects from a pinned list; usability bar failed, 0 qualified): plan, scripts, tests, results; archived at the DOI under Citing |
 | `evaluation/advisory-scan/` | Advisory scan (31,898 advisories since 2022; 367 candidates read by hand; 122 key-omission or shared-cache advisories in 100 packages): plan, scripts, tests, results; archived at the DOI under Citing |
+| `evaluation/advisory-recall/` | Recall check of the advisory scan's filter (150 of 856 non-candidates read by hand; 12 found; estimated recall 64%): plan, scripts, tests, results; archived at the DOI under Citing |
 | `results/` | JSON output |
 | `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
 | `VERIFICATION.md` | Every factual claim re-checked against primary sources |
@@ -342,6 +343,10 @@ Sampathkumar, K. (2026). *Keyed Values 0.8.0 on 74 Flask projects from a pinned 
 Advisory scan (a pre-registered scan of 31,898 reviewed advisories published since 2022; 367 candidates read by hand; 122 advisories in 100 packages describe a cached value that depended on something its key left out; PyPI is 20% of those packages and the most common omitted input is a request header; one researcher plus one AI labelled them, no independent re-score yet):
 Sampathkumar, K. (2026). *Advisory scan: cache-key omission bugs in published security advisories (pre-registered study)*
 (Version v1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25708309
+
+Recall check of the advisory scan (a pre-registered random sample of 150 of the 856 advisories that mention caching but were not candidates; 12 were key-omission or shared-cache cases; estimated filter recall 64%, interval 51% to 76%, so the scan's 122 is a floor that may be about 1.5 to 2 times higher; five of the 12 labels are borderline; one researcher plus one AI labelled them, no independent re-score):
+Sampathkumar, K. (2026). *Recall check for the Keyed Values advisory scan: how many cache key and shared-cache advisories did the filter miss?*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25712628
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
