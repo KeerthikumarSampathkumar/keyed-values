@@ -84,8 +84,13 @@
 - `cachedmethod`: reads of `self` are not checked (one cache per instance in cachetools).
 - The mode for a method is read when it is looked up (`obj.method`), not when it is called.
 
+### Changed
+- `adapters/lru.py` docstring: corrected what is detected (plain globals are not seen) and documented the differences between test modes and `off` mode (cache_info, maxsize, unhashable arguments). Documentation only; the code is identical to 0.4.2.
+
 ### Unchanged
-- The checking logic. `core.py` and `__init__.py` differ from 0.4.2 only in the version label; `pytest_plugin.py` and `adapters/lru.py` are byte-identical.
+- The checking logic. `core.py` and `__init__.py` differ from 0.4.2 only in the version label; `pytest_plugin.py` is byte-identical. `adapters/lru.py` differs only in its module docstring (see Changed).
+
+Correction, 28 Dec 2026: this entry first said `adapters/lru.py` was byte-identical to 0.4.2. The docstring was edited 27 minutes after 0.4.2 and the note sat under a stray "Unreleased" heading at the end of this file. The 0.5 test `test_files_unchanged_since_0_4_2` compares against the file after that edit (sha256 22f7add1…), not the 0.4.2 tag (28b9328b…). Checked with `git diff v0.4.2 v0.5.0`; later releases' "unchanged" notes are accurate.
 
 
 ## 0.4.2 - 2026-12-21
@@ -99,7 +104,3 @@
 ### Changed
 - Version labels are consistent at 0.4.2 (package, library docstring, README).
 - README: the Python requirement now matches `pyproject.toml` (3.9+).
-
-## Unreleased
-- Adapter docstring: corrected what is detected (plain globals are not seen) and documented
-  the differences between test modes and `off` mode (cache_info, maxsize, unhashable arguments).
