@@ -1,0 +1,1845 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.2"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "c456e2f2-2233-4d4f-a9c2-0a4ec8c43dba"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "litellm"
+      }
+     },
+     {
+      "key": "deployment.environment",
+      "value": {
+       "stringValue": "production"
+      }
+     },
+     {
+      "key": "model_id",
+      "value": {
+       "stringValue": "litellm"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "litellm"
+     },
+     "spans": [
+      {
+       "traceId": "52234dd77d38041d9caea6f3521043a0",
+       "spanId": "7f83a4aa36b8b557",
+       "name": "litellm_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913411650816",
+       "endTimeUnixNano": "1798442913503212032",
+       "attributes": [
+        {
+         "key": "metadata.user_api_key_hash",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_budget_reset_at",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_email",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_end_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_member_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_request_route",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.spend_logs_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_ip_address",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_agent",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.prompt_management_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.applied_guardrails",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "metadata.mcp_tool_call_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.vector_store_request_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.routing_decision",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.usage_object",
+         "value": {
+          "stringValue": "{'completion_tokens': 20, 'prompt_tokens': 10, 'total_tokens': 30, 'completion_tokens_details': None, 'prompt_tokens_details': None}"
+         }
+        },
+        {
+         "key": "metadata.requester_custom_headers",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.cold_storage_object_key",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_auth_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.kubernetes_pod_routing",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.used_client_oauth_token",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.claude_subscription_usage",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "hidden_params",
+         "value": {
+          "stringValue": "{\"model_id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"cache_key\": null, \"api_base\": \"https://api.openai.com\", \"response_cost\": 1.35e-05, \"additional_headers\": {}, \"litellm_overhead_time_ms\": null, \"batch_models\": null, \"batch_successful_requests\": null, \"batch_failed_requests\": null, \"litellm_model_name\": \"openai/gpt-4o-mini\", \"usage_object\": null}"
+         }
+        },
+        {
+         "key": "litellm.model_group",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "litellm.provider.model",
+         "value": {
+          "stringValue": "openai/gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.cost.total_cost",
+         "value": {
+          "doubleValue": 1.35e-05
+         }
+        },
+        {
+         "key": "gen_ai.cost.input_cost",
+         "value": {
+          "doubleValue": 1.5e-06
+         }
+        },
+        {
+         "key": "gen_ai.cost.output_cost",
+         "value": {
+          "doubleValue": 1.2e-05
+         }
+        },
+        {
+         "key": "gen_ai.cost.tool_usage_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.original_cost",
+         "value": {
+          "doubleValue": 1.35e-05
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_fixed_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_total_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "litellm.cache_hit",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.request.type",
+         "value": {
+          "stringValue": "completion"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "llm.is_streaming",
+         "value": {
+          "stringValue": "False"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "chatcmpl-c76a2158-5c79-46c9-afce-41dd8b8889e0"
+         }
+        },
+        {
+         "key": "litellm.call_id",
+         "value": {
+          "stringValue": "b65c6278-5e7b-4b20-b633-d5625e5661ac"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.usage.total_tokens",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the refund policy?\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"answer from gpt-4o-mini\"}], \"finish_reason\": \"stop\"}]"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "stringValue": "[\"stop\"]"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "52234dd77d38041d9caea6f3521043a0",
+       "spanId": "c5f7ed292b4d126f",
+       "parentSpanId": "7f83a4aa36b8b557",
+       "name": "raw_gen_ai_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913411650816",
+       "endTimeUnixNano": "1798442913503212032",
+       "attributes": [
+        {
+         "key": "llm.openai.stringified_raw_response",
+         "value": {
+          "stringValue": "my-original-response"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "e08fabe8af87a95a1fb4c8c9edffb9e5",
+       "spanId": "97385a75580d4f9f",
+       "name": "litellm_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913519728896",
+       "endTimeUnixNano": "1798442913520909056",
+       "attributes": [
+        {
+         "key": "metadata.user_api_key_hash",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_budget_reset_at",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_email",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_end_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_member_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_request_route",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.spend_logs_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_ip_address",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_agent",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.prompt_management_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.applied_guardrails",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "metadata.mcp_tool_call_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.vector_store_request_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.routing_decision",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.usage_object",
+         "value": {
+          "stringValue": "{'completion_tokens': 20, 'prompt_tokens': 10, 'total_tokens': 30, 'completion_tokens_details': None, 'prompt_tokens_details': None}"
+         }
+        },
+        {
+         "key": "metadata.requester_custom_headers",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.cold_storage_object_key",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_auth_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.kubernetes_pod_routing",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.used_client_oauth_token",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.claude_subscription_usage",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "hidden_params",
+         "value": {
+          "stringValue": "{\"model_id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"cache_key\": \"52345b126cde8ca42b3f7d495205e229f5c68d07d8aaebcf67211d86d3f99be6\", \"api_base\": \"https://api.openai.com\", \"response_cost\": 0.0, \"additional_headers\": {\"x-litellm-model-group\": \"gpt-4o\", \"x-litellm-attempted-retries\": 0, \"x-litellm-attempted-fallbacks\": 0}, \"litellm_overhead_time_ms\": null, \"batch_models\": null, \"batch_successful_requests\": null, \"batch_failed_requests\": null, \"litellm_model_name\": \"openai/gpt-4o\", \"usage_object\": null}"
+         }
+        },
+        {
+         "key": "litellm.model_group",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "litellm.provider.model",
+         "value": {
+          "stringValue": "openai/gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.cost.total_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.input_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.output_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.tool_usage_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.original_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_fixed_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_total_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "litellm.cache_hit",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "litellm.saved_cache_cost",
+         "value": {
+          "doubleValue": 1.35e-05
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "openai/gpt-4o"
+         }
+        },
+        {
+         "key": "llm.request.type",
+         "value": {
+          "stringValue": "completion"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "llm.is_streaming",
+         "value": {
+          "stringValue": "False"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "chatcmpl-c76a2158-5c79-46c9-afce-41dd8b8889e0"
+         }
+        },
+        {
+         "key": "litellm.call_id",
+         "value": {
+          "stringValue": "3a1f7f46-03a5-42f9-a9d4-91a8b71c6b5c"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.usage.total_tokens",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the refund policy?\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"answer from gpt-4o-mini\"}], \"finish_reason\": \"stop\"}]"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "stringValue": "[\"stop\"]"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "e08fabe8af87a95a1fb4c8c9edffb9e5",
+       "spanId": "cf228171af9055cf",
+       "parentSpanId": "97385a75580d4f9f",
+       "name": "raw_gen_ai_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913519728896",
+       "endTimeUnixNano": "1798442913520909056",
+       "attributes": [
+        {
+         "key": "llm.openai.stringified_raw_response",
+         "value": {
+          "stringValue": "ModelResponse(id='chatcmpl-c76a2158-5c79-46c9-afce-41dd8b8889e0', created=1798442913, model='gpt-4o-mini', object='chat.completion', system_fingerprint=None, choices=[Choices(finish_reason='stop', index=0, message=Message(content='answer from gpt-4o-mini', role='assistant', tool_calls=None, function_call=None, provider_specific_fields=None), provider_specific_fields={})], usage=Usage(completion_tokens=20, prompt_tokens=10, total_tokens=30, completion_tokens_details=None, prompt_tokens_details=None))"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "ae344436aa4515e659f7d010af9a2ba9",
+       "spanId": "403981b9d4991853",
+       "name": "litellm_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913751853056",
+       "endTimeUnixNano": "1798442913753492224",
+       "attributes": [
+        {
+         "key": "metadata.user_api_key_hash",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_budget_reset_at",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_email",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_end_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_member_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_request_route",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.spend_logs_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_ip_address",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_agent",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.prompt_management_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.applied_guardrails",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "metadata.mcp_tool_call_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.vector_store_request_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.routing_decision",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.usage_object",
+         "value": {
+          "stringValue": "{'completion_tokens': 20, 'prompt_tokens': 10, 'total_tokens': 30, 'completion_tokens_details': None, 'prompt_tokens_details': None}"
+         }
+        },
+        {
+         "key": "metadata.requester_custom_headers",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.cold_storage_object_key",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_auth_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.kubernetes_pod_routing",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.used_client_oauth_token",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.claude_subscription_usage",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "hidden_params",
+         "value": {
+          "stringValue": "{\"model_id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"cache_key\": null, \"api_base\": \"https://api.openai.com\", \"response_cost\": 0.00022500000000000002, \"additional_headers\": {\"x-litellm-model-group\": \"gpt-4o\", \"x-litellm-attempted-retries\": 0, \"x-litellm-attempted-fallbacks\": 0}, \"litellm_overhead_time_ms\": null, \"batch_models\": null, \"batch_successful_requests\": null, \"batch_failed_requests\": null, \"litellm_model_name\": \"openai/gpt-4o\", \"usage_object\": null}"
+         }
+        },
+        {
+         "key": "litellm.model_group",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "litellm.provider.model",
+         "value": {
+          "stringValue": "openai/gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.cost.total_cost",
+         "value": {
+          "doubleValue": 0.00022500000000000002
+         }
+        },
+        {
+         "key": "gen_ai.cost.input_cost",
+         "value": {
+          "doubleValue": 2.5e-05
+         }
+        },
+        {
+         "key": "gen_ai.cost.output_cost",
+         "value": {
+          "doubleValue": 0.0002
+         }
+        },
+        {
+         "key": "gen_ai.cost.tool_usage_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.original_cost",
+         "value": {
+          "doubleValue": 0.00022500000000000002
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_fixed_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_total_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "litellm.cache_hit",
+         "value": {
+          "boolValue": false
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "llm.request.type",
+         "value": {
+          "stringValue": "completion"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "llm.is_streaming",
+         "value": {
+          "stringValue": "False"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "chatcmpl-39f91510-512c-48b1-ad0a-139e6ff4b8b1"
+         }
+        },
+        {
+         "key": "litellm.call_id",
+         "value": {
+          "stringValue": "0bb40490-1bf7-49a7-8e54-a13af1ed46d2"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.usage.total_tokens",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"How long does shipping take?\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"answer from gpt-4o\"}], \"finish_reason\": \"stop\"}]"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "stringValue": "[\"stop\"]"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "ae344436aa4515e659f7d010af9a2ba9",
+       "spanId": "78bc2ceca674879e",
+       "parentSpanId": "403981b9d4991853",
+       "name": "raw_gen_ai_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913751853056",
+       "endTimeUnixNano": "1798442913753492224",
+       "attributes": [
+        {
+         "key": "llm.openai.stringified_raw_response",
+         "value": {
+          "stringValue": "my-original-response"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "1d9c61750c4b352a34b4fb5570923ab6",
+       "spanId": "11f9c5baaa6104e6",
+       "name": "litellm_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913757443840",
+       "endTimeUnixNano": "1798442913758275072",
+       "attributes": [
+        {
+         "key": "metadata.user_api_key_hash",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_budget_reset_at",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_spend",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_max_budget",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_org_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_project_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_user_email",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_end_user_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_member_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_customer_org_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_request_route",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.spend_logs_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_ip_address",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_agent",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.requester_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.prompt_management_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.applied_guardrails",
+         "value": {
+          "stringValue": "[]"
+         }
+        },
+        {
+         "key": "metadata.mcp_tool_call_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.vector_store_request_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.routing_decision",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.usage_object",
+         "value": {
+          "stringValue": "{'completion_tokens': 20, 'prompt_tokens': 10, 'total_tokens': 30, 'completion_tokens_details': None, 'prompt_tokens_details': None}"
+         }
+        },
+        {
+         "key": "metadata.requester_custom_headers",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.cold_storage_object_key",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.user_api_key_auth_metadata",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_alias",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.team_id",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.kubernetes_pod_routing",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.used_client_oauth_token",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "metadata.claude_subscription_usage",
+         "value": {
+          "stringValue": ""
+         }
+        },
+        {
+         "key": "hidden_params",
+         "value": {
+          "stringValue": "{\"model_id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"cache_key\": \"52345b126cde8ca42b3f7d495205e229f5c68d07d8aaebcf67211d86d3f99be6\", \"api_base\": \"https://api.openai.com\", \"response_cost\": 0.0, \"additional_headers\": {\"x-litellm-model-group\": \"gpt-4o-mini\", \"x-litellm-attempted-retries\": 0, \"x-litellm-attempted-fallbacks\": 0}, \"litellm_overhead_time_ms\": null, \"batch_models\": null, \"batch_successful_requests\": null, \"batch_failed_requests\": null, \"litellm_model_name\": \"openai/gpt-4o-mini\", \"usage_object\": null}"
+         }
+        },
+        {
+         "key": "litellm.model_group",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "litellm.provider.model",
+         "value": {
+          "stringValue": "openai/gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.cost.total_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.input_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.output_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.tool_usage_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.original_cost",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.discount_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_percent",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_fixed_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "gen_ai.cost.margin_total_amount",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "litellm.cache_hit",
+         "value": {
+          "boolValue": true
+         }
+        },
+        {
+         "key": "litellm.saved_cache_cost",
+         "value": {
+          "doubleValue": 1.35e-05
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "openai/gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.request.type",
+         "value": {
+          "stringValue": "completion"
+         }
+        },
+        {
+         "key": "gen_ai.system",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "llm.is_streaming",
+         "value": {
+          "stringValue": "False"
+         }
+        },
+        {
+         "key": "gen_ai.response.id",
+         "value": {
+          "stringValue": "chatcmpl-c76a2158-5c79-46c9-afce-41dd8b8889e0"
+         }
+        },
+        {
+         "key": "litellm.call_id",
+         "value": {
+          "stringValue": "8f55d70a-6ce7-44e6-b918-9b11ee89cbf1"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.usage.total_tokens",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "gen_ai.usage.output_tokens",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "gen_ai.usage.input_tokens",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "gen_ai.input.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"What is the refund policy?\"}]}]"
+         }
+        },
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.output.messages",
+         "value": {
+          "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"answer from gpt-4o-mini\"}], \"finish_reason\": \"stop\"}]"
+         }
+        },
+        {
+         "key": "gen_ai.response.finish_reasons",
+         "value": {
+          "stringValue": "[\"stop\"]"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "1d9c61750c4b352a34b4fb5570923ab6",
+       "spanId": "47a872e57c0ad040",
+       "parentSpanId": "11f9c5baaa6104e6",
+       "name": "raw_gen_ai_request",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798442913757443840",
+       "endTimeUnixNano": "1798442913758275072",
+       "attributes": [
+        {
+         "key": "llm.openai.stringified_raw_response",
+         "value": {
+          "stringValue": "ModelResponse(id='chatcmpl-c76a2158-5c79-46c9-afce-41dd8b8889e0', created=1798442913, model='gpt-4o-mini', object='chat.completion', system_fingerprint=None, choices=[Choices(finish_reason='stop', index=0, message=Message(content='answer from gpt-4o-mini', role='assistant', tool_calls=None, function_call=None, provider_specific_fields=None), provider_specific_fields={})], usage=Usage(completion_tokens=20, prompt_tokens=10, total_tokens=30, completion_tokens_details=None, prompt_tokens_details=None))"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
