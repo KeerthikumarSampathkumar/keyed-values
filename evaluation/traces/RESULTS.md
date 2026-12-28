@@ -5,7 +5,7 @@ Re-run: `python3 evaluation/traces/make_traces.py && python3 tests/test_traces.p
 
 ## Outcome
 
-All rows of the plan behave as expected. After the real-trace addendum the acceptance tests pass 35/35.
+All rows of the plan behave as expected. After the real-trace runs the acceptance tests pass 38/38.
 
 | File | Expected | Observed |
 | --- | --- | --- |
@@ -61,7 +61,22 @@ Two observations worth reporting upstream: LiteLLM could also set the standard
 `gen_ai.response.cached` (it sets `litellm.cache_hit = false` on misses, while the convention says to
 leave the flag unset), and its request-model name differs between hits and misses.
 
+## Real OpenInference traces: a blind spot
+
+Same scenario, recorded by OpenInference's LiteLLM instrumentation (openinference-instrumentation-litellm
+0.1.65) instead of LiteLLM's built-in logging. Script:
+[openinference_real_scenario.py](openinference_real_scenario.py); spans saved unchanged as
+`tests/traces/openinference_real_caching_groups.json` (4 spans).
+
+The cross-model hit happened (the `gpt-4o` call returned the `gpt-4o-mini` answer), but each span
+records only `llm.model_name`, the requested model (`openai/gpt-4o`). There is no served-model
+attribute and no cache-hit flag, so the hit cannot be seen by this checker or by any tool reading
+these traces. Result: 0 findings, recorded as a blind spot, not a pass.
+
+This is the same gap OpenTelemetry PR #928 addresses for `gen_ai.response.model`, in a different
+attribute scheme. Recording the response's `model` and a cache-hit flag would let the check work.
+
 ## Next
 
-Try a real provider and a second instrumentation library (OpenLLMetry or OpenInference), where
-model names are dated and cache flags may differ again.
+Try a real provider, where model names are dated, and OpenLLMetry (Traceloop). Consider proposing to
+OpenInference that its LiteLLM spans record the response model and cache hits.
