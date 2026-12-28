@@ -113,3 +113,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered test of one function-local static rule on 51 known npm advisories; 46 testable; 9 right-place hits in 3 packages; usability bar failed. One author with Claude wrote the plan, rule and scripts, ran them and judged the hits; the right-place criterion was set after the run; no independent re-score."
+  - type: data
+    title: "Advisory scan extension: a census of cache-keyword advisories and a broader-filter sample (pre-registered)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25720912
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered census of 706 advisories plus a 150-item sample of a second filter; 37 census finds, 49 in all 856 keyword-matching advisories, 0 of 150 in the second sample; extended set 171 advisories. One author with Claude wrote the plan and scripts and labelled the advisories; 37 of 171 borderline; no independent re-score."

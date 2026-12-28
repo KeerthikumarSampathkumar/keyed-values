@@ -353,5 +353,9 @@ Static-rule test (a pre-registered test of one function-local rule on the 51 kno
 Sampathkumar, K. (2026). *Can a simple static rule find known npm cache-key omissions? A pre-registered test of one rule on 51 advisories (negative result)*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25719473
 
+Advisory scan extension (a pre-registered census of the 706 remaining keyword-matching advisories plus a 150-item sample from 931 advisories matching a second keyword pattern; census: 37 in-class; with the recall sample all 856 keyword-matching advisories are read, 49 in-class; second pattern: 0 of 150; extended set 171 advisories in 141 packages; eight of ten written expectations met, two missed and reported; one researcher plus one AI labelled them, 37 of the 171 are borderline, no independent re-score):
+Sampathkumar, K. (2026). *Advisory scan extension: a census of cache-keyword advisories and a broader-filter sample (pre-registered)*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25720912
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness
