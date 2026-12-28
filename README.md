@@ -265,6 +265,7 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
 | `evaluation/js-key-omission/` | Third external test (JavaScript): plan, scripts, tests, results; archived at the DOI under Citing |
 | `evaluation/flask-apps-scan/` | Fourth external test (74 Flask projects from a pinned list; usability bar failed, 0 qualified): plan, scripts, tests, results; archived at the DOI under Citing |
+| `evaluation/advisory-scan/` | Advisory scan (31,898 advisories since 2022; 367 candidates read by hand; 122 key-omission or shared-cache advisories in 100 packages): plan, scripts, tests, results; archived at the DOI under Citing |
 | `results/` | JSON output |
 | `experiments/witness/` | Witness-rule experiment for 0.3 (separate copy; frozen 0.2 untouched) |
 | `VERIFICATION.md` | Every factual claim re-checked against primary sources |
@@ -336,6 +337,10 @@ Sampathkumar, K. (2026). *Third external test: a pre-registered scan of the 5,00
 Fourth external test (a pre-registered scan of 74 cloned Flask projects from a pinned public list; 7 real cache call sites in 4 projects, none leaves an argument out of its key, 0 qualified against a bar of 4, the tool was never applied, 0 findings):
 Sampathkumar, K. (2026). *Keyed Values 0.8.0 on 74 Flask projects from a pinned public list: a pre-registered scan (fourth external test)*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25629338
+
+Advisory scan (a pre-registered scan of 31,898 reviewed advisories published since 2022; 367 candidates read by hand; 122 advisories in 100 packages describe a cached value that depended on something its key left out; PyPI is 20% of those packages and the most common omitted input is a request header; one researcher plus one AI labelled them, no independent re-score yet):
+Sampathkumar, K. (2026). *Advisory scan: cache-key omission bugs in published security advisories (pre-registered study)*
+(Version v1) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25708309
 
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

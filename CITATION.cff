@@ -80,3 +80,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered scan; 83 repositories listed, 74 cloned, 4 projects with 7 real cache call sites, 0 qualified (bar was 4), tool never applied, 0 findings. One author with Claude wrote the scripts, ran them and classified the sites."
+  - type: data
+    title: "Advisory scan: cache-key omission bugs in published security advisories (pre-registered study)"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25708309
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered scan of 31,898 reviewed advisories since 2022; 367 candidates read by hand; 122 advisories in 100 packages describe a key that left out an input (PyPI 20% of packages). One author with Claude wrote the plan and scripts and labelled the advisories; no independent re-score yet."
