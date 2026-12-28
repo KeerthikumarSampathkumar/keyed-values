@@ -1,0 +1,83 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "gptcache-app"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "92ce89e0725c78d42fbfe84166c81fef",
+       "spanId": "fff1fae82e655193",
+       "name": "chat gpt-4o-mini",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini-2024-07-18"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "d9772dc3e21fa6f83ac55329009dcccc",
+       "spanId": "dee33524a37c87dd",
+       "name": "chat claude-3-5-sonnet",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "claude-3-5-sonnet"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini-2024-07-18"
+         }
+        },
+        {
+         "key": "gen_ai.response.cached",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

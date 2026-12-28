@@ -1,0 +1,83 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "langchain-app"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "2ca34d392b9b0225c4f81d60b04c7704",
+       "spanId": "33b75b0de1f4c641",
+       "name": "chat gpt-3.5-turbo",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-3.5-turbo"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-3.5-turbo-0125"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "dd7f7d83f551654cff5c0c0530f939d7",
+       "spanId": "d226df3b2f302e8e",
+       "name": "chat gpt-4o",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-3.5-turbo-0125"
+         }
+        },
+        {
+         "key": "gen_ai.response.cached",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
