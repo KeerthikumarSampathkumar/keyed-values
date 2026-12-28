@@ -1,0 +1,490 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "telemetry.sdk.language",
+      "value": {
+       "stringValue": "python"
+      }
+     },
+     {
+      "key": "telemetry.sdk.name",
+      "value": {
+       "stringValue": "opentelemetry"
+      }
+     },
+     {
+      "key": "telemetry.sdk.version",
+      "value": {
+       "stringValue": "1.46.2"
+      }
+     },
+     {
+      "key": "service.instance.id",
+      "value": {
+       "stringValue": "c58cd291-12b2-4db9-b399-48259951610f"
+      }
+     },
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "unknown_service:python"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "openinference.instrumentation.litellm",
+      "version": "0.1.65"
+     },
+     "spans": [
+      {
+       "traceId": "499f1d896b4a5c96bff61b1cf0603043",
+       "spanId": "43af68e35dfcb685",
+       "name": "completion",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798446138023270863",
+       "endTimeUnixNano": "1798446138063540109",
+       "attributes": [
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "What is the refund policy?"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"messages\": [{\"role\": \"user\", \"content\": \"What is the refund policy?\"}]}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "llm.invocation_parameters",
+         "value": {
+          "stringValue": "{\"allow_client_keepalive_override\": false, \"use_in_pass_through\": false, \"use_litellm_proxy\": false, \"use_xai_oauth\": false, \"merge_reasoning_content_in_choices\": false, \"mock_response\": \"answer from gpt-4o-mini\", \"model\": \"openai/gpt-4o-mini\", \"caching\": true, \"client\": null, \"litellm_trace_id\": \"4e9701ac-d30d-492b-a9f9-68ace8b43498\", \"metadata\": {\"model_group\": \"gpt-4o-mini\", \"model_group_alias\": null, \"attempted_fallbacks\": 0, \"original_model_group\": \"gpt-4o-mini\", \"attempted_retries\": 0, \"max_retries\": 2, \"model_group_size\": 1, \"deployment\": \"openai/gpt-4o-mini\", \"model_info\": {\"id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"db_model\": false, \"member_auto_router\": false}, \"api_base\": null, \"deployment_model_name\": \"gpt-4o-mini\", \"kubernetes_pod_routing\": null, \"_routing_request_tags\": [], \"caching_groups\": [[\"gpt-4o-mini\", \"gpt-4o\"]]}, \"model_info\": {\"id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"db_model\": false, \"member_auto_router\": false}, \"timeout\": 6000.0, \"max_retries\": 0}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.finish_reason",
+         "value": {
+          "stringValue": "stop"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "llm.token_count.completion",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "llm.token_count.total",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "llm.cost.total",
+         "value": {
+          "doubleValue": 1.35e-05
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "openai/gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.provider",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "8bdcf348de9d07315cf22db9a5b20209",
+       "spanId": "9acf94e0ca4a0b81",
+       "name": "completion",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798446138069126407",
+       "endTimeUnixNano": "1798446138176914459",
+       "attributes": [
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "What is the refund policy?"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"messages\": [{\"role\": \"user\", \"content\": \"What is the refund policy?\"}]}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "llm.invocation_parameters",
+         "value": {
+          "stringValue": "{\"allow_client_keepalive_override\": false, \"use_in_pass_through\": false, \"use_litellm_proxy\": false, \"use_xai_oauth\": false, \"merge_reasoning_content_in_choices\": false, \"mock_response\": \"answer from gpt-4o\", \"model\": \"openai/gpt-4o\", \"caching\": true, \"client\": null, \"litellm_trace_id\": \"e6a781e2-38de-445a-a10c-eec5aa8d8575\", \"metadata\": {\"model_group\": \"gpt-4o\", \"model_group_alias\": null, \"attempted_fallbacks\": 0, \"original_model_group\": \"gpt-4o\", \"attempted_retries\": 0, \"max_retries\": 2, \"model_group_size\": 1, \"deployment\": \"openai/gpt-4o\", \"model_info\": {\"id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"db_model\": false, \"member_auto_router\": false}, \"api_base\": null, \"deployment_model_name\": \"gpt-4o\", \"kubernetes_pod_routing\": null, \"_routing_request_tags\": [], \"caching_groups\": [[\"gpt-4o-mini\", \"gpt-4o\"]]}, \"model_info\": {\"id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"db_model\": false, \"member_auto_router\": false}, \"timeout\": 6000.0, \"max_retries\": 0}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.finish_reason",
+         "value": {
+          "stringValue": "stop"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "llm.token_count.completion",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "llm.token_count.total",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "llm.cost.total",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "openai/gpt-4o"
+         }
+        },
+        {
+         "key": "llm.provider",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "ef210d826b69d9e2b5a332b7cf60058d",
+       "spanId": "cc84492012cf932c",
+       "name": "completion",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798446138181650724",
+       "endTimeUnixNano": "1798446138184667395",
+       "attributes": [
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "How long does shipping take?"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"messages\": [{\"role\": \"user\", \"content\": \"How long does shipping take?\"}]}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "llm.invocation_parameters",
+         "value": {
+          "stringValue": "{\"allow_client_keepalive_override\": false, \"use_in_pass_through\": false, \"use_litellm_proxy\": false, \"use_xai_oauth\": false, \"merge_reasoning_content_in_choices\": false, \"mock_response\": \"answer from gpt-4o\", \"model\": \"openai/gpt-4o\", \"caching\": true, \"client\": null, \"litellm_trace_id\": \"b4c7499d-41c4-4de3-bf14-b3c2002e96e7\", \"metadata\": {\"model_group\": \"gpt-4o\", \"model_group_alias\": null, \"attempted_fallbacks\": 0, \"original_model_group\": \"gpt-4o\", \"attempted_retries\": 0, \"max_retries\": 2, \"model_group_size\": 1, \"deployment\": \"openai/gpt-4o\", \"model_info\": {\"id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"db_model\": false, \"member_auto_router\": false}, \"api_base\": null, \"deployment_model_name\": \"gpt-4o\", \"kubernetes_pod_routing\": null, \"_routing_request_tags\": [], \"caching_groups\": [[\"gpt-4o-mini\", \"gpt-4o\"]]}, \"model_info\": {\"id\": \"c779d4da845b570fdb674fc18f8caca382e3f07ccbdbfe3a42c4bdeadfc16d1d\", \"db_model\": false, \"member_auto_router\": false}, \"timeout\": 6000.0, \"max_retries\": 0}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "answer from gpt-4o"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "answer from gpt-4o"
+         }
+        },
+        {
+         "key": "llm.finish_reason",
+         "value": {
+          "stringValue": "stop"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "llm.token_count.completion",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "llm.token_count.total",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "llm.cost.total",
+         "value": {
+          "doubleValue": 0.00022500000000000002
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "openai/gpt-4o"
+         }
+        },
+        {
+         "key": "llm.provider",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      },
+      {
+       "traceId": "a49689e22e7bf8f1707e5abc4582def6",
+       "spanId": "bf3d060bafb56ed3",
+       "name": "completion",
+       "kind": "SPAN_KIND_INTERNAL",
+       "startTimeUnixNano": "1798446138186231238",
+       "endTimeUnixNano": "1798446138187279935",
+       "attributes": [
+        {
+         "key": "llm.input_messages.0.message.role",
+         "value": {
+          "stringValue": "user"
+         }
+        },
+        {
+         "key": "llm.input_messages.0.message.content",
+         "value": {
+          "stringValue": "What is the refund policy?"
+         }
+        },
+        {
+         "key": "input.value",
+         "value": {
+          "stringValue": "{\"messages\": [{\"role\": \"user\", \"content\": \"What is the refund policy?\"}]}"
+         }
+        },
+        {
+         "key": "input.mime_type",
+         "value": {
+          "stringValue": "application/json"
+         }
+        },
+        {
+         "key": "llm.invocation_parameters",
+         "value": {
+          "stringValue": "{\"allow_client_keepalive_override\": false, \"use_in_pass_through\": false, \"use_litellm_proxy\": false, \"use_xai_oauth\": false, \"merge_reasoning_content_in_choices\": false, \"mock_response\": \"answer from gpt-4o-mini\", \"model\": \"openai/gpt-4o-mini\", \"caching\": true, \"client\": null, \"litellm_trace_id\": \"07c3243b-be67-487d-854f-049651b7fc4f\", \"metadata\": {\"model_group\": \"gpt-4o-mini\", \"model_group_alias\": null, \"attempted_fallbacks\": 0, \"original_model_group\": \"gpt-4o-mini\", \"attempted_retries\": 0, \"max_retries\": 2, \"model_group_size\": 1, \"deployment\": \"openai/gpt-4o-mini\", \"model_info\": {\"id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"db_model\": false, \"member_auto_router\": false}, \"api_base\": null, \"deployment_model_name\": \"gpt-4o-mini\", \"kubernetes_pod_routing\": null, \"_routing_request_tags\": [], \"caching_groups\": [[\"gpt-4o-mini\", \"gpt-4o\"]]}, \"model_info\": {\"id\": \"6c47cfc516a3826daa0694325e48e5332a42ce9874f3edc137ad7e6d2ca593d1\", \"db_model\": false, \"member_auto_router\": false}, \"timeout\": 6000.0, \"max_retries\": 0}"
+         }
+        },
+        {
+         "key": "output.value",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.role",
+         "value": {
+          "stringValue": "assistant"
+         }
+        },
+        {
+         "key": "llm.output_messages.0.message.content",
+         "value": {
+          "stringValue": "answer from gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.finish_reason",
+         "value": {
+          "stringValue": "stop"
+         }
+        },
+        {
+         "key": "llm.token_count.prompt",
+         "value": {
+          "intValue": "10"
+         }
+        },
+        {
+         "key": "llm.token_count.completion",
+         "value": {
+          "intValue": "20"
+         }
+        },
+        {
+         "key": "llm.token_count.total",
+         "value": {
+          "intValue": "30"
+         }
+        },
+        {
+         "key": "llm.cost.total",
+         "value": {
+          "doubleValue": 0.0
+         }
+        },
+        {
+         "key": "llm.model_name",
+         "value": {
+          "stringValue": "openai/gpt-4o-mini"
+         }
+        },
+        {
+         "key": "llm.provider",
+         "value": {
+          "stringValue": "openai"
+         }
+        },
+        {
+         "key": "openinference.span.kind",
+         "value": {
+          "stringValue": "LLM"
+         }
+        }
+       ],
+       "status": {
+        "code": "STATUS_CODE_OK"
+       },
+       "flags": 256
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
