@@ -75,6 +75,7 @@ these traces. Result: 0 findings, recorded as a blind spot, not a pass.
 
 This is the same gap OpenTelemetry PR #928 addresses for `gen_ai.response.model`, in a different
 attribute scheme. Recording the response's `model` and a cache-hit flag would let the check work.
+Reported as OpenInference issue #4939 (28 Dec 2026): https://github.com/Arize-ai/openinference/issues/4939
 
 ## Next
 
