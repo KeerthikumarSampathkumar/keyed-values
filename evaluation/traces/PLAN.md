@@ -42,3 +42,21 @@ Synthetic traces, modelled on public reports. They are not captured from the rea
 
 All rows above behave as expected. The `copied_model` row is expected to stay silent: it shows the
 limit OpenTelemetry PR #928 addresses, and is reported as a limitation, not counted as a catch.
+
+## Addendum, 28 December 2026: before the real-trace re-run
+
+An exploratory run on real LiteLLM 1.115.1 traces (built-in OpenTelemetry logging, Router with
+caching groups, mock responses; script `litellm_real_scenario.py`, spans saved unchanged as
+`tests/traces/litellm_real_caching_groups.json`) found that the checker, as released, reports
+nothing:
+
+1. LiteLLM marks a hit with `litellm.cache_hit`, not `gen_ai.response.cached`, so no span counted as a hit.
+2. On hits, `gen_ai.request.model` carries the provider prefix (`openai/gpt-4o`); on misses it does not (`gpt-4o`).
+
+Changes decided before re-running: treat `litellm.cache_hit = true` as a cache hit (more vendor flags
+via `--cache-flag`); treat a request name `provider/X` as the model `X` when matching names,
+baselines and groups.
+
+Expected on the real trace after the change: 1 warning (the `gpt-4o` request served by the
+`gpt-4o-mini` entry); the same-model hit silent; with `--allow-group gpt-4o,gpt-4o-mini`, 0 warnings
+and 1 info.

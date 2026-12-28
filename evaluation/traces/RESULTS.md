@@ -5,7 +5,7 @@ Re-run: `python3 evaluation/traces/make_traces.py && python3 tests/test_traces.p
 
 ## Outcome
 
-All rows of the plan behave as expected; the acceptance tests pass 28/28.
+All rows of the plan behave as expected. After the real-trace addendum the acceptance tests pass 35/35.
 
 | File | Expected | Observed |
 | --- | --- | --- |
@@ -23,16 +23,45 @@ All rows of the plan behave as expected; the acceptance tests pass 28/28.
 - **Shows:** the rule fires on the cross-model hits described in the GPTCache, Upstash and Higress
   reports, stays silent on their fixed behaviour and on normal hits with dated model names, and
   separates declared sharing (LiteLLM caching groups) from accidental sharing.
-- **Does not show:** behaviour on real traces. Every trace here is synthetic, written from the
-  public reports; none was captured from the systems themselves. One person wrote both the plan and
-  the traces.
+- **Synthetic traces:** every trace in the table above was written from the public reports, not
+  captured from the systems. One person wrote both the plan and the traces.
 - **Blind spot, confirmed:** when instrumentation copies the requested model onto a cached span, a
   cross-model hit is invisible. That is the case OpenTelemetry semantic-conventions-genai PR #928
   addresses.
 - **Higress:** the warning fires because `from-cache` is not the requested model, not because the
   real source model is known. The check flags the hit but cannot name its origin.
 
+## Real LiteLLM traces (plan addendum)
+
+Setup: LiteLLM 1.115.1 with its built-in OpenTelemetry logging, a Router with
+`caching_groups=[("gpt-4o-mini", "gpt-4o")]`, an in-memory cache and mock responses (no API key, no
+provider call). Script: [litellm_real_scenario.py](litellm_real_scenario.py). The spans were encoded
+with OpenTelemetry's own OTLP encoder and saved unchanged as
+`tests/traces/litellm_real_caching_groups.json` (8 spans, 4 requests, 2 cache hits).
+
+**First run, checker as released: 0 findings, a miss.** Two things in the real spans:
+
+| Observation | Effect |
+| --- | --- |
+| LiteLLM marks a hit with `litellm.cache_hit`, not `gen_ai.response.cached` | No span counted as a hit |
+| On hits, `gen_ai.request.model` is `openai/gpt-4o`; on misses it is `gpt-4o` | A same-model hit would look like a mismatch |
+
+**Re-run after the change written in the plan addendum:** as expected.
+
+| Run | Expected | Observed |
+| --- | --- | --- |
+| No groups | 1 warning; same-model hit silent | 1 warning: `openai/gpt-4o` request served `gpt-4o-mini` |
+| `--allow-group gpt-4o,gpt-4o-mini` | 0 warnings, 1 info | as expected |
+
+What this adds: the rule works on spans LiteLLM really emits, and the cross-model hit from a caching
+group is visible there. What it does not show: a production deployment, a real provider (responses
+were mocked, so model names are undated), or any other instrumentation library.
+
+Two observations worth reporting upstream: LiteLLM could also set the standard
+`gen_ai.response.cached` (it sets `litellm.cache_hit = false` on misses, while the convention says to
+leave the flag unset), and its request-model name differs between hits and misses.
+
 ## Next
 
-Plan step 5 of the design: run on a real LiteLLM setup with caching groups declared, and record
-false alarms.
+Try a real provider and a second instrumentation library (OpenLLMetry or OpenInference), where
+model names are dated and cache flags may differ again.
