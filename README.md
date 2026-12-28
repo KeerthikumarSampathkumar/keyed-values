@@ -91,6 +91,17 @@ useless input. The CI workflow includes this table in the pull-request comment.
 | `price` | cache | sku, cur, trace | sku, cur | over-keyed: trace |
 | `docs` | cache | path | path | ok |
 
+## Preview: checking production traces
+
+Keyed Values checks cache keys in tests. `keyed_values.traces` looks for the same bug class in production, in OpenTelemetry traces you already export: a cache hit whose answer came from a different model than the one requested.
+
+```
+python -m keyed_values.traces check traces.json --allow-group gpt-4o,gpt-4o-mini
+WARNING R4 trace=d977… span=dee3… cache hit for claude-3-5-sonnet served an answer from gpt-4o-mini-2024-07-18 (seen answering uncached gpt-4o-mini calls)
+```
+
+It reads OTLP JSON, learns normal dated model names from uncached calls, and treats declared groups (such as LiteLLM caching groups) as intended sharing. Exit code 1 on a warning, so it can fail a CI job. Tested only on synthetic traces modelled on the GPTCache, Upstash and Higress reports; see [evaluation/traces/RESULTS.md](evaluation/traces/RESULTS.md) for what this does and does not show.
+
 ## Try it in 2 minutes
 
 You need Python 3.9 or newer. Nothing is sent anywhere: no account, API key or internet service is

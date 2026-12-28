@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `keyed_values.traces`: a production check from exported OpenTelemetry traces (OTLP JSON or JSON Lines). Rule R4 reports cache hits (`gen_ai.response.cached = true`) whose answer came from a different model than requested. Normal dated model names are learned from uncached calls; `--allow-group` declares models that share answers on purpose (LiteLLM caching groups). Command line: `python -m keyed_values.traces check traces.json`; exit code 1 on a warning.
+- Plan written before the code, synthetic traces from the GPTCache #712, Upstash #2, Higress #5589 and LiteLLM caching-groups reports, and 28 acceptance tests: `evaluation/traces/`, `tests/traces/`, `tests/test_traces.py`. CI runs them.
+
+### Known limits
+- All traces are synthetic, written from public reports; nothing was tried on real traces yet.
+- If instrumentation copies the requested model onto a cached span, a cross-model hit is invisible (OpenTelemetry PR #928).
+- Caller, tenant, system-prompt and age checks (rules R1-R3, R5) need provenance and age data that caches do not export yet.
+
+### Unchanged
+- The checking library: `core.py`, `__init__.py`, the adapters and the pytest plugin are untouched.
+
 ## 0.8.0 - 2026-12-25
 
 ### Added
