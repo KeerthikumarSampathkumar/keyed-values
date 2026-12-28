@@ -1,0 +1,9 @@
+node v22.23.5, typescript 5.9.3, semver 7.8.6
+--- node run_tests.js --net (made-up code and data; the --net smoke uses is-odd, not a case package)
+pass 58 fail 0
+--- python3 -I test_tabulate.py
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
