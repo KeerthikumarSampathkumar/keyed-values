@@ -1,0 +1,21 @@
+case_id,file,function,line,key,missing,label,note
+GHSA-gp8f-8m3g-qvj9|next|13.5.7,dist/compiled/react-dom/cjs/react-dom-server-legacy.node.development.js,describeNativeComponentFrame,6171,fn,c,not an omission,fn/c variables in React dev stack helper
+GHSA-g5qg-72qw-gw5v|next|15.4.5,dist/server/config.js,assignDefaults,753,'default',result.headers,not an omission,config defaults
+GHSA-h694-7cp9-m8p3|next|16.3.8,dist/server/request/cookies.js,makeUntrackedCookiesWithDevWarnings,171,underlyingCookies,requestStore.asyncApiPromises.cookies requestStore.cookies,not an omission,dev warning wrapper for cookies
+GHSA-r2fc-ccr8-96c4|next|15.3.3,dist/compiled/react-dom-experimental/cjs/react-dom-server.edge.production.js,createRenderState,515,bootstrapScriptContent,headers,not an omission,React render state
+GHSA-3g8h-86w9-wvmq|next|16.2.5,dist/server/web/sandbox/context.js,handleContext,81,path,context.delete,not an omission,edge sandbox context
+GHSA-rhh4-g77r-r9qj|next|16.4.5,dist/bundle-analyzer/_next/static/chunks/3f83iid3ckdxs.js,measureTextCached,1,cacheKey,ctx.measureText,not an omission,canvas text measure cache; ctx is a canvas context
+GHSA-h694-7cp9-m8p3|next|16.3.8,dist/compiled/@edge-runtime/primitives/load.js,match,15564,options.cacheName,request,not an omission,CacheStorage API polyfill
+GHSA-h694-7cp9-m8p3|next|16.3.8,dist/compiled/react-dom/cjs/react-dom-profiling.development.js,<anonymous>,20910,domEventName,event,not an omission,React DOM event
+GHSA-h694-7cp9-m8p3|next|16.3.8,dist/build/webpack/plugins/telemetry-plugin/update-telemetry-loader-context-from-swc.js,updateTelemetryLoaderCtxFromTransformOutput,22,prefixedKey,ctx.eliminatedPackages ctx.eliminatedPackages.add ctx.useCacheTracker ctx.useCacheTracker.get ctx.useCacheTracker.set,not an omission,build telemetry
+GHSA-gp8f-8m3g-qvj9|next|13.5.7,dist/compiled/react-experimental/cjs/react.shared-subset.development.js,describeNativeComponentFrame,1941,fn,c,not an omission,React dev stack helper
+GHSA-4w7w-5xrc-9h26|undici|7.30.1,lib/interceptor/cache.js,<anonymous>,583,'no-store',headers opts.headers opts.headers.cache-control,not an omission,Cache-Control directive check
+GHSA-4w7w-5xrc-9h26|undici|8.12.2,lib/web/cache/cachestorage.js,match,33,options.cacheName,request,not an omission,CacheStorage API
+GHSA-8r69-3cvp-wxc3|@apollo/server|4.1.0,dist/esm/requestPipeline.js,processGraphQLRequest,43,queryHash,headers request request.http.method request.operationName requestContext.response.body responseFromPlugin.body,cannot tell,document cache keyed by queryHash; reads headers elsewhere; in the package of an advisory in the set
+GHSA-vvgp-ww4w-46vf|next|16.4.5,dist/compiled/next-server/pages.runtime.prod.js,get,1,e,c,not an omission,minified bundle
+GHSA-rhh4-g77r-r9qj|next|16.4.5,dist/esm/server/response-cache/index.js,handleGet,188,key,context.incrementalCache context.incrementalCache.get context.invocationID context.isFallback context.isOnDemandRevalidate context.isPrefetch context.isRoutePPREnabled,cannot tell,"response cache; context fields are call arguments, unclear whether they affect the value"
+GHSA-68g3-v927-f742|next|16.2.11,dist/esm/build/templates/app-page.js,responseGenerator,772,resolvedPathname,ctx.waitUntil headers params req,cannot tell,page render function; key is the resolved pathname; reads request headers and params
+GHSA-vvgp-ww4w-46vf|next|16.4.5,dist/server/app-render/app-render.js,onError,4605,err.digest,ctx.reactBrowserBailout,not an omission,error handler
+GHSA-gp8f-8m3g-qvj9|next|13.5.7,dist/esm/server/lib/patch-fetch.js,<anonymous>,368,cacheKey,headers resData.body resData.headers,cannot tell,fetch cache key; headers are likely in the key through a helper
+GHSA-68g3-v927-f742|next|16.2.11,dist/compiled/raw-body/index.js,getCodec,28,a.encodingName,c c.type,not an omission,body codec lookup
+GHSA-3g8h-86w9-wvmq|next|15.5.16,dist/server/use-cache/use-cache-wrapper.js,shouldForceRevalidate,1133,'cache-control',workUnitStore.headers.get,not an omission,cache-control revalidation check

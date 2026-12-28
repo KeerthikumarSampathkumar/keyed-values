@@ -1,0 +1,38 @@
+case_id,right_place,mechanism_match,reason
+GHSA-2jfj-6hjv-fm6j|undici|7.29.1,yes,no,"cache-handler.js onResponseStart: fix adds Set-Cookie check (revalidationResponseDisallowsCachedReuse) in this function; flagged missing read is response headers, not the input the advisory names"
+GHSA-2jfj-6hjv-fm6j|undici|8.10.2,yes,no,same function and same Set-Cookie remedy in the 8.10.1 to 8.10.2 diff
+GHSA-3g8h-86w9-wvmq|next|15.5.16,no,no,"changed lines in flagged functions belong to other release changes (placeholder route params), not the x-nextjs-data fix"
+GHSA-3g8h-86w9-wvmq|next|16.2.5,no,no,"same: hunks inside flagged functions are placeholder-param features, not the remedy"
+GHSA-3w37-wq28-93x7|next|16.3.8,yes,partly,use-cache-wrapper.js cache: fix adds || workStore.isDraftMode to skipCrossRequestDedupe in this function; draft mode is cookie driven and the missing reads include cookies
+GHSA-4cwx-7wf7-3272|undici|7.29.0,no,no,"fix is in lib/util/cache.js parser; changed lines in flagged onResponseStart are other changes (age, date, 304 handling)"
+GHSA-4cwx-7wf7-3272|undici|8.9.0,no,no,same as 7.29.0 case
+GHSA-4w7w-5xrc-9h26|undici|7.30.1,yes,no,"cache-handler.js onResponseStart: fix adds the same-origin check on redirect history before storing under the original key; flagged missing read is headers, not origin"
+GHSA-4w7w-5xrc-9h26|undici|8.12.2,yes,no,same remedy in onResponseStart
+GHSA-62q6-4hv4-vjrw|ghost|6.37.0,no,no,flags only in built admin assets (bundles); the fix concerns the x-ghost-preview header in the frontend; not verifiable and not the flagged code
+GHSA-68g3-v927-f742|next|15.5.21,yes,no,"patch-fetch.js: fix merges init into the Request so key, cacheability and upstream request agree; flagged function builds cacheKey; missing reads are cached response fields"
+GHSA-68g3-v927-f742|next|16.2.11,yes,no,same remedy in patch-fetch.js
+GHSA-6wqw-2p9w-4vw4|hono|4.11.7,no,no,flagged cache2 function not changed by the fix
+GHSA-crvj-82cr-hjcx|hono|4.13.5,no,no,flagged cache2 and createQueryDigest not changed by the fix (fix is in the query parser)
+GHSA-f46r-rw29-r322|react-router|7.5.2,no,no,flagged StreamTransfer in hashed chunk files that the fix deleted or renamed; unrelated to the SPA-mode header
+GHSA-fqrj-m88p-qf3v|openclaw|2026.3.31,no,no,"87 flags in bundled dist chunks; the dedupe-key fix is in the Zalo webhook code, not in a flagged function"
+GHSA-g5qg-72qw-gw5v|next|15.4.5,no,no,flags only in bundled compiled or esm duplicates; the image optimizer fix is not in a flagged function
+GHSA-gp8f-8m3g-qvj9|next|13.5.7,yes,no,base-server.js renderToResponseWithComponentsImpl: fix removes the default revalidate in this function (the s-maxage=1 poisoning); missing reads are cached data fields
+GHSA-gp8f-8m3g-qvj9|next|14.2.10,yes,no,same remedy in base-server.js
+GHSA-h694-7cp9-m8p3|next|16.3.8,yes,no,use-cache-wrapper.js cache: fix changes the root-param verification wait (pendingMetadata to pendingCompletion) in this function; flagged missing reads do not name root params
+GHSA-hq75-xg7r-rx6c|better-call|1.0.12,no,no,flagged _parse (zod-style parser) not changed by the fix
+GHSA-jr45-8vmc-qm54|undici|7.29.0,no,no,fix is in lib/util/cache.js parser; changes in flagged functions are other changes
+GHSA-jr45-8vmc-qm54|undici|8.9.0,no,no,same as 7.29.0 case
+GHSA-mfr8-8qww-v76h|next|16.4.5,yes,no,use-cache-wrapper.js cache: fix adds the missing-root-params guard for joiners from unstable_cache in this function; flagged missing reads do not name root params
+GHSA-p77w-8qqv-26rm|hono|4.12.18,yes,no,middleware/cache/index.js cache2: fix adds the Authorization skip in this function; flagged missing read is response.body
+GHSA-pr7r-676h-xcf6|undici|7.28.0,no,no,flagged makeDeduplicationKey not changed by the fix (parser fix)
+GHSA-pr7r-676h-xcf6|undici|8.5.0,no,no,same
+GHSA-r2fc-ccr8-96c4|next|15.3.3,no,no,flags only in compiled bundles; not verifiable
+GHSA-rhh4-g77r-r9qj|next|16.4.5,no,no,"changes inside flagged use-cache-wrapper function are the root-params guard, not the binary-argument key fix"
+GHSA-vfx2-hv2g-xj5f|@angular/ssr|20.3.21,no,no,flagged run function in ssr.mjs: not the X-Forwarded-Prefix validation
+GHSA-vfx2-hv2g-xj5f|@angular/ssr|21.2.3,no,no,same
+GHSA-vfx2-hv2g-xj5f|@angular/ssr|22.0.0-next.2,no,no,same
+GHSA-vp8m-p9jh-q5pm|undici|8.10.2,no,no,hunks in flagged functions are the Set-Cookie remedy of another advisory fixed in the same release; the origin-in-key fix is not in a flagged function
+GHSA-vvgp-ww4w-46vf|next|16.4.5,yes,yes,app-page-runtime.js responseGenerator: fix restricts request-supplied placeholder params to minimal mode (isMinimalMode); flagged missing reads include params and req
+GHSA-wfc6-r584-vfw7|next|15.5.16,no,no,"hunks in flagged functions are placeholder-param features, not the RSC header remedy"
+GHSA-wfc6-r584-vfw7|next|16.2.5,no,no,same
+GHSA-x4m5-4cw8-vc44|axios-cache-interceptor|1.11.1,no,no,flagged onFulfilled changes are a headers API refactor; the Vary handling fix is not in the flagged function
