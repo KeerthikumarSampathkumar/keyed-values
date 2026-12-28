@@ -1,0 +1,29 @@
+ok   P is cache words and not candidate
+ok   A is P minus recall sample
+ok   Q is B pattern, not candidate, not in P
+ok   sample is subset of Q and sorted, size min(N,|Q|)
+ok   mismatch with recall population stops
+ok   recall sample outside P stops
+ok   sample of 150 reproducible
+P 4 A 3 Q 4 sample_b 4
+ok   census candidates file format
+ok   broadb population file
+ok   wilson 0/150 upper about 2.5%
+ok   wilson 12/150 about 4.6..13.5%
+ok   no problems on clean data
+ok   E has scan+recall+census K/S only
+ok   E excludes study B finds
+ok   E no-borderline drops two
+ok   census counts
+ok   header most common omitted in E
+ok   ecosystem package counts
+ok   pypi share
+ok   rule 5 false on tiny data
+ok   study B estimate and no-rate flag
+ok   expectations dict has 10 entries
+ok   overlap detected
+ok   missing labels detected
+ok   sample outside Q detected
+ok   rule 3 true with 5 per year; rule 4 top3
+
+all passed
