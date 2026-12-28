@@ -5,10 +5,11 @@
 ### Added
 - `keyed_values.traces`: a production check from exported OpenTelemetry traces (OTLP JSON or JSON Lines). Rule R4 reports cache hits (`gen_ai.response.cached = true`) whose answer came from a different model than requested. Normal dated model names are learned from uncached calls; `--allow-group` declares models that share answers on purpose (LiteLLM caching groups). Command line: `python -m keyed_values.traces check traces.json`; exit code 1 on a warning.
 - Counts LiteLLM's `litellm.cache_hit` as a cache hit (more flags with `--cache-flag`) and ignores a provider prefix on the requested model (`openai/gpt-4o`), both found on real LiteLLM 1.115.1 traces.
-- Plan written before the code, synthetic traces from the GPTCache #712, Upstash #2, Higress #5589 and LiteLLM caching-groups reports, one real LiteLLM trace, and 35 acceptance tests: `evaluation/traces/`, `tests/traces/`, `tests/test_traces.py`. CI runs them.
+- Plan written before the code, synthetic traces from the GPTCache #712, Upstash #2, Higress #5589 and LiteLLM caching-groups reports, one real LiteLLM trace, one real OpenInference trace, and 38 acceptance tests: `evaluation/traces/`, `tests/traces/`, `tests/test_traces.py`. CI runs them.
 
 ### Known limits
-- One real trace only (LiteLLM 1.115.1, mocked responses); the others are synthetic, written from public reports. No production deployment or real provider was tried.
+- Real traces from two instrumentations only (LiteLLM 1.115.1 built-in logging; OpenInference 0.1.65), with mocked responses; the others are synthetic. No production deployment or real provider was tried.
+- OpenInference's LiteLLM spans record only the requested model and no cache flag, so a cross-model hit is invisible there (recorded as a blind spot).
 - If instrumentation copies the requested model onto a cached span, a cross-model hit is invisible (OpenTelemetry PR #928).
 - Caller, tenant, system-prompt and age checks (rules R1-R3, R5) need provenance and age data that caches do not export yet.
 
