@@ -1,0 +1,83 @@
+{
+ "resourceSpans": [
+  {
+   "resource": {
+    "attributes": [
+     {
+      "key": "service.name",
+      "value": {
+       "stringValue": "copying-instrumentation"
+      }
+     }
+    ]
+   },
+   "scopeSpans": [
+    {
+     "scope": {
+      "name": "synthetic"
+     },
+     "spans": [
+      {
+       "traceId": "f9b9975ef3d32c5c33b5f0caa09ad433",
+       "spanId": "e6de9a61f4336677",
+       "name": "chat gpt-4o-mini",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o-mini"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o-mini-2024-07-18"
+         }
+        }
+       ]
+      },
+      {
+       "traceId": "8d665e12466a472bca5b7508d96eab74",
+       "spanId": "a4ad42c50033b59e",
+       "name": "chat gpt-4o",
+       "kind": 3,
+       "attributes": [
+        {
+         "key": "gen_ai.operation.name",
+         "value": {
+          "stringValue": "chat"
+         }
+        },
+        {
+         "key": "gen_ai.request.model",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.response.model",
+         "value": {
+          "stringValue": "gpt-4o"
+         }
+        },
+        {
+         "key": "gen_ai.response.cached",
+         "value": {
+          "boolValue": true
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
