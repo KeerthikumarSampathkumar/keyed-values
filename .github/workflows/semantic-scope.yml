@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.11' }
       - name: Install (versions as in PLAN.md)
-        run:         run: pip install gptcache==0.1.44 faiss-cpu onnxruntime huggingface_hub "transformers==4.57.6" numpy sqlalchemy
+        run: pip install gptcache==0.1.44 faiss-cpu onnxruntime huggingface_hub "transformers==4.57.6" numpy sqlalchemy
       - name: Check the plan, script and data are unchanged
         working-directory: evaluation/semantic-scope
         run: sha256sum -c PLAN.sha256
