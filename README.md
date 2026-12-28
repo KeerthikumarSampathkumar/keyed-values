@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.8.0).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.9.0).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -167,6 +167,12 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.9.0
+
+- **Trace check (preview).** `python -m keyed_values.traces check traces.json` reads exported OpenTelemetry traces and warns when a cache hit served an answer made by a different model than the one requested (rule R4). It learns normal dated model names from uncached calls, takes `--allow-group` for intended sharing such as LiteLLM caching groups, reads LiteLLM's own `litellm.cache_hit` flag, and exits 1 on a warning.
+- **Evidence:** a plan written before the code; synthetic traces from the GPTCache, Upstash and Higress reports; real traces from LiteLLM 1.115.1 (caught after two fixes, both recorded in the plan before the re-run) and from OpenInference 0.1.65 (the bug is invisible there: no served model or cache flag recorded). See [evaluation/traces/RESULTS.md](evaluation/traces/RESULTS.md).
+- **Unchanged:** the checking library, adapters and pytest plugin.
+
 ## Changes in 0.8.0
 
 - **Flask-Caching.** `from keyed_values.adapters.flask_caching_cache import checked` and `cache = checked(Cache(app))`; the `@cache.memoize(...)` lines stay as they are.
@@ -245,12 +251,15 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 
 | Path | Contents |
 | --- | --- |
-| `keyed_values/core.py` | The library (0.8.0; checking logic as in 0.4.2, plus deferred mode) |
+| `keyed_values/core.py` | The library (checking logic as in 0.4.2, plus deferred mode) |
+| `keyed_values/traces.py` | Trace check (0.9.0): cache hits served from another model, from OpenTelemetry traces |
 | `keyed_values/adapters/` | Adapters: `lru_cache`, `cachetools_cache` (`cached`, `cachedmethod`), `flask_caching_cache` (`checked`, for `memoize`) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
 | `tests/fuzz_soundness.py` | Randomised soundness test (`--weakened` plants bugs) |
 | `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
+| `evaluation/traces/` | 0.9.0 trace check: plan and addendum, trace generator, real-trace scripts (LiteLLM, OpenInference), results |
+| `tests/test_traces.py`, `tests/traces/` | Trace-check acceptance tests and traces (synthetic and real) |
 | `evaluation/v08/` | 0.8.0 plan, spike notes, tests output and results (no third-party project tried) |
 | `evaluation/v07/` | 0.7.0 plan, tests output, airbyte-cdk acceptance logs and results (bar met) |
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
@@ -294,7 +303,8 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.8.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25628783
+(Version 0.9.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232783 (all versions; resolves to the latest)
+(Version 0.8.0: https://doi.org/10.5281/zenodo.25628783)
 (Version 0.7.0: https://doi.org/10.5281/zenodo.25627210)
 (Version 0.6.0: https://doi.org/10.5281/zenodo.25626195)
 (Version 0.5.0: https://doi.org/10.5281/zenodo.25602245; all versions: https://doi.org/10.5281/zenodo.25232783)
