@@ -79,6 +79,24 @@ with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as tmp:
 t("JSON Lines export with several documents is read", len(traces.check_model(traces.load(tmp.name))) == 1)
 os.unlink(tmp.name)
 
+
+# --- Real LiteLLM 1.115.1 trace (plan addendum) --------------------------------
+f = run("litellm_real_caching_groups")
+t("real LiteLLM trace: litellm.cache_hit counted, one warning", len(sev(f, "warning")) == 1 and len(f) == 1)
+t("real LiteLLM trace: warning is the gpt-4o request served gpt-4o-mini",
+  f and f[0].requested == "openai/gpt-4o" and f[0].served == "gpt-4o-mini")
+f = run("litellm_real_caching_groups", groups=[("gpt-4o", "gpt-4o-mini")])
+t("real LiteLLM trace with allow-group: no warning, one info", sev(f, "warning") == [] and len(sev(f, "info")) == 1)
+
+d = doc([[("litellm.cache_hit", {"boolValue": True}), ("gen_ai.request.model", {"stringValue": "openai/gpt-4o-mini"}),
+          ("gen_ai.response.model", {"stringValue": "gpt-4o-mini"})]])
+t("provider prefix on the request name is not a mismatch", traces.check_model(traces.spans_from(d)) == [])
+d = doc([[("vendor.hit", {"boolValue": True}), ("gen_ai.request.model", {"stringValue": "a"}),
+          ("gen_ai.response.model", {"stringValue": "b"})]])
+t("unknown vendor flag is not a hit by default", traces.check_model(traces.spans_from(d)) == [])
+t("extra cache flag can be declared",
+  len(traces.check_model(traces.spans_from(d), cache_flags=traces.CACHE_FLAGS + ("vendor.hit",))) == 1)
+
 # --- Command line ----------------------------------------------------------
 def cli(*args):
     p = subprocess.run([sys.executable, "-m", "keyed_values.traces", *args], cwd=ROOT,
@@ -94,6 +112,11 @@ code, _ = cli("check", "--allow-group", "gpt-4o,gpt-4o-mini", os.path.join(DIR, 
 t("CLI exits 0 when the only hit is allowed sharing", code == 0)
 code, out = cli("check", "--json", os.path.join(DIR, "upstash_2_before.json"))
 t("CLI --json prints one object per finding", code == 1 and json.loads(out)[0]["rule"] == "R4")
+with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as tmp:
+    json.dump(d, tmp)
+code, _ = cli("check", "--cache-flag", "vendor.hit", tmp.name)
+t("CLI --cache-flag counts the declared attribute", code == 1)
+os.unlink(tmp.name)
 code, _ = cli("check", os.path.join(DIR, "does_not_exist.json"))
 t("CLI exits 2 when a file cannot be read", code == 2)
 
