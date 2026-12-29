@@ -395,5 +395,9 @@ Advisory scan extension (a pre-registered census of the 706 remaining keyword-ma
 Sampathkumar, K. (2026). *Advisory scan extension: a census of cache-keyword advisories and a broader-filter sample (pre-registered)*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25720912
 
+Django `cache_page` check (a pre-registered study: which request inputs Django's per-view cache leaves out of its key, tested on a made-up app on Django 4.2.30, 5.2.20 and 6.1.4, plus a hand read of the 19 `cache_page` views in 6 of 26 cloned projects from a pinned list; custom headers, cookies, `request.session` and `request.user` with session auth are shared between callers unless declared, `Authorization` only on 4.2; 0 of 19 real views read an undeclared caller-specific input, so the plan's rule gives documentation only, not a Django adapter; 7 of 11 written expectations met, 4 missed and reported; one researcher plus one AI read and judged them, no independent re-score, small non-random sample):
+Sampathkumar, K. (2026). *Which request inputs does Django's cache_page leave out of its cache key, and do real projects read them? A pre-registered check*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25755622
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

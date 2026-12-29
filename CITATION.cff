@@ -124,3 +124,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered census of 706 advisories plus a 150-item sample of a second filter; 37 census finds, 49 in all 856 keyword-matching advisories, 0 of 150 in the second sample; extended set 171 advisories. One author with Claude wrote the plan and scripts and labelled the advisories; 37 of 171 borderline; no independent re-score."
+  - type: data
+    title: "Which request inputs does Django's cache_page leave out of its cache key, and do real projects read them? A pre-registered check"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25755622
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered mechanism table for Django cache_page on 4.2.30, 5.2.20 and 6.1.4 plus a read of 19 cached views in 6 of 26 cloned projects; 0 views read an undeclared caller-specific input; 7 of 11 written expectations met. One author with Claude wrote the plan and scripts, ran them and judged the views; no independent re-score."
