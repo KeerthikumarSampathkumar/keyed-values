@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.1 - 2026-12-29
+
+No code changes. This release archives studies and documents added since 0.9.0.
+
+### Added
+- `evaluation/semantic-scope/`: a pre-registered measurement of model separation in GPTCache's default semantic mode (GPTCache 0.1.44, default Onnx embedding, all 999 question pairs of GPTCache's benchmark file). With PR #719's `last_content_with_model`, 999 of 999 requests for model B hit model A's cached answer at the default threshold 0.8 for both model pairs; at 0.95, 766 of 999 (gpt-4o vs claude-3-5-sonnet) and 999 of 999 (gpt-4o vs gpt-4o-mini). Two of three written predictions confirmed, one partly. Plan frozen by hash before measuring; one addendum (Transformers pinned to 4.57.6) written before any result; two runs on GitHub Actions gave identical numbers. Workflow: `.github/workflows/semantic-scope.yml`.
+- `docs/cache-provenance-detector.md`: public design of a detector that flags cache hits served from another context (model, caller, tenant, system prompt, age) using OpenTelemetry traces. Rule R4 is the trace check shipped in 0.9.0; rules R1 to R3 and R5 are proposals that need provenance and age data caches do not export yet.
+- Three advisory studies by the same author, each archived with its own DOI (see CITATION.cff): `evaluation/advisory-recall/` (recall of the advisory scan's filter, estimated 64%), `evaluation/npm-static-rule/` (one static rule on 51 npm advisories; usability bar failed) and `evaluation/advisory-extension/` (census of the remaining cache-keyword advisories; extended set 171 advisories).
+
+### Known limits
+- The semantic-scope measurement uses one embedding model, one dataset, synthetic answers and no system prompts; PyPI 0.1.44 may differ from GPTCache's main branch. One author wrote the plan, script and report.
+
+### Unchanged
+- The checking library, the trace check, the adapters and the pytest plugin: `core.py`, `traces.py`, `adapters/` and `pytest_plugin.py` are byte-identical to 0.9.0; `__init__.py` differs only in the version label.
+
 ## 0.9.0 - 2026-12-28
 
 ### Added
