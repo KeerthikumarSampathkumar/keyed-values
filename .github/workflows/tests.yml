@@ -27,5 +27,10 @@ jobs:
           for f in tests/traces/*_before.json; do
             if python -m keyed_values.traces check "$f"; then echo "expected a warning: $f"; exit 1; fi
           done
+      - name: Run semantic-mode tests (rows that need no embedding download)
+        run: |
+          pip install "langchain-core==0.2.43" "upstash-semantic-cache==1.0.0" "gptcache==0.1.44"
+          python tests/test_semantic_mode.py
+          rm -f data_map.txt
       - name: Run regression tests
         run: pytest tests/test_adapter_cache_clear.py tests/test_warn_private.py
