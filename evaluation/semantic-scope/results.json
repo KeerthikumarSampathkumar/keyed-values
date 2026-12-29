@@ -1,0 +1,87 @@
+{
+ "embedding": "Onnx() default, GPTCache/paraphrase-albert-onnx",
+ "gptcache_version": "0.1.44",
+ "run_at_utc": "2026-12-29T08:44:43Z",
+ "results": [
+  {
+   "key": "last_content",
+   "model_a": "gpt-4o",
+   "model_b": "claude-3-5-sonnet",
+   "threshold": 0.8,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 996,
+   "calibration_correct": 904
+  },
+  {
+   "key": "last_content",
+   "model_a": "gpt-4o",
+   "model_b": "claude-3-5-sonnet",
+   "threshold": 0.95,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 450,
+   "calibration_correct": 425
+  },
+  {
+   "key": "last_content",
+   "model_a": "gpt-4o",
+   "model_b": "gpt-4o-mini",
+   "threshold": 0.8,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 996,
+   "calibration_correct": 904
+  },
+  {
+   "key": "last_content",
+   "model_a": "gpt-4o",
+   "model_b": "gpt-4o-mini",
+   "threshold": 0.95,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 450,
+   "calibration_correct": 425
+  },
+  {
+   "key": "last_content_with_model",
+   "model_a": "gpt-4o",
+   "model_b": "claude-3-5-sonnet",
+   "threshold": 0.8,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 999,
+   "calibration_correct": 890
+  },
+  {
+   "key": "last_content_with_model",
+   "model_a": "gpt-4o",
+   "model_b": "claude-3-5-sonnet",
+   "threshold": 0.95,
+   "n": 999,
+   "cross_model_hits": 766,
+   "calibration_hits": 651,
+   "calibration_correct": 599
+  },
+  {
+   "key": "last_content_with_model",
+   "model_a": "gpt-4o",
+   "model_b": "gpt-4o-mini",
+   "threshold": 0.8,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 999,
+   "calibration_correct": 890
+  },
+  {
+   "key": "last_content_with_model",
+   "model_a": "gpt-4o",
+   "model_b": "gpt-4o-mini",
+   "threshold": 0.95,
+   "n": 999,
+   "cross_model_hits": 999,
+   "calibration_hits": 651,
+   "calibration_correct": 599
+  }
+ ]
+}

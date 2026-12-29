@@ -1,0 +1,11 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-29 06:49:16,408 - 140238171687808 - logging.py-logging:313 - WARNING: None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[0;93m2026-12-29 06:49:16.675315849 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+last_content             gpt-4o vs claude-3-5-sonnet  t=0.8: cross-model 999/999, calibration 996/999 (correct 904)
+last_content             gpt-4o vs claude-3-5-sonnet  t=0.95: cross-model 999/999, calibration 450/999 (correct 425)
+last_content             gpt-4o vs gpt-4o-mini        t=0.8: cross-model 999/999, calibration 996/999 (correct 904)
+last_content             gpt-4o vs gpt-4o-mini        t=0.95: cross-model 999/999, calibration 450/999 (correct 425)
+last_content_with_model  gpt-4o vs claude-3-5-sonnet  t=0.8: cross-model 999/999, calibration 999/999 (correct 890)
+last_content_with_model  gpt-4o vs claude-3-5-sonnet  t=0.95: cross-model 766/999, calibration 651/999 (correct 599)
+last_content_with_model  gpt-4o vs gpt-4o-mini        t=0.8: cross-model 999/999, calibration 999/999 (correct 890)
+last_content_with_model  gpt-4o vs gpt-4o-mini        t=0.95: cross-model 999/999, calibration 651/999 (correct 599)
