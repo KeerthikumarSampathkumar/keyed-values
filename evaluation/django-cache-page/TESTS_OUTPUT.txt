@@ -1,0 +1,29 @@
+PASS classify not cached
+PASS classify shared
+PASS classify separate
+PASS p0 only the Projects section
+PASS p0 distinct GitHub repositories
+PASS p0 non-GitHub logged
+URLs in section: 6; non-GitHub: 1; distinct GitHub repositories: 5; already_examined: 1; pending: 4
+non-GitHub, skipped: https://codeberg.org/someone/thing
+PASS p0 exclusion by normalised name
+cloned this run: {'ok': 3, 'clone_failed': 1}
+PASS p1 clones, failure logged
+screened: 3; candidates: 2
+PASS p2 candidates
+PASS p2 test and docs files excluded
+sites: 7 in 2 repositories
+PASS p3 decorators found with function names
+PASS p3 call form wraps a view
+PASS p3 middleware lines
+PASS p3 import lines are not sites
+PASS p3 no sites in non-candidate
+PASS mechanism GET q separate
+PASS mechanism POST not cached
+PASS mechanism custom header via META shared (seen in spike)
+PASS mechanism declared vary_on_headers separates
+PASS mechanism declared vary_on_cookie separates
+PASS mechanism second body equals first when shared
+PASS table cells
+
+0 failures
