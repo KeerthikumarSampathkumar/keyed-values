@@ -34,4 +34,5 @@ jobs:
           git add evaluation/semantic-scope/measure_log.txt
           [ -f evaluation/semantic-scope/results.json ] && git add evaluation/semantic-scope/results.json
           git commit -m "semantic-scope run (GitHub Actions): $( [ -f evaluation/semantic-scope/results.json ] && echo results || echo failed, log only )"
+          git pull --rebase origin main
           git push
