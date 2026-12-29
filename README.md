@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.9.1).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.10.0).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -167,6 +167,30 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.10.0: semantic caches
+
+Semantic caches (GPTCache, Upstash, the LangChain semantic caches) match questions by similarity, so the
+exact-key checks above do not apply. `keyed_values.semantic` checks them another way: after an answer is
+stored, it asks the **identical** question again with one context field changed. A hit means the cache
+ignored that field, whatever its similarity threshold.
+
+```python
+from langchain_core.globals import set_llm_cache
+from keyed_values import semantic
+
+set_llm_cache(semantic.checked(my_semantic_cache))   # in tests; reports a cache that ignores llm_string
+```
+
+For other caches, `semantic.probe(get, request, fields=("model",))` looks the request up again with each
+named field changed. Findings are `SemanticScopeError` and follow the usual modes (strict raises, warn
+records, off does nothing).
+
+- **Result.** Seven cases fixed in advance, all as expected (19 of 19 checks on GitHub Actions): Upstash's
+  bug and GPTCache's two semantic key functions are reported; Upstash's fix, GPTCache in exact-match mode
+  and LangChain's in-memory cache stay silent. See [evaluation/semantic-mode/RESULTS.md](evaluation/semantic-mode/RESULTS.md).
+- **Limits.** Only model settings are probed (no tenant or user scope yet); no real application was tried.
+- The checking library, trace check and adapters are unchanged.
+
 ## Changes in 0.9.1
 
 - **No code changes.** The library, trace check, adapters and pytest plugin are the same as in 0.9.0.
@@ -259,6 +283,7 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | --- | --- |
 | `keyed_values/core.py` | The library (checking logic as in 0.4.2, plus deferred mode) |
 | `keyed_values/traces.py` | Trace check (0.9.0): cache hits served from another model, from OpenTelemetry traces |
+| `keyed_values/semantic.py` | Semantic-cache mode (0.10.0): probes whether a semantic cache separates on model settings |
 | `keyed_values/adapters/` | Adapters: `lru_cache`, `cachetools_cache` (`cached`, `cachedmethod`), `flask_caching_cache` (`checked`, for `memoize`) |
 | `keyed_values/core_v02.py`, `core_v01.py` | Frozen 0.2 and 0.1, kept for comparison |
 | `tests/test_core.py` | Unit tests |
@@ -266,6 +291,8 @@ A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0
 | `evaluation/real-bugs/` | Bug collection (CACHE_SCOPE_BUGS.md), method, cases, scorer, results |
 | `evaluation/traces/` | 0.9.0 trace check: plan and addendum, trace generator, real-trace scripts (LiteLLM, OpenInference), results |
 | `tests/test_traces.py`, `tests/traces/` | Trace-check acceptance tests and traces (synthetic and real) |
+| `tests/test_semantic_mode.py`, `tests/semantic/` | Semantic-mode acceptance tests; Upstash stand-in index and Upstash's fix (MIT) |
+| `evaluation/semantic-mode/` | 0.10.0 semantic mode: plan, interface addendum, test hashes, test output, results |
 | `evaluation/v08/` | 0.8.0 plan, spike notes, tests output and results (no third-party project tried) |
 | `evaluation/v07/` | 0.7.0 plan, tests output, airbyte-cdk acceptance logs and results (bar met) |
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
@@ -315,8 +342,8 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.9.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25748242
-(All versions, resolves to the latest: https://doi.org/10.5281/zenodo.25232783)
+(Version 0.10.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232783 (all versions; resolves to the latest)
+(Version 0.9.1: https://doi.org/10.5281/zenodo.25748242)
 (Version 0.9.0: https://doi.org/10.5281/zenodo.25711545)
 (Version 0.8.0: https://doi.org/10.5281/zenodo.25628783)
 (Version 0.7.0: https://doi.org/10.5281/zenodo.25627210)

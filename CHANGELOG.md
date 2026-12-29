@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.10.0 - 2026-12-29
+
+### Added
+- `keyed_values.semantic`: a semantic-cache mode. After an answer is stored, the identical question is looked up again with one context field changed; a hit means the cache ignored that field. Because the question text is identical, the result does not depend on the similarity threshold or the embedding model.
+  - `semantic.checked(cache)` wraps a cache with LangChain's interface (`lookup(prompt, llm_string)`, `update(prompt, llm_string, return_val)`) and probes `llm_string` (model and settings, as one field) after each update. It subclasses LangChain's `BaseCache` when LangChain is installed; LangChain is not required.
+  - `semantic.probe(get, data, fields)` probes named fields of any request (for example `model`) given a lookup function.
+  - Findings are `SemanticScopeError` (a `Violation`) and follow `configure(mode=...)`: strict raises, warn and deferred record, off makes no probe lookups. `semantic.unwrap(cache)` returns the wrapped cache.
+- Plan, interface addendum, acceptance tests and results in `evaluation/semantic-mode/`; tests in `tests/test_semantic_mode.py` and `tests/semantic/` (an in-memory stand-in for Upstash Vector, and Upstash's fix from PR #3, MIT, copied unchanged). Seven cases fixed in advance, all as expected; 19 of 19 checks passed on GitHub Actions (workflow `.github/workflows/semantic-mode.yml`). CI runs the rows that need no embedding download.
+- `evaluation/npm-rule-2/`: the plan (and its hash) for a future pre-registered study by the same author. Plan only; no rule, run or result yet.
+
+### Known limits
+- Seven cases, five from public reports (Upstash #2 and its fix, GPTCache #712 and PR #719), one control and one planted bug. No real application was tried.
+- Upstash ran against an in-memory stand-in for its hosted vector index; the bug and fix are in Upstash's client code, which ran unchanged.
+- Only model settings are probed: LangChain caches receive them as one `llm_string`, so findings name that field rather than the single setting. Tenant and user scope are not probed.
+- One extra lookup per probed field per stored answer, in test modes only.
+
+### Unchanged
+- The checking library, the trace check, the adapters and the pytest plugin: `core.py`, `traces.py`, `adapters/` and `pytest_plugin.py` are byte-identical to 0.9.1; `__init__.py` differs only in the version label.
+
 ## 0.9.1 - 2026-12-29
 
 No code changes. This release archives studies and documents added since 0.9.0.
