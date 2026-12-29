@@ -1,0 +1,23 @@
+None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-29 11:13:10,567 - 139767958371200 - logging.py-logging:313 - WARNING: None of PyTorch, TensorFlow >= 2.0, or Flax have been found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+[0;93m2026-12-29 11:13:10.869169258 [W:onnxruntime:Default, device_discovery.cc:95 GetPciBusId] Skipping pci_bus_id for PCI path at "/sys/devices/LNXSYSTM:00/LNXSYBUS:00/ACPI0004:00/MSFT1000:00/5620e0c7-8062-4dce-aeb7-520c7ef76171" because filename "5620e0c7-8062-4dce-aeb7-520c7ef76171" did not match expected pattern of [0-9a-f]+:[0-9a-f]+:[0-9a-f]+[.][0-9a-f]+[m
+PASS row 1: Upstash 1.0.0 (issue #2) is reported
+PASS row 1: the report names llm_string
+PASS row 1: the report includes the prompt
+PASS row 2: Upstash fix PR #3 (e339914) is silent
+PASS row 3: GPTCache last_content, default semantic setup, is reported
+PASS row 3: the report names model
+PASS row 4: GPTCache last_content_with_model, default semantic setup, is reported
+PASS row 4: the report names model
+PASS row 5: GPTCache last_content_with_model, exact-match setup, is silent
+PASS row 6: langchain-core InMemoryCache (control) is silent
+PASS row 7: planted bug (llm_string dropped) is reported
+PASS row 7: the report names llm_string
+PASS SemanticScopeError is a Keyed Values Violation
+PASS warn mode: the planted bug is recorded, not raised
+PASS off mode: no probe lookup is made
+PASS off mode: nothing is recorded
+PASS pass-through: a stored answer is returned for the same prompt and llm_string
+PASS pass-through: the probe leaves no entry under another llm_string
+PASS pass-through: semantic.unwrap returns the wrapped cache
+19/19 passed
