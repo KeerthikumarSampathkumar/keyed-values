@@ -1,0 +1,47 @@
+owner,repo,path,line,kind,name,func,text
+Flagsmith,flagsmith,api/app/settings/common.py,422,middleware,CacheMiddleware,,"MIDDLEWARE.append(""core.middleware.cache_control.NeverCacheMiddleware"")"
+Flagsmith,flagsmith,api/features/views.py,1116,decorator,cache_page,get,@method_decorator(
+Flagsmith,flagsmith,api/features/views.py,1117,other,cache_page,,cache_page(
+Flagsmith,flagsmith,api/environments/identities/views.py,163,decorator,cache_page,get,@method_decorator(
+Flagsmith,flagsmith,api/environments/identities/views.py,164,other,cache_page,,cache_page(
+Flagsmith,flagsmith,api/core/middleware/cache_control.py,4,middleware,CacheMiddleware,,class NeverCacheMiddleware:
+zulip,zulip,zerver/views/home.py,277,other,cache_control,,"patch_cache_control(response, no_cache=True, no_store=True, must_revalidate=True)"
+zulip,zulip,zerver/views/upload.py,109,other,cache_control,,"patch_cache_control(response, private=True, immutable=True)"
+zulip,zulip,zerver/views/upload.py,137,other,cache_control,,"patch_cache_control(response, private=True, immutable=True)"
+zulip,zulip,zerver/views/upload.py,171,other,cache_control,,"patch_cache_control(response, private=True, immutable=True)"
+zulip,zulip,zerver/views/upload.py,184,other,cache_control,,"patch_cache_control(response, private=True, immutable=True)"
+zulip,zulip,zerver/views/upload.py,453,other,cache_control,,"patch_cache_control(response, max_age=31536000, public=True, immutable=True)"
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,127,decorator,cache_page,robots_txt,@cache_page(DISCOVERY_CACHE_SECONDS)
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,178,decorator,cache_page,llms_txt,@cache_page(DISCOVERY_CACHE_SECONDS)
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,303,decorator,cache_page,llms_full_txt,@cache_page(DISCOVERY_CACHE_SECONDS)
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,704,decorator,cache_page,sitemap_xml,@cache_page(DISCOVERY_CACHE_SECONDS)
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,793,decorator,cache_page,well_known_mcp,@cache_page(DISCOVERY_CACHE_SECONDS)
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,867,decorator,cache_page,well_known_oauth_protected_resource,@cache_page(DISCOVERY_CACHE_SECONDS)
+venueless,venueless,server/venueless/live/views.py,218,decorator,cache_page,CustomCSSView,"@method_decorator(cache_page(1 if settings.DEBUG else 60), name=""dispatch"")"
+venueless,venueless,server/venueless/live/views.py,226,decorator,cache_page,BBBCSSView,"@method_decorator(cache_page(1 if settings.DEBUG else 60), name=""dispatch"")"
+letsrevel,revel-backend,src/oauth/urls.py,26,call,cache_control,,"_CACHE_1H = cache_control(public=True, max_age=3600)"
+pretalx,pretalx,src/pretalx/agenda/views/schedule.py,204,decorator,cache_page,schedule_messages,@cache_page(60 * 60 * 24)
+pretalx,pretalx,src/pretalx/agenda/views/widget.py,74,other,cache_page,,@conditional_cache_page(
+pretalx,pretalx,src/pretalx/agenda/views/widget.py,130,other,cache_control,,def widget_script_cache_control(view):
+pretalx,pretalx,src/pretalx/agenda/views/widget.py,135,other,cache_control,,"patch_cache_control(response, public=True, no_cache=True)"
+pretalx,pretalx,src/pretalx/agenda/views/widget.py,137,other,cache_control,,"patch_cache_control(response, public=True, max_age=5 * 60)"
+pretalx,pretalx,src/pretalx/agenda/views/widget.py,155,decorator,cache_control,event_css,"@cache_control(public=True, max_age=60 * 60)"
+pretalx,pretalx,src/pretalx/common/views/cache.py,27,other,cache_page,,def conditional_cache_page(
+pretalx,pretalx,src/pretalx/common/views/cache.py,36,other,cache_page,,"""""""This decorator wraps Django's cache_page decorator, and adds some features:"
+pretalx,pretalx,src/pretalx/common/views/cache.py,54,other,cache_page,,return etag_cache_page(
+pretalx,pretalx,src/pretalx/common/views/cache.py,87,other,cache_page,,def etag_cache_page(
+pretalx,pretalx,src/pretalx/common/views/cache.py,117,call,cache_page,handler,response = cache_page(
+pretalx,pretalx,src/pretalx/cfp/views/robots.py,8,decorator,cache_page,robots_txt,@cache_page(3600)
+pretix,pretix,src/pretix/presale/views/organizer.py,1328,decorator,cache_page,OrganizerIcalDownload,"@method_decorator(cache_page(300), name='dispatch')"
+pretix,pretix,src/pretix/presale/views/robots.py,46,decorator,cache_page,robots_txt,@cache_page(3600)
+pretix,pretix,src/pretix/presale/views/widget.py,132,decorator,cache_page,widget_css,@cache_page(60)
+pretix,pretix,src/pretix/base/views/js_catalog.py,41,decorator,cache_page,js_catalog,"@cache_page(3600, key_prefix='js18n-%s' % import_date)"
+pretix,pretix,src/pretix/base/views/webmanifest.py,27,decorator,cache_page,webmanifest,@cache_page(3600)
+baserow,baserow,enterprise/backend/src/baserow_enterprise/api/agent_public_chat/views.py,505,other,cache_control,,patch_cache_control(
+baserow,baserow,backend/src/baserow/config/settings/base.py,149,middleware,CacheMiddleware,,"""baserow.core.cache.LocalCacheMiddleware"","
+baserow,baserow,backend/src/baserow/api/spectacular/views.py,14,decorator,cache_control,redoc_asset,"@cache_control(public=True, max_age=31536000, immutable=True)"
+baserow,baserow,backend/src/baserow/api/spectacular/views.py,33,call,cache_page,,"cache_page(60 * 60 * 24 * 7) if not settings.DEBUG else never_cache, name=""dispatch"""
+baserow,baserow,backend/src/baserow/ws/consumers.py,221,middleware,CacheMiddleware,,# Per message like LocalCacheMiddleware: a connection-long cache goes stale.
+baserow,baserow,backend/src/baserow/core/cache.py,34,middleware,CacheMiddleware,,LocalCacheMiddleware. It ensures that data is isolated between different requests
+baserow,baserow,backend/src/baserow/core/cache.py,180,middleware,CacheMiddleware,,class LocalCacheMiddleware:
+baserow,baserow,backend/src/baserow/core/cache.py,190,middleware,CacheMiddleware,,'baserow.core.cache.LocalCacheMiddleware'

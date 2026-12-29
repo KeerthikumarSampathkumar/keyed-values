@@ -1,0 +1,27 @@
+owner,repo,files_scanned,candidate,n_cache_page,n_UpdateCacheMiddleware,n_FetchFromCacheMiddleware,n_CacheMiddleware,n_cache_control,examples
+cookiecutter,cookiecutter-django,43,False,0,0,0,0,0,
+wsvincent,lithium,20,False,0,0,0,0,0,
+amerkurev,django-docker-template,13,False,0,0,0,0,0,
+epicserve,django-base-site,119,False,0,0,0,0,0,
+wemake-services,wemake-django-template,40,False,0,0,0,0,0,
+jefftriplett,django-startproject,1,False,0,0,0,0,0,
+stribny,sidewinder,19,False,0,0,0,0,0,
+falcopackages,falco-cli,21,False,0,0,0,0,0,
+testdrivenio,django-aloe-bdd,15,False,0,0,0,0,0,
+vintasoftware,django-react-boilerplate,30,False,0,0,0,0,0,
+wsvincent,djangoforbeginners,349,False,0,0,0,0,0,
+MeNsaaH,soMedia,24,False,0,0,0,0,0,
+vitorfs,bootcamp,65,False,0,0,0,0,0,
+manjurulhoque,django-job-portal,102,False,0,0,0,0,0,
+healthchecks,healthchecks,230,False,0,0,0,0,0,
+Flagsmith,flagsmith,891,True,4,0,0,2,0,api/app/settings/common.py api/core/middleware/cache_control.py api/environments/identities/views.py api/features/views.py
+zulip,zulip,908,True,0,0,0,0,6,zerver/views/home.py zerver/views/upload.py
+DjangoCRM,django-crm,267,False,0,0,0,0,0,
+sissbruecker,linkding,92,False,0,0,0,0,0,
+Open-Source-Legal,OpenContracts,800,True,7,0,0,0,0,opencontractserver/discovery/views.py
+venueless,venueless,136,True,3,0,0,0,0,server/venueless/live/views.py
+letsrevel,revel-backend,1055,True,0,0,0,0,1,src/oauth/urls.py
+pretalx,pretalx,474,True,12,0,0,0,4,src/pretalx/agenda/views/schedule.py src/pretalx/agenda/views/widget.py src/pretalx/cfp/views/robots.py src/pretalx/common/views/cache.py
+zhtyyx,ioe,84,False,0,0,0,0,0,
+pretix,pretix,558,True,10,0,0,0,0,src/pretix/base/views/js_catalog.py src/pretix/base/views/webmanifest.py src/pretix/presale/views/organizer.py src/pretix/presale/views/robots.py src/pretix/presale/views/widget.py
+baserow,baserow,2373,True,2,0,0,5,2,backend/src/baserow/api/spectacular/views.py backend/src/baserow/config/settings/base.py backend/src/baserow/core/cache.py backend/src/baserow/ws/consumers.py enterprise/backend/src/baserow_enterprise/api/agent_public_chat/views.py

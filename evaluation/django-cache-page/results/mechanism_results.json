@@ -1,0 +1,1361 @@
+{
+ "4.2": {
+  "version": "4.2.30 3.17.2",
+  "rows": [
+   {
+    "read": "auth_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "Bearer A",
+     "Bearer A"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "auth_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "Bearer A",
+     "Bearer A"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "application/json",
+     "application/json"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "application/json",
+     "text/html"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "dark",
+     "dark"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "dark",
+     "light"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "session_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "A",
+     "A"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "session_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "A",
+     "B"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "user_session",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "alice",
+     "alice"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "user_session",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "alice",
+     "bob"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "\"alice\"",
+     "\"alice\""
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "\"alice\"",
+     "\"bob\""
+    ],
+    "vary": [
+     "Accept, Authorization",
+     "Accept, Authorization"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "language",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "language",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "get_q",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "get_q",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "host",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "host",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     "Host",
+     "Host"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "post",
+    "variant": "plain",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "4.2.30"
+   },
+   {
+    "read": "post",
+    "variant": "declared",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "4.2.30"
+   }
+  ]
+ },
+ "5.2": {
+  "version": "5.2.20 3.18.3",
+  "rows": [
+   {
+    "read": "auth_headers",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "auth_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "application/json",
+     "application/json"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "application/json",
+     "text/html"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "dark",
+     "dark"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "dark",
+     "light"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "session_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "A",
+     "A"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "session_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "A",
+     "B"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "user_session",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "alice",
+     "alice"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "user_session",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "alice",
+     "bob"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "\"alice\"",
+     "\"bob\""
+    ],
+    "vary": [
+     "Accept, Authorization",
+     "Accept, Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "\"alice\"",
+     "\"bob\""
+    ],
+    "vary": [
+     "Accept, Authorization",
+     "Accept, Authorization"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "language",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "language",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "get_q",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "get_q",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "host",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "host",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     "Host",
+     "Host"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "post",
+    "variant": "plain",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "5.2.20"
+   },
+   {
+    "read": "post",
+    "variant": "declared",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "5.2.20"
+   }
+  ]
+ },
+ "latest": {
+  "version": "6.1.4 3.18.3",
+  "rows": [
+   {
+    "read": "auth_headers",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "auth_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "auth_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "Bearer A",
+     "Bearer B"
+    ],
+    "vary": [
+     "Authorization",
+     "Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "tenant_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "acme",
+     "acme"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "tenant_meta",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "acme",
+     "globex"
+    ],
+    "vary": [
+     "X-Tenant",
+     "X-Tenant"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "application/json",
+     "application/json"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "accept_headers",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "application/json",
+     "text/html"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "dark",
+     "dark"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "cookie_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "dark",
+     "light"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "session_direct",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "A",
+     "A"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "session_direct",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "A",
+     "B"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "user_session",
+    "variant": "plain",
+    "outcome": "shared",
+    "control_view_runs": 1,
+    "pair_view_runs": 1,
+    "bodies": [
+     "alice",
+     "alice"
+    ],
+    "vary": [
+     "Cookie",
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "user_session",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "alice",
+     "bob"
+    ],
+    "vary": [
+     "Cookie",
+     "Cookie"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "\"alice\"",
+     "\"bob\""
+    ],
+    "vary": [
+     "Accept, Authorization",
+     "Accept, Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "user_drf_token",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "\"alice\"",
+     "\"bob\""
+    ],
+    "vary": [
+     "Accept, Authorization",
+     "Accept, Authorization"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "language",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "language",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "en",
+     "fr"
+    ],
+    "vary": [
+     "Accept-Language",
+     "Accept-Language"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "get_q",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "get_q",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "1",
+     "2"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "host",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "host",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "a.example.com",
+     "b.example.com"
+    ],
+    "vary": [
+     "Host",
+     "Host"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "plain",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "method_head_get",
+    "variant": "declared",
+    "outcome": "separate",
+    "control_view_runs": 1,
+    "pair_view_runs": 2,
+    "bodies": [
+     "",
+     "GET"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "post",
+    "variant": "plain",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     null,
+     null
+    ],
+    "django": "6.1.4"
+   },
+   {
+    "read": "post",
+    "variant": "declared",
+    "outcome": "not cached",
+    "control_view_runs": 2,
+    "pair_view_runs": 2,
+    "bodies": [
+     "none",
+     "none"
+    ],
+    "vary": [
+     "Accept",
+     "Accept"
+    ],
+    "django": "6.1.4"
+   }
+  ]
+ }
+}

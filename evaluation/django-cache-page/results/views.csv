@@ -1,0 +1,20 @@
+owner,repo,site,view,request inputs read,django pinned,class,reason
+Flagsmith,flagsmith,api/features/views.py:1116,SDKFeatureStates.get,"X-Environment-Key (auth, selects environment)","5.x (django>=5,<6)",C,"vary_on_headers declared above cache_page; DRF Response renders after the decorators, so Vary is in the key (checked on a made-up DRF copy, 3 versions). Caching is opt-in: default 0 s and DummyCache."
+Flagsmith,flagsmith,api/environments/identities/views.py:163,IdentityViewSet.get,X-Environment-Key (auth); identifier is in the URL query,5.x,C,"same decorator stack and reasoning as above; opt-in, default 0 s."
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,robots_txt,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,llms_txt,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,llms_full_txt,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,sitemap_xml,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,well_known_mcp,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+Open-Source-Legal,OpenContracts,opencontractserver/discovery/views.py,well_known_oauth_protected_resource,host and scheme (base URL); User-Agent only logged,5.2.20,C,host and scheme are in the URL part of the cache key; User-Agent does not change the response; public data only
+venueless,venueless,server/venueless/live/views.py,CustomCSSView,headers['Host'] selects the world,6.1.x,C,Host is part of the cache key through the absolute URL
+venueless,venueless,server/venueless/live/views.py,BBBCSSView,headers['Host'] selects the world,6.1.x,C,Host is part of the cache key through the absolute URL
+pretalx,pretalx,src/pretalx/agenda/views/schedule.py:204,schedule_messages,active language (translated strings),6.1.x,C,language is in the key (USE_I18N) and event is in the URL
+pretalx,pretalx,src/pretalx/agenda/views/widget.py:74,widget_data (conditional_cache_page),event and version in URL/query; permission check gates access only; condition limits caching to public versioned schedules,6.1.x,C,own wrapper around Django's cache; response does not depend on the caller beyond language
+pretalx,pretalx,src/pretalx/cfp/views/robots.py:8,robots_txt,none,6.1.x,N,static body
+pretix,pretix,src/pretix/presale/views/organizer.py:1328,OrganizerIcalDownload,organizer from host/URL; query filters; sales channel fixed to 'web' outside tests,5.2.x,C,all response-changing inputs are in the URL or host; the time machine needs an event and the organizer feed has none
+pretix,pretix,src/pretix/presale/views/robots.py:46,robots_txt,none,5.2.x,N,static body
+pretix,pretix,src/pretix/presale/views/widget.py:132,widget_css,event/organizer from URL or host; version in URL,5.2.x,C,inputs in URL/host
+pretix,pretix,src/pretix/base/views/js_catalog.py:41,js_catalog,lang in URL,5.2.x,C,lang in URL; key_prefix adds import date
+pretix,pretix,src/pretix/base/views/webmanifest.py:27,webmanifest,none,5.2.x,N,static body
+baserow,baserow,backend/src/baserow/api/spectacular/views.py:33,CachedSpectacularJSONAPIView,"query parameters (lang, format) only",5.2.20,C,query is in the URL
