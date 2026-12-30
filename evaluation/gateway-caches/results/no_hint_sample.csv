@@ -1,0 +1,11 @@
+owner,repo,read_by_hand_result,what_i_found
+Sobranier,openclaw-cli,no model-request cache,no cache code
+barflotek,bellink-mcp,no model-request cache,no cache code
+clonvodotcom,cli,no model-request cache,cache of the tool list for shell completion; not a model-request cache
+cochon123,cli2api,no model-request cache,cache of OpenRouter model metadata; not a model-request cache
+directionally-local,hotcell,no model-request cache,VM image caches; not a model-request cache
+etalab-ia,OpenGateLLM,no model-request cache,cached-token accounting for rate limits and billing; no response cache
+florencenext,n8n-nodes-kong-ai-gateway,no model-request cache,no cache code
+krlan2789,lan-ai-gateway,no model-request cache,circuit-breaker state cache; not a model-request cache
+mcpjungle,MCPJungle,no model-request cache,OAuth session and access-check caches; not a model-request cache
+tokenpolice,token-police-python,no model-request cache,decision-pack cache for policy checks; not a model-request cache
