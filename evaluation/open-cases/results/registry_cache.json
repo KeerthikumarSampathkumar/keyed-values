@@ -1,0 +1,415 @@
+{
+ "npm:@escape.tech/graphql-armor-max-depth": {
+  "latest": "2.4.3",
+  "date": "2026-11-30T10:28:26.855Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:litellm": {
+  "latest": "1.116.0",
+  "date": "2026-12-29T23:56:17.648879Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:praisonaiagents": {
+  "latest": "1.12.0",
+  "date": "2026-12-25T16:41:06.793807Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:undici": {
+  "latest": "8.14.1",
+  "date": "2026-12-04T12:42:33.868Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@wbce-d9/api": {
+  "latest": "12.11.0",
+  "date": "2026-12-29T18:30:54.645Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:vllm": {
+  "latest": "0.36.0",
+  "date": "2026-12-25T10:16:47.502423Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@opennextjs/cloudflare": {
+  "latest": "1.21.2",
+  "date": "2026-12-18T14:07:23.384Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:minimatch": {
+  "latest": "11.0.31",
+  "date": "2026-12-29T16:50:31.954Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:next": {
+  "latest": "16.5.3",
+  "date": "2026-12-17T05:48:56.883Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:django": {
+  "latest": "6.1.4",
+  "date": "2026-12-02T12:54:11.868432Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:open-webui": {
+  "latest": "0.14.3",
+  "date": "2026-12-18T17:27:19.768576Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:wger": {
+  "latest": "2.1",
+  "date": "2022-10-11T13:10:49.287120Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:DIRAC": {
+  "latest": "9.1.26",
+  "date": "2026-12-09T11:34:39.485211Z",
+  "deprecated": "",
+  "inactive": "description phrase",
+  "error": ""
+ },
+ "PyPI:dirac": {
+  "latest": "9.1.26",
+  "date": "2026-12-09T11:34:39.485211Z",
+  "deprecated": "",
+  "inactive": "description phrase",
+  "error": ""
+ },
+ "PyPI:Django": {
+  "latest": "6.1.4",
+  "date": "2026-12-02T12:54:11.868432Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:ghost": {
+  "latest": "6.85.2",
+  "date": "2026-12-27T18:03:06.816Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:gradio": {
+  "latest": "6.34.0",
+  "date": "2026-12-17T23:26:48.041956Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:flask": {
+  "latest": "3.1.3",
+  "date": "2026-02-19T05:00:56.027585Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:nodemailer": {
+  "latest": "11.4.1",
+  "date": "2026-12-27T04:52:33.238Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:hono": {
+  "latest": "5.0.6",
+  "date": "2026-12-26T04:10:53.804Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:rdiffweb": {
+  "latest": "7.2.4",
+  "date": "2026-12-28T13:41:05.591950Z",
+  "deprecated": "",
+  "inactive": "description phrase",
+  "error": ""
+ },
+ "npm:apollo-server-core": {
+  "latest": "3.13.0",
+  "date": "2023-11-14T00:17:04.028Z",
+  "deprecated": "The `apollo-server-core` package is part of Apollo Server v2 and v3, which are now end-of-life (as of October 22nd 2023 and October 22nd 2024, respectively). This package's functionality is now found in the `@apollo/server` package. See https://www.apollographql.com/docs/apollo-server/previous-versions/ for more details.",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@apollo/server": {
+  "latest": "6.0.1",
+  "date": "2026-12-17T23:23:22.263Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:n8n": {
+  "latest": "2.50.21",
+  "date": "2026-12-29T08:28:24.848Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@netlify/ipx": {
+  "latest": "1.4.6",
+  "date": "2023-11-14T23:59:32.911Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@sveltejs/adapter-vercel": {
+  "latest": "7.0.5",
+  "date": "2026-11-18T22:49:44.439Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:directus": {
+  "latest": "12.8.0",
+  "date": "2026-12-21T15:52:20.043Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@directus/api": {
+  "latest": "43.0.0",
+  "date": "2026-12-21T15:50:46.023Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:http-cache-semantics": {
+  "latest": "4.3.0",
+  "date": "2026-10-04T02:56:05.593Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@auth0/nextjs-auth0": {
+  "latest": "4.35.0",
+  "date": "2026-12-15T13:46:20.961Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:react-router": {
+  "latest": "8.5.5",
+  "date": "2026-12-16T17:30:58.195Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:authlib": {
+  "latest": "1.10.0",
+  "date": "2026-12-21T21:01:42.621359Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:ep_etherpad-lite": {
+  "latest": "1.8.14",
+  "date": "2021-11-10T18:36:20.279Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:openclaw": {
+  "latest": "2026.12.24",
+  "date": "2026-12-30T03:43:56.468Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:django-cms": {
+  "latest": "5.1.3",
+  "date": "2026-09-23T19:55:28.796107Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:nuxt": {
+  "latest": "4.7.1",
+  "date": "2026-11-30T16:09:06.312Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@nuxt/nitro-server": {
+  "latest": "4.7.1",
+  "date": "2026-11-30T16:09:08.251Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:toui": {
+  "latest": "3.4.2",
+  "date": "2023-08-10T23:04:47.678312Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:better-call": {
+  "latest": "1.4.9",
+  "date": "2026-12-10T11:59:29.402Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:parse-dashboard": {
+  "latest": "10.0.2",
+  "date": "2026-12-29T20:54:22.301Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:Flask": {
+  "latest": "3.1.3",
+  "date": "2026-02-19T05:00:56.027585Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@angular/common": {
+  "latest": "22.3.4",
+  "date": "2026-12-17T17:53:20.918Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:geolens": {
+  "latest": "1.37.0",
+  "date": "2026-12-12T15:25:43.291937Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@workos-inc/authkit-nextjs": {
+  "latest": "4.7.0",
+  "date": "2026-12-15T15:31:04.365Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:ms-swift": {
+  "latest": "4.6.2",
+  "date": "2026-12-07T06:06:45.430454Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:check-jsonschema": {
+  "latest": "0.40.0",
+  "date": "2026-11-28T05:45:26.557888Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:get-jwks": {
+  "latest": "11.0.3",
+  "date": "2025-09-29T16:03:59.719Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:salt": {
+  "latest": "3008.7",
+  "date": "2026-12-21T23:31:50.759460Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:pyload-ng": {
+  "latest": "0.5.0b3.dev102",
+  "date": "2026-10-28T00:16:29.188817Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:electron": {
+  "latest": "45.8.3",
+  "date": "2026-12-30T00:15:16.708Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:fast-jwt": {
+  "latest": "6.3.8",
+  "date": "2026-12-10T11:24:53.094Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@graphql-mesh/runtime": {
+  "latest": "0.110.5",
+  "date": "2026-12-26T13:54:53.174Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@nx/azure-cache": {
+  "latest": "5.0.7",
+  "date": "2026-05-22T14:34:38.188Z",
+  "deprecated": "This package has been deprecated. See https://nx.dev/docs/reference/deprecated/self-hosted-cache-packages for details",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:aws-encryption-sdk": {
+  "latest": "4.0.7",
+  "date": "2026-09-04T20:20:18.786187Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:@angular/ssr": {
+  "latest": "22.3.2",
+  "date": "2026-12-16T18:59:07.555Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:pnpm": {
+  "latest": "12.31.0",
+  "date": "2026-12-25T01:15:20.624Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:django-select2": {
+  "latest": "8.6.1",
+  "date": "2026-10-15T16:36:28.674661Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "PyPI:stigmem-node": {
+  "latest": "0.9.0a12",
+  "date": "2026-06-18T05:25:20.293561Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ },
+ "npm:axios-cache-interceptor": {
+  "latest": "1.13.4",
+  "date": "2026-12-22T12:24:22.592Z",
+  "deprecated": "",
+  "inactive": "",
+  "error": ""
+ }
+}
