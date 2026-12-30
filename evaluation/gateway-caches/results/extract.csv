@@ -1,0 +1,308 @@
+owner,repo,source
+BerriAI,litellm,L1:Self-hosted open source
+Portkey-AI,gateway,L1:Self-hosted open source
+router-for-me,CLIProxyAPI,L1:Self-hosted open source
+seakee,CPA-Manager-Plus,L1:Self-hosted open source
+decolua,9router,L1:Self-hosted open source
+cheaper-inference,OmniRoute,L1:Self-hosted open source
+coaidev,coai,L1:Self-hosted open source
+tensorzero,tensorzero,L1:Self-hosted open source
+maximhq,bifrost,L1:Self-hosted open source
+mozilla-ai,otari,L1:Self-hosted open source
+mozilla-ai,any-llm,L1:Self-hosted open source
+traceloop,hub,L1:Self-hosted open source
+Helicone,helicone,L1:Self-hosted open source
+Helicone,ai-gateway,L1:Self-hosted open source
+katanemo,plano,L1:Self-hosted open source
+looplj,axonhub,L1:Self-hosted open source
+mnfst,manifest,L1:Self-hosted open source
+theopenco,llmgateway,L1:Self-hosted open source
+APIParkLab,APIPark,L1:Self-hosted open source
+pydantic,pydantic-ai-gateway,L1:Self-hosted open source
+algorithmicsuperintelligence,optillm,L1:Self-hosted open source
+andrewyng,aisuite,L1:Self-hosted open source
+lightseekorg,smg,L1:Self-hosted open source
+RelayPlane,proxy,L1:Self-hosted open source
+nehadangwal,sentrynode-gateway,L1:Self-hosted open source
+ENTERPILOT,GoModel,L1:Self-hosted open source
+etalab-ia,OpenGateLLM,L1:Self-hosted open source
+astaxie,TokenHub,L1:Self-hosted open source
+askalf,dario,L1:Self-hosted open source
+aurorallm,aurora,L1:Self-hosted open source
+headroomlabs-ai,headroom,L1:Self-hosted open source
+Paritok-official,paritok-4b-v1,L1:Self-hosted open source
+caozhiyuan,copilot-api,L1:Self-hosted open source
+kittors,CliRelay,L1:Self-hosted open source
+swobuforge,swobu,L1:Self-hosted open source
+happy520ai,unified-ai-system,L1:Self-hosted open source
+happy520ai,unified-ai-system,L1:Self-hosted open source
+zangxin75,token-efficiency,L1:Self-hosted open source
+Continuum-AI-Corp,OrcaRouter-Lite,L1:Self-hosted open source
+geeks-accelerator,ollama-herd,L1:Self-hosted open source
+NeuralTrust,TrustGate,L1:Self-hosted open source
+Ghost011118,company-ai-hub,L1:Self-hosted open source
+siva010928,agnos-proxy-oss,L1:Self-hosted open source
+logicplanes,kaeso,L1:Self-hosted open source
+ReiKappel,rk-gateway,L1:Self-hosted open source
+ReiKappel,rk-gateway,L1:Self-hosted open source
+ReiKappel,rk-gateway,L1:Self-hosted open source
+maxceem,app-ai-gateway,L1:Self-hosted open source
+vayungodara,cliproxy-rs,L1:Self-hosted open source
+bladedevoff,stuntd,L1:Self-hosted open source
+crp4222,PrivAiTe,L1:Self-hosted open source
+api7,aisix,L1:Self-hosted open source
+ninadphalak,LLM-Shield-Proxy,L1:Self-hosted open source
+LeenHawk,gproxy,L1:Self-hosted open source
+bricks-cloud,BricksLLM,L1:Self-hosted open source
+EinStack,glide,L1:Self-hosted open source
+ffseika0304,shanhai-gateway,L1:Self-hosted open source
+respanai,respan-gateway,L1:Self-hosted open source
+huangjinpeng216,relay-failover,L1:Self-hosted open source
+karmendra8386,argus,L1:Self-hosted open source
+attnstack,omni-route,L1:Self-hosted open source
+Cognipeer,console,L1:Self-hosted open source
+zwldarren,llm-proxy,L1:Self-hosted open source
+varium-ai,bosapi,L1:Self-hosted open source
+mudler,LocalAI,L1:Self-hosted open source
+nifetency,nife-litellm,L1:Self-hosted open source
+Mattbusel,tokio-prompt-orchestrator,L1:Self-hosted open source
+yabaninai,yabanin-core,L1:Self-hosted open source
+lazu-ai,lazu,L1:Self-hosted open source
+eliransu,enterplace,L1:Self-hosted open source
+zhaoxinxin463169493-sketch,llm-fallback-proxy,L1:Self-hosted open source
+qucelerate,ai-gateway,L1:Self-hosted open source
+arshiaxbt,wireseal,L1:Self-hosted open source
+zooway-dev,zooway,L1:Self-hosted open source
+yanstd888,9routerx,L1:Self-hosted open source
+yanstd888,9routerx,L1:Self-hosted open source
+Kalmantic,KalGateway,L1:Self-hosted open source
+Floating4-ai,subswitch,L1:Self-hosted open source
+antofallea,nexus-ai,L1:Self-hosted open source
+adaqus,voidwall,L1:Self-hosted open source
+SPLOX-HQ,provant,L1:Self-hosted open source
+Kong,kong,L1:Enterprise & compliance
+apache,apisix,L1:Enterprise & compliance
+theagentrouter,agent-router,L1:Enterprise & compliance
+kgateway-dev,kgateway,L1:Enterprise & compliance
+TheLunarCompany,lunar,L1:Enterprise & compliance
+krakend,krakend-ce,L1:Enterprise & compliance
+emissary-ingress,emissary,L1:Enterprise & compliance
+GetSHIM,shim,L1:Enterprise & compliance
+Rayyan-Oumlil,OpenProxyAI,L1:Enterprise & compliance
+Torvanis,janus,L1:Enterprise & compliance
+anyrayHQ,benchmarks,L1:Enterprise & compliance
+voidmind-io,voidllm,L1:Enterprise & compliance
+songquanpeng,one-api,L1:China ecosystem
+higress-group,higress,L1:China ecosystem
+MartialBE,one-hub,L1:China ecosystem
+fruitbars,simple-one-api,L1:China ecosystem
+bestruirui,octopus,L1:China ecosystem
+yym68686,uni-api,L1:China ecosystem
+HotRiceNoodles,CrossLink,L1:China ecosystem
+VoAPI,VoAPI,L1:China ecosystem
+deanxv,done-hub,L1:China ecosystem
+Wei-Shaw,sub2api,L1:China ecosystem
+beizhu-1209,AIHelms,L1:China ecosystem
+LianjiaTech,bella-openapi,L1:China ecosystem
+labring,aiproxy,L1:China ecosystem
+cita-777,metapi,L1:China ecosystem
+ai-dashboad,ai-panel,L1:China ecosystem
+agentgateway,agentgateway,L1:MCP & agent gateways
+IBM,mcp-context-forge,L1:MCP & agent gateways
+docker,mcp-gateway,L1:MCP & agent gateways
+metatool-ai,metamcp,L1:MCP & agent gateways
+stacklok,toolhive,L1:MCP & agent gateways
+microsoft,mcp-gateway,L1:MCP & agent gateways
+1mcp-app,agent,L1:MCP & agent gateways
+smart-mcp-proxy,mcpproxy-go,L1:MCP & agent gateways
+mcpjungle,MCPJungle,L1:MCP & agent gateways
+obot-platform,obot,L1:MCP & agent gateways
+fdmtl,director,L1:MCP & agent gateways
+lasso-security,mcp-gateway,L1:MCP & agent gateways
+anthony-chaudhary,fak,L1:MCP & agent gateways
+archestra-ai,archestra,L1:MCP & agent gateways
+AmoyLab,Unla,L1:MCP & agent gateways
+ascending-llc,jarvis-registry,L1:MCP & agent gateways
+agentic-community,mcp-gateway-registry,L1:MCP & agent gateways
+Nexus-Router,nexus,L1:MCP & agent gateways
+pomerium,pomerium,L1:MCP & agent gateways
+oomol-lab,open-connector,L1:MCP & agent gateways
+tsouth89,toolport,L1:MCP & agent gateways
+Omega-JS-Stack,omega,L1:MCP & agent gateways
+sandbaseai,cli,L1:MCP & agent gateways
+bymorning,bymorning,L1:MCP & agent gateways
+madarco,controlclaw,L1:MCP & agent gateways
+funky-eyes,clever,L1:MCP & agent gateways
+funky-eyes,clever,L1:MCP & agent gateways
+Marouane2005,AgentTaint,L1:MCP & agent gateways
+Portkey-AI,gateway,L1:Smart routing & model selection
+OpenRouterTeam,ai-sdk-provider,L1:Smart routing & model selection
+BerriAI,litellm,L1:Smart routing & model selection
+QuantumNous,new-api,L1:Smart routing & model selection
+langchain-ai,langchain,L1:Smart routing & model selection
+lm-sys,RouteLLM,L1:Smart routing & model selection
+musistudio,claude-code-router,L1:Smart routing & model selection
+lidge-jun,opencodex,L1:Smart routing & model selection
+BlockRunAI,ClawRouter,L1:Smart routing & model selection
+weave-os,router,L1:Smart routing & model selection
+CommonstackAI,UncommonRoute,L1:Smart routing & model selection
+RouteWorks,RouterArena,L1:Smart routing & model selection
+vllm-project,semantic-router,L1:Smart routing & model selection
+NVIDIA-AI-Blueprints,llm-router,L1:Smart routing & model selection
+ulab-uiuc,LLMRouter,L1:Smart routing & model selection
+NadirRouter,NadirClaw,L1:Smart routing & model selection
+funky-eyes,clever,L1:Smart routing & model selection
+zed-industries,zed,L1:Prompt caching through a gateway
+OpenRouterTeam,ai-sdk-provider,L1:Prompt caching through a gateway
+vllora,vllora,L1:Observability & cost tracking
+braintrustdata,braintrust-proxy,L1:Observability & cost tracking
+mlflow,mlflow,L1:Observability & cost tracking
+liaohch3,claude-tap,L1:Observability & cost tracking
+jianshuo,ccglass,L1:Observability & cost tracking
+Continuum-AI-Corp,OrcaReplay,L1:Observability & cost tracking
+spenceclark,Vessel,L1:Observability & cost tracking
+theluckystrike,tapvow,L1:Observability & cost tracking
+kubernetes-sigs,gateway-api-inference-extension,L1:Kubernetes-native & inference infra
+vllm-project,aibrix,L1:Kubernetes-native & inference infra
+llm-d,llm-d,L1:Kubernetes-native & inference infra
+inference-gateway,inference-gateway,L1:Kubernetes-native & inference infra
+thushan,olla,L1:Kubernetes-native & inference infra
+kserve,kserve,L1:Kubernetes-native & inference infra
+gpustack,gpustack,L1:Kubernetes-native & inference infra
+vllm-project,production-stack,L1:Kubernetes-native & inference infra
+ai-dynamo,dynamo,L1:Kubernetes-native & inference infra
+InftyAI,llmaz,L1:Kubernetes-native & inference infra
+Malaybhai11,keyking,L1:Local desktop gateways
+yinxulai,osw,L1:Local desktop gateways
+SeasX,SeasAGI,L1:Local desktop gateways
+songquanpeng,one-api,L2:Self-hosted alternatives
+Calcium-Ion,new-api,L2:Self-hosted alternatives
+Das-rebel,a3m-router,L2:Self-hosted alternatives
+maximhq,bifrost,L2:Self-hosted alternatives
+lbarrosby,ai-observability-pack,L3:Observability
+neverpaytwice,ai-token-cost-scripts,L3:Observability
+aavetis,azure-openai-logger,L3:Observability
+kimbeomgyu,budget-guard,L3:Observability
+getagentseal,codeburn,L3:Observability
+deepchecks,deepchecks,L3:Observability
+digline,digline,L3:Observability
+evidentlyai,evidently,L3:Observability
+hidai25,eval-view,L3:Observability
+Giskard-AI,giskard,L3:Observability
+QWED-AI,qwed-verification,L3:Observability
+great-expectations,great_expectations,L3:Observability
+Helicone,helicone,L3:Observability
+hermes-labs-ai,hermes-rubric,L3:Observability
+honeybee-studio,honeybeepf-llm,L3:Observability
+domondi1,inferrail,L3:Observability
+mertkayacs,jevoss,L3:Observability
+traceloop,openllmetry,L3:Observability
+Siddhant-K-code,LLMTraceFX,L3:Observability
+whylabs,whylogs,L3:Observability
+builditwithgk,mcp-reportcard,L3:Observability
+onllm-dev,onwatch,L3:Observability
+nickjlamb,opengate,L3:Observability
+llm-measurement,otelcol-genai-sketches,L3:Observability
+golikovichev,phoenix2pytest,L3:Observability
+Yacine-ai-tech,RAGeval,L3:Observability
+RehanMohammed985,runtape,L3:Observability
+future-agi,traceAI,L3:Observability
+future-agi,futureagi-sdk,L3:Observability
+aashirpersonal,semantic-coverage,L3:Observability
+Plexito-de,spantruth,L3:Observability
+KIvanow,spend-brake,L3:Observability
+tokenpolice,token-police-python,L3:Observability
+karmendra8386,agentic-ai-token-economics,L3:Observability
+Cygnux-Labs,Tracekit,L3:Observability
+anzal1,witness,L3:Observability
+tarunagarwal1981,wobbly,L3:Observability
+Agenta-AI,agenta,L3:LLMOps
+roli-lpci,agent-convergence-scorer,L3:LLMOps
+Agent-Field,agentfield,L3:LLMOps
+siva010928,agnos-proxy-oss,L3:LLMOps
+missingstudio,ai,L3:LLMOps
+api7,aisix,L3:LLMOps
+jmagly,aiwg,L3:LLMOps
+maxceem,app-ai-gateway,L3:LLMOps
+ajaysurya1221,agent-reliability-ci,L3:LLMOps
+Arize-ai,phoenix,L3:LLMOps
+bitrouter,bitrouter,L3:LLMOps
+ebhy,budgetml,L3:LLMOps
+edonadei,caliper,L3:LLMOps
+caura-ai,caura,L3:LLMOps
+cheshire-cat-ai,core,L3:LLMOps
+Sahil170595,Chimeraforge,L3:LLMOps
+hermes-labs-ai,claude-router,L3:LLMOps
+cognicore-dev,cognicore-env,L3:LLMOps
+ekailabs,contexto,L3:LLMOps
+copilotzhq,copilotz,L3:LLMOps
+cortex-docs,cortex,L3:LLMOps
+antonio-mello-ai,crewdock,L3:LLMOps
+activeloopai,deeplake,L3:LLMOps
+Ort0x36,deprecation-desk,L3:LLMOps
+langgenius,dify,L3:LLMOps
+dshakes,distil,L3:LLMOps
+doublewordai,control-layer,L3:LLMOps
+dstackai,dstack,L3:LLMOps
+ejentum,ejentum-mcp,L3:LLMOps
+embedchain,embedchain,L3:LLMOps
+0xLittleDream,embertail,L3:LLMOps
+al2m4n,ertir,L3:LLMOps
+evidentlyai,evidently,L3:LLMOps
+tashfeenahmed,freellmapi,L3:LLMOps
+EinStack,glide,L3:LLMOps
+ENTERPILOT,GoModel,L3:LLMOps
+zilliztech,GPTCache,L3:LLMOps
+gpustack,gpustack,L3:LLMOps
+deepset-ai,haystack,L3:LLMOps
+aden-hive,hive,L3:LLMOps
+Helicone,helicone,L3:LLMOps
+hypersigilhq,hypersigil,L3:LLMOps
+MSKazemi,kubeintellect,L3:LLMOps
+mlflow,mlflow,L3:LLMOps
+lmnr-ai,lmnr,L3:LLMOps
+hwchase17,langchain,L3:LLMOps
+logspace-ai,langflow,L3:LLMOps
+langfuse,langfuse,L3:LLMOps
+whylabs,langkit,L3:LLMOps
+langwatch,langwatch,L3:LLMOps
+hermes-labs-ai,lintlang,L3:LLMOps
+BerriAI,litellm,L3:LLMOps
+jerryjliu,llama_index,L3:LLMOps
+pathwaycom,llm-app,L3:LLMOps
+stoyan-stoyanov,llmflows,L3:LLMOps
+nickprotop,LocalizationManager,L3:LLMOps
+alibaizhanov,mengram,L3:LLMOps
+jackmpcollins,magentic,L3:LLMOps
+mandarelabs,mandare,L3:LLMOps
+Mirascope,mirascope,L3:LLMOps
+kushals256,jevcache,L3:LLMOps
+juspay,neurolink,L3:LLMOps
+solomon2773,nora,L3:LLMOps
+oomol-lab,open-connector,L3:LLMOps
+openlit,openlit,L3:LLMOps
+Rayyan-Oumlil,OpenProxyAI,L3:LLMOps
+comet-ml,opik,L3:LLMOps
+Continuum-AI-Corp,OrcaRouter-Lite,L3:LLMOps
+overmind-core,overmind,L3:LLMOps
+pezzolabs,pezzo,L3:LLMOps
+MervinPraison,PraisonAI,L3:LLMOps
+typpo,promptfoo,L3:LLMOps
+tsterbak,promptmage,L3:LLMOps
+dkuang1980,promptsite,L3:LLMOps
+hegelai,prompttools,L3:LLMOps
+rhesis-ai,rhesis,L3:LLMOps
+trevhud,rote,L3:LLMOps
+askbudi,roundtable,L3:LLMOps
+data-gras,savi-sdk,L3:LLMOps
+hwdsl2,self-hosted-ai-stack,L3:LLMOps
+redjackfred,distributed-semantic-cache-and-stateful-routing-system,L3:LLMOps
+smaramwbc,statewave,L3:LLMOps
+ThinkWatchProject,ThinkWatch-Lite,L3:LLMOps
+Abilityai,trinity,L3:LLMOps
+7xuanlu,wenlan,L3:LLMOps
+stochasticai,xturing,L3:LLMOps
+zenml-io,zenml,L3:LLMOps
+swarmclawai,swarmclaw,L3:LLMOps
+future-agi,ai-evaluation,L3:LLMOps
+future-agi,future-agi,L3:LLMOps
