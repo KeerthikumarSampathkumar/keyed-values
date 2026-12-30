@@ -399,5 +399,9 @@ Django `cache_page` check (a pre-registered study: which request inputs Django's
 Sampathkumar, K. (2026). *Which request inputs does Django's cache_page leave out of its cache key, and do real projects read them? A pre-registered check*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25755622
 
+Open-cases check (a pre-registered study of which of the 98 npm and PyPI advisories in the 171-advisory set are still open on the latest release: 99 of 102 advisory-package pairs are fixed; 3 are inside a vulnerable range, of which 2 are range errors in the advisory database and 1, django-cms 5.1.3, has a fix commit not yet released, confirmed by a local reproduction on a made-up project; every case was already public, so nothing new was found; 5 of 9 written expectations met; one researcher plus one AI read and judged them, no second rater; the other 73 advisories are not covered):
+Sampathkumar, K. (2026). *Of 171 published cache-scope advisories, which are still open on the latest release? A pre-registered check*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25783563
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

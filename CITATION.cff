@@ -135,3 +135,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered mechanism table for Django cache_page on 4.2.30, 5.2.20 and 6.1.4 plus a read of 19 cached views in 6 of 26 cloned projects; 0 views read an undeclared caller-specific input; 7 of 11 written expectations met. One author with Claude wrote the plan and scripts, ran them and judged the views; no independent re-score."
+  - type: data
+    title: "Of 171 published cache-scope advisories, which are still open on the latest release? A pre-registered check"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25783563
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered status check of 98 npm and PyPI advisories on the latest release: 99 of 102 pairs fixed; 3 inside a vulnerable range (2 advisory-database range errors, 1 fix not yet released, reproduced locally); every case already public; 5 of 9 written expectations met. One author with Claude wrote the plan and scripts, ran them and judged; no second rater; the other 73 advisories are not covered."

@@ -2,14 +2,15 @@
 
 ## Unreleased
 
-No code changes. One study archived since 0.10.0 (see CITATION.cff); this note moves under the next release's heading when that release is made.
+No code changes. Two studies archived since 0.10.0 (see CITATION.cff); this note moves under the next release's heading when that release is made.
 
 ### Added
 - `evaluation/django-cache-page/`: a pre-registered study of what Django's `cache_page` leaves out of its cache key (Zenodo 10.5281/zenodo.25755622). On a made-up app (Django 4.2.30, 5.2.20, 6.1.4), custom headers, cookies, `request.session` and `request.user` with session auth were shared between callers unless the view declared them; `Authorization` was shared on 4.2 only. Of 19 `cache_page` views in 6 of 26 cloned projects, none read an undeclared caller-specific input, so the plan's rule gives documentation only, not a Django adapter. Seven of eleven written expectations met; four missed and reported (one was a wrong plan statement about sessions, corrected in a dated addendum).
+- `evaluation/open-cases/`: a pre-registered check of which of the 98 npm and PyPI advisories in the 171-advisory set are still open on the latest release (Zenodo 10.5281/zenodo.25783563). 99 of 102 advisory-package pairs are fixed; 3 are inside a vulnerable range: two are range errors in the advisory database and one (django-cms 5.1.3) has a fix commit not yet released, reproduced locally on a made-up project. Every case was already public, so no new vulnerability was found. Five of nine written expectations met; the other 73 advisories (other ecosystems) are not covered.
 - The advisory extension (`evaluation/advisory-extension/`, listed under 0.9.1) now has its DOI in CITATION.cff: 10.5281/zenodo.25720912.
 
 ### Known limits
-- One researcher plus one AI selected, read and judged; no independent re-score; no peer review. The sample is 26 repositories from one list and a made-up app; no project's real views were run.
+- One researcher plus one AI selected, read and judged; no independent re-score; no peer review. The sample is 26 repositories from one list and a made-up app; no project's real views were run. The open-cases check covers npm and PyPI only.
 
 ### Unchanged
 - The library, tests and adapters: nothing under `keyed_values/` or `tests/` changed.
