@@ -1,0 +1,14 @@
+# owner/repo (lower case). Confirmed from the December 2026 chat record as code-read by hand before PLAN.md. See PLAN_ADDENDUM2.md.
+portkey-ai/gateway
+berriai/litellm
+maximhq/bifrost
+tensorzero/tensorzero
+run-llama/llama_index
+flowiseai/flowise
+redis/redis-vl-python
+langgenius/dify
+langchain-ai/langchain
+upstash/semantic-cache
+zilliztech/gptcache
+spring-projects/spring-ai
+apache/apisix

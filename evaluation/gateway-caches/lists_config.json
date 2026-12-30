@@ -1,0 +1,8 @@
+[
+  {"id": "L1", "dir": "awesome-ai-gateway", "commit": "8900744df66ae320ba8a638bea623efbf0ab1655", "readme": "README.md",
+   "sections": ["Top gateways (by stars)", "Self-hosted open source", "Enterprise & compliance", "China ecosystem", "MCP & agent gateways", "Smart routing & model selection", "Prompt caching through a gateway", "Observability & cost tracking", "Kubernetes-native & inference infra", "Local desktop gateways"]},
+  {"id": "L2", "dir": "awesome-ai-api-proxy", "commit": "b8436c4d6b1eb147cd4429f390e7079762a7b3fe", "readme": "README.md",
+   "sections": ["Self-hosted alternatives"]},
+  {"id": "L3", "dir": "Awesome-LLMOps", "commit": "2c63ae9107415f923d0463f92b5dd62ab34ab5ac", "readme": "README.md",
+   "sections": ["Observability", "LLMOps"]}
+]

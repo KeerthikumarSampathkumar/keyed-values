@@ -1,0 +1,8 @@
+rows 2
+keywords:semantic-cache total 3 read 3
+keywords:llm-cache total 3 read 3
+keywords:llm-gateway total 3 read 3
+keywords:ai-gateway total 3 read 3
+candidates 4 already_seen 1
+screened 10 qualifying 3 no_hint_sample 2
+PASS 35 FAIL 0
