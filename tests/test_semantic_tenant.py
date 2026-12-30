@@ -68,7 +68,8 @@ def litellm_rows(version):
 
     def run(row, field, expect_report, scope_setting=None, label=""):
         flush()
-        kwargs = dict(type="redis-semantic", host=HOST, port=PORT, similarity_threshold=0.9)
+        # Addendum 2: LiteLLM needs a password or a full redis_url; the service has no password.
+        kwargs = dict(type="redis-semantic", redis_url=f"redis://{HOST}:{PORT}", similarity_threshold=0.9)
         if scope_setting is not None:
             kwargs["semantic_cache_scope"] = scope_setting
         litellm.cache = Cache(**kwargs)
