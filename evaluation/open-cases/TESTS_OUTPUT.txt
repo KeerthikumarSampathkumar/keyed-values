@@ -1,0 +1,35 @@
+PASS npm 1.10.0 > 1.9.0
+PASS npm release > its pre-release
+PASS npm pre-release numeric order
+PASS npm leading v and build metadata
+PASS npm junk unparseable
+PASS PyPI 1.10 > 1.9
+PASS PyPI junk unparseable
+PASS range: below fix is inside
+PASS range: at fix is outside
+PASS range: introduced later
+PASS range: no fixed event is open
+PASS range: last_affected inclusive
+PASS range: above last_affected outside
+PASS two ranges: gap outside, second inside
+PASS unparseable event gives None
+PASS classify fixed latest
+PASS classify open latest
+PASS classify listed in versions
+PASS classify withdrawn
+PASS classify no latest unknown
+PASS classify other package unknown
+PASS classify unparseable range unknown
+PASS classify case-insensitive name
+PASS classify picks the named package only
+PASS population npm and PyPI pairs only
+4 pairs; {'FIXED_LATEST': 1, 'OPEN_LATEST': 2, 'WITHDRAWN': 1}
+PASS pipeline classes
+PASS deprecation and inactive recorded
+PASS tabulate counts
+PASS tabulate bar not met with 3 classed
+PASS expectation outcomes
+PASS wilson of 0 of 0
+PASS wilson interval of 1 in 10
+
+0 failures
