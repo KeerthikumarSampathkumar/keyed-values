@@ -28,7 +28,7 @@ not include it. Callers that differ only in this would share one entry. Add it t
 list it in ignore= if it cannot change the result.
 ```
 
-> **Status: research prototype (0.10.0).** Python run-time library, tests, randomised soundness
+> **Status: research prototype (0.10.1).** Python run-time library, tests, randomised soundness
 > test, and an evaluation on 45 real, already-fixed cache-key bugs from 17 projects, in three
 > sets. Each later set was chosen by a written rule after the library was frozen. Part of a family with
 > [Reasoned Absence](https://doi.org/10.5281/zenodo.25051098) and [Reasoned Freshness](https://github.com/KeerthikumarSampathkumar/reasoned-freshness).
@@ -167,6 +167,32 @@ pattern rule catches 17. See the [0.3 results](evaluation/real-bugs/RESULTS_v03.
 
 A fourth set of 15 further bugs, drawn from the advisory corpus, was scored on 0.4.2 with the same kind of pre-written bar: [RESULTS_v04.md](evaluation/real-bugs/RESULTS_v04.md).
 
+## Changes in 0.10.1: tenant and user scope in semantic caches
+
+- **No code changes.** 0.10.0's `semantic.probe` already takes any request field; this release tests
+  it on tenant and user scope. Hand it the application's own lookup and name the scope field:
+
+  ```python
+  semantic.probe(lambda d: app.lookup(d["tenant"], d["prompt"]),
+                 {"tenant": "tenant-a", "prompt": question}, fields=("tenant",))
+  ```
+
+- **Result.** Six cases fixed in advance, all as expected (15 of 15 checks on GitHub Actions with
+  Redis): the LiteLLM semantic-cache leak between end users behind one key (CVE-2026-89032) and a
+  forgotten tenant filter are reported; LiteLLM's opt-in fix, separate keys and a filtered RedisVL app
+  stay silent. See [evaluation/semantic-tenant/RESULTS.md](evaluation/semantic-tenant/RESULTS.md).
+- **Limits.** One real case, one library, one planted bug; the probe checks only the fields you name.
+- Also archived: two studies by the same author (Django `cache_page`; which published cache-scope
+  advisories are still open), each with its own DOI under How to cite.
+
+## Reported upstream
+
+Issues reported from this work and fixed by the projects:
+
+| Project | Report | Problem | Fix |
+| --- | --- | --- | --- |
+| LiteLLM | [BerriAI/litellm#62290](https://github.com/BerriAI/litellm/issues/62290) | The OpenTelemetry logger never set `gen_ai.response.cached`, and `gen_ai.request.model` gained a provider prefix only on cache hits | [PR #62354](https://github.com/BerriAI/litellm/pull/62354), merged 30 Dec 2026 |
+
 ## Changes in 0.10.0: semantic caches
 
 Semantic caches (GPTCache, Upstash, the LangChain semantic caches) match questions by similarity, so the
@@ -293,6 +319,11 @@ records, off does nothing).
 | `tests/test_traces.py`, `tests/traces/` | Trace-check acceptance tests and traces (synthetic and real) |
 | `tests/test_semantic_mode.py`, `tests/semantic/` | Semantic-mode acceptance tests; Upstash stand-in index and Upstash's fix (MIT) |
 | `evaluation/semantic-mode/` | 0.10.0 semantic mode: plan, interface addendum, test hashes, test output, results |
+| `tests/test_semantic_tenant.py` | Tenant and user scope acceptance test (needs Redis Stack; runs on GitHub Actions) |
+| `evaluation/semantic-tenant/` | 0.10.1 tenant and user scope: plan, two addenda, test hash, test outputs, results |
+| `evaluation/django-cache-page/` | Django `cache_page` study (what the decorator keys on; 19 views in 26 projects): plan, addendum, scripts, results; archived at the DOI under Citing |
+| `evaluation/open-cases/` | Which of the 98 npm and PyPI advisories in the 171-advisory set are still open on the latest release: plan, addendum, scripts, results; archived at the DOI under Citing |
+| `evaluation/npm-rule-2/` | Future pre-registered study of a cross-function npm rule: plan, rule, scripts and a descriptive development run; the test-set run happens after August 2027, so no result yet |
 | `evaluation/v08/` | 0.8.0 plan, spike notes, tests output and results (no third-party project tried) |
 | `evaluation/v07/` | 0.7.0 plan, tests output, airbyte-cdk acceptance logs and results (bar met) |
 | `evaluation/v06/` | 0.6.0 plan, addenda, tests output, airbyte-cdk acceptance logs and results (pass bar not met) |
@@ -342,8 +373,8 @@ assistance of Claude (Anthropic).
 ## How to cite
 
 Sampathkumar, K. (2026). *Keyed Values: checking that cache keys cover what cached values depend on*
-(Version 0.10.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25752065
-(All versions, resolves to the latest: https://doi.org/10.5281/zenodo.25232783)
+(Version 0.10.1) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25232783 (all versions; resolves to the latest)
+(Version 0.10.0: https://doi.org/10.5281/zenodo.25752065)
 (Version 0.9.1: https://doi.org/10.5281/zenodo.25748242)
 (Version 0.9.0: https://doi.org/10.5281/zenodo.25711545)
 (Version 0.8.0: https://doi.org/10.5281/zenodo.25628783)

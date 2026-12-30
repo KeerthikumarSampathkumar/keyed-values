@@ -1,19 +1,22 @@
 # Changelog
 
-## Unreleased
+## 0.10.1 - 2026-12-30
 
-No code changes. Two studies archived since 0.10.0 (see CITATION.cff); this note moves under the next release's heading when that release is made.
+No code changes. One evaluation of the semantic-cache mode and two studies archived since 0.10.0 (see CITATION.cff).
 
 ### Added
+- `evaluation/semantic-tenant/`: a pre-registered evaluation of `keyed_values.semantic.probe` on tenant and user scope. Given the application's lookup and a named scope field, the probe repeats the identical question with that field changed. Six rows fixed in advance, all as expected; 15 of 15 checks passed on GitHub Actions with a Redis Stack service (workflow `.github/workflows/semantic-tenant.yml`, test `tests/test_semantic_tenant.py`). Reported: LiteLLM 1.100.1's Redis semantic cache serving one end user's answer to another behind the same virtual key (CVE-2026-89032), LiteLLM 1.115.1's documented default (the fix, `semantic_cache_scope="end_user"`, is opt-in) and a planted RedisVL app that forgets its tenant filter. Silent: LiteLLM 1.115.1 with `semantic_cache_scope="end_user"`, two different virtual keys, and a RedisVL app that filters by tenant. Two addenda: the spike (how to read LiteLLM's cache without storing or calling a model; a stand-in for embeddings) and a one-line harness fix (`redis_url`) after the first run stopped in setup before any row ran.
+- README: a "Reported upstream" section listing issues fixed by their projects.
 - `evaluation/django-cache-page/`: a pre-registered study of what Django's `cache_page` leaves out of its cache key (Zenodo 10.5281/zenodo.25755622). On a made-up app (Django 4.2.30, 5.2.20, 6.1.4), custom headers, cookies, `request.session` and `request.user` with session auth were shared between callers unless the view declared them; `Authorization` was shared on 4.2 only. Of 19 `cache_page` views in 6 of 26 cloned projects, none read an undeclared caller-specific input, so the plan's rule gives documentation only, not a Django adapter. Seven of eleven written expectations met; four missed and reported (one was a wrong plan statement about sessions, corrected in a dated addendum).
 - `evaluation/open-cases/`: a pre-registered check of which of the 98 npm and PyPI advisories in the 171-advisory set are still open on the latest release (Zenodo 10.5281/zenodo.25783563). 99 of 102 advisory-package pairs are fixed; 3 are inside a vulnerable range: two are range errors in the advisory database and one (django-cms 5.1.3) has a fix commit not yet released, reproduced locally on a made-up project. Every case was already public, so no new vulnerability was found. Five of nine written expectations met; the other 73 advisories (other ecosystems) are not covered.
 - The advisory extension (`evaluation/advisory-extension/`, listed under 0.9.1) now has its DOI in CITATION.cff: 10.5281/zenodo.25720912.
 
 ### Known limits
 - One researcher plus one AI selected, read and judged; no independent re-score; no peer review. The sample is 26 repositories from one list and a made-up app; no project's real views were run. The open-cases check covers npm and PyPI only.
+- The semantic-tenant evaluation has one real case (LiteLLM), one library (RedisVL) and one planted bug; embeddings were a deterministic stand-in; Redis ran only on GitHub Actions; the probe checks only scope fields the test author names.
 
 ### Unchanged
-- The library, tests and adapters: nothing under `keyed_values/` or `tests/` changed.
+- The library and adapters: `core.py`, `traces.py`, `semantic.py`, `adapters/` and `pytest_plugin.py` are byte-identical to 0.10.0; `__init__.py` differs only in the version label. The only new test file is `tests/test_semantic_tenant.py`.
 
 ## 0.10.0 - 2026-12-29
 
