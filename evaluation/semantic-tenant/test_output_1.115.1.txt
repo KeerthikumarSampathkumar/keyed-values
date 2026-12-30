@@ -1,23 +1,13 @@
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/litellm/caching/redis_semantic_cache.py", line 163, in __init__
-    password = password or os.environ["REDIS_PASSWORD"]
-                           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
-  File "<frozen os>", line 679, in __getitem__
-KeyError: 'REDIS_PASSWORD'
-
-The above exception was the direct cause of the following exception:
-
-Traceback (most recent call last):
-  File "/home/runner/work/keyed-values/keyed-values/tests/test_semantic_tenant.py", line 153, in <module>
-    litellm_rows(litellm_version)
-  File "/home/runner/work/keyed-values/keyed-values/tests/test_semantic_tenant.py", line 96, in litellm_rows
-    run(2, "user_api_key_end_user_id", True, label="LiteLLM 1.115.1 default scope (documented: fix is opt-in)")
-  File "/home/runner/work/keyed-values/keyed-values/tests/test_semantic_tenant.py", line 74, in run
-    litellm.cache = Cache(**kwargs)
-                    ^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/litellm/caching/caching.py", line 645, in __init__
-    self.cache = RedisSemanticCache(
-                 ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/litellm/caching/redis_semantic_cache.py", line 168, in __init__
-    raise ValueError(
-ValueError: Missing required Redis configuration: REDIS_PASSWORD. Provide REDIS_PASSWORD or redis_url.
+PASS row 2: the stored answer is found under the same scope (setup check)
+PASS row 2: LiteLLM 1.115.1 default scope (documented: fix is opt-in) is reported
+PASS row 2: the report names user_api_key_end_user_id
+PASS row 3: the stored answer is found under the same scope (setup check)
+PASS row 3: LiteLLM 1.115.1 with semantic_cache_scope="end_user" is silent
+PASS row 4: the stored answer is found under the same scope (setup check)
+PASS row 4: LiteLLM 1.115.1 default scope, two different virtual keys is silent
+PASS row 5: the stored answer is found under the same tenant (setup check)
+PASS row 5: RedisVL app checking with the tenant filter is silent
+PASS row 6: the stored answer is found under the same tenant (setup check)
+PASS row 6: planted bug: RedisVL app checking without the tenant filter is reported
+PASS row 6: the report names tenant
+12/12 passed
