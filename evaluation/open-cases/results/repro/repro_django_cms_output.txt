@@ -1,0 +1,1 @@
+{'django_cms': '5.1.3', 'control_B_only_cold_cache': False, 'A_first': True, 'B_after_A': True, 'reproduces': True}

@@ -1,0 +1,1 @@
+{'sdist': 'wger-2.1.tar.gz', 'python_files': 453, 'files_containing': {'make_routine_api_date_sequence_display_cache_key': 0, 'routine-api-date-sequence-display': 0, 'date_sequence_display_mode': 0, 'def structure': 0, 'routine-api': 0}, 'scenario_code_present': False}
