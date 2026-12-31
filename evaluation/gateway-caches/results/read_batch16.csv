@@ -1,0 +1,8 @@
+owner,repo,language,cache_files,D,K,O,class,evidence,note
+zenml-io,zenml,Python,src/zenml_mcp/common.py,,,,no_model_cache,src/zenml_mcp/common.py,Per-user server-fact cache keyed by client cache key; not a model cache.
+zenVibeCoding,dsh-ai-gateway-provider,JavaScript,lib/util.js,,,,no_model_cache,lib/util.js,Fingerprint of a secret for cache keys of connection objects.
+ZeroXinvictus,relayone,TypeScript/JS,src/components/PlaygroundPanel.tsx,,,,no_model_cache,src/components/PlaygroundPanel.tsx,No answer cache found.
+ZhaoJun233,agentrouter-magpie-plugin,JavaScript,index.mjs,,,,no_model_cache,index.mjs,Usage-window cache keyed by account.
+ziuus,omnichat-harness,TypeScript/JS,packages/db/src/schema/index.ts; migrate.ts,"model, params, system prompt, caller","SHA-256 of provider id and prompt (schema comment), unique on (prompt_hash, provider_id)","model, params, system prompt, caller",X,schema/index.ts:136-153; migrate.ts:116-127,"Declares a response_cache table but nothing in the repo reads or writes it, so there is no behaviour to judge. Recorded X (borderline U-read by design)."
+zooway-dev,zooway,TypeScript/JS,control-fe/src/components/outbound/rewrite.js,,,,no_model_cache,control-fe/src/components/outbound/rewrite.js,Front-end rewrite rules that drop prompt_cache_key.
+zwldarren,llm-proxy,Python,src/llm_proxy/services.py,,,,no_model_cache,src/llm_proxy/services.py,Candidate-pool cache and prompt_cache_key handling; no answer cache.
