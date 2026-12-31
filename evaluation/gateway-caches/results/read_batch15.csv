@@ -1,0 +1,26 @@
+owner,repo,language,cache_files,D,K,O,class,evidence,note
+vercel,ai,TypeScript/JS,packages/harness-pi/src/pi-model-runtime.ts,,,,no_model_cache,packages/harness-pi/src/pi-model-runtime.ts,promptCacheKey is a provider option; no answer cache.
+vidaiUK,pi-provider,TypeScript/JS,src/models.ts,,,,no_model_cache,src/models.ts,Model list only.
+vite-hub,vitehub,TypeScript/JS,packages/agent/src/index.ts,,,,no_model_cache,packages/agent/src/index.ts,Cache of client handles and a key-value cache API; not a model-answer cache.
+vitorecomp,kong-api-client,TypeScript/JS,src/generated/plugins.ts,,,,no_model_cache,src/generated/plugins.ts,Generated types for Kong's proxy-cache plugin settings (headers and query params in the key); no logic here.
+vllm-project,aibrix,Python,python/aibrix_kvcache/aibrix_kvcache/envs.py,,,,no_model_cache,python/aibrix_kvcache/aibrix_kvcache/envs.py,"KV-cache block keys inside the engine, not stored answers."
+vllm-project,production-stack,Python,src/vllm_router/experimental/semantic_cache/semantic_cache.py; semantic_cache_integration.py,"model, messages, sampling params, tools, response format, caller",model filter plus embedding of all messages as 'role: content' text,"temperature, top_p, tools, response_format, max tokens, caller",U-read,"semantic_cache.py:60-75, 77-110; semantic_cache_integration.py:203-216","Experimental, opt-in; the request can set skip_cache. Two-caller scenario: A asks at temperature 0 with a JSON response_format and gets a JSON reply; B sends the same messages without it, or with tools, to the same model and is served A's reply."
+voidmind-io,voidllm,Go,internal/retention/cleaner.go,,,,no_model_cache,internal/retention/cleaner.go,Retention cleaner; no answer cache found.
+Voightxyz,gateway,TypeScript/Python,src/usage.ts,,,,no_model_cache,src/usage.ts,Usage accounting only.
+volter-ai,twin-packs-open,TypeScript/JS,anthropic/src/semantics/messages.ts,,,,no_model_cache,anthropic/src/semantics/messages.ts,Semantics packs for a proxy; no answer cache found.
+weave-os,router,Go,docs/CONFIGURATION.md; internal/inference/request.go,unknown,unknown,unknown,X,CONFIGURATION.md:1244; request.go:29,"Docs and settings mention a semantic cache (and a header that bypasses it), but no cache implementation was found in this repo's Go code, only an embedding purpose. Recorded X."
+webkubor,harnessweight,JavaScript,app/i18n.mjs,,,,no_model_cache,app/i18n.mjs,Strings only.
+Wei-Shaw,sub2api,TypeScript/Go,frontend/src/api/modelPlaza.ts,,,,no_model_cache,frontend/src/api/modelPlaza.ts,No answer cache found.
+WendellResearch-AI,benchwarmers,Python,serve.py,,,,no_model_cache,serve.py,prompt_cache_key set to false; no cache.
+xiaohai-78,dsh-request-params,JavaScript,client.js,,,,no_model_cache,client.js,Request-param recipes mentioning prompt_cache_key.
+xiaojianc916,magpie-poietica,JavaScript,poietica.agent.js,,,,no_model_cache,poietica.agent.js,No answer cache found.
+yabaninai,yabanin-core,Go,services/loggerd/consumer/settlement.go,,,,no_model_cache,services/loggerd/consumer/settlement.go,Logging and settlement; no answer cache.
+Yacine-ai-tech,RAGeval,Python,api.py,,,,no_model_cache,api.py,Cache of evaluator objects keyed by embedding model name.
+yangdw2024,dsh-net-hub,JavaScript,src/catalog/apps.js,,,,no_model_cache,src/catalog/apps.js,App catalogue.
+yangdw2024,LoomGate,Rust,crates/gateway-core/src/engine.rs,,,,no_model_cache,crates/gateway-core/src/engine.rs,Signature cache for thinking blocks; not an answer cache.
+yansigit,opencodex,TypeScript/JS,src/router.ts,,,,no_model_cache,src/router.ts,prompt_cache_key plumbing.
+yanstd888,9routerx,Go,internal/semanticcache/key.go; cache.go,"whole request, owning API key, session","owner, session, and the whole serialised request; stream lane kept separate; semantic tier also checks entry model",none seen,C,key.go:14-52; cache.go:95-165,"Comments say field-by-field keys had drifted from the struct before, so the whole request is hashed."
+yar-solodovnikov,llm-cacher,TypeScript/JS,src/adapters/shared.ts; src/utils/hash.ts,"model, params, tools, response format, system prompt, earlier turns","all params except user, safety_identifier, metadata, prompt_cache_key, store; semantic scope is the same params plus system prompt and earlier turns","attribution fields, by design",C,shared.ts:104-125,Tracking params are dropped on purpose so per-user ids do not split the cache; the comments say so.
+yym68686,uni-api,Rust,src/config/discovery.rs,,,,no_model_cache,src/config/discovery.rs,Model-discovery cache keyed by provider.
+zed-industries,zed,Rust,crates/editor/src/code_context_menus.rs,,,,no_model_cache,crates/editor/src/code_context_menus.rs,Markdown render cache.
+zemyao7,dsh-totonai,JavaScript,client/index.js,,,,no_model_cache,client/index.js,No answer cache found.
