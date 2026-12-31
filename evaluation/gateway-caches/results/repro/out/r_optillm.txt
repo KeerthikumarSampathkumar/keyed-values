@@ -1,0 +1,2 @@
+caller B (reverse transfer) served: REPLY: funds moved A to B
+exit 0

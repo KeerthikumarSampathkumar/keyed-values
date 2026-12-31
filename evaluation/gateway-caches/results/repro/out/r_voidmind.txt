@@ -1,0 +1,4 @@
+{"cache_key":"90cb91bdb4fd7dc3","level":"info","message":"Response cache hit — instant reply","service":"voidmind","timestamp":"2026-12-31T06:54:35.955Z"}
+B served: {"content":"REPLY-FOR-A","promptTokens":3,"completionTokens":2,"totalTokens":5,"cached":true,"latency":0}
+getCachedResponse declared params: 4
+exit 0

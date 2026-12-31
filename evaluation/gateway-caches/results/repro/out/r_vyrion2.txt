@@ -1,0 +1,2 @@
+provider calls: 1 | caller B got: {"content":"JSON-REPLY-FOR-A","provider":"openai","model":"gpt-4o"}
+exit 0

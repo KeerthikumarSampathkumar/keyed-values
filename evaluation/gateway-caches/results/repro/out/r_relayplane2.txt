@@ -1,0 +1,2 @@
+same key: true | caller B served: "{\"choices\":[{\"message\":{\"content\":\"{\\\"fruits\\\":[\\\"apple\\\",\\\"pear\\\",\\\"plum\\\"]}\"}}]}"
+exit 0

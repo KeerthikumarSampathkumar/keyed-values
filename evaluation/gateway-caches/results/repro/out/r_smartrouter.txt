@@ -1,0 +1,2 @@
+caller B (forceModel Z) served: {"modelUsed":"model-Y","output":"REPLY-FROM-MODEL-Y"}
+exit 0

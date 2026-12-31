@@ -1,0 +1,2 @@
+upstream calls: 1 | A: REPLY(model-X, temp 0) | B: REPLY(model-X, temp 0)
+exit 0

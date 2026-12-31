@@ -1,0 +1,2 @@
+{"hit":true,"response":"REPLY-FOR-CALLER-A (model X, prompt P1)","similarity":1.0000000000000002}
+exit 0

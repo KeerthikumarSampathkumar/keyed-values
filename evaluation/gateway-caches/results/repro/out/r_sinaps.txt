@@ -1,0 +1,2 @@
+caller B (dog image) served: {"reply":"A CAT"}
+exit 0

@@ -1,0 +1,2 @@
+rc:{"q":"summarize the refund policy","v":1} rc:{"q":"summarize the refund policy","v":1} true
+exit 0

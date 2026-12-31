@@ -1,0 +1,2 @@
+tenant B gets: REPLY-STORED-BY-TENANT-A
+exit 0

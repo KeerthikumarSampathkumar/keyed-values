@@ -1,0 +1,2 @@
+run 2 (judge M2) served: {'score': 55, 'judge': 'M1-cheap'}
+exit 0

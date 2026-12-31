@@ -1,0 +1,2 @@
+B served: {"content":{"content":"Tides are (cut at 20 tokens)","provider":"p","usage":{"promptTokens":1,"completionTokens":20}},"createdAt":1798700074549,"expiresAt":1798700374549,"hitCount":1}
+exit 0

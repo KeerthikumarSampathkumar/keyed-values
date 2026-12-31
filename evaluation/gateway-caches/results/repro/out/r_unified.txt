@@ -1,0 +1,3 @@
+keys equal: true
+caller B served: REPLY-FOR-MODULE-A
+exit 0
