@@ -1,0 +1,18 @@
+all read: Counter({'no_model_cache': 269, 'C': 61, 'U-read': 28, 'X': 11, 'N-off': 7, 'N-doc': 6})
+qualifying: 113 Counter({'C': 61, 'U-read': 28, 'X': 11, 'N-off': 7, 'N-doc': 6})
+by language, label = mech
+  TypeScript/JS 79 {'U-read': 20, 'C': 42, 'N-off': 4, 'X': 7, 'N-doc': 6}
+  Python 15 {'U-read': 4, 'C': 9, 'X': 2}
+  Go 10 {'C': 5, 'U-read': 3, 'X': 2}
+  Rust 7 {'N-off': 3, 'C': 4}
+  Java/Kotlin 2 {'C': 1, 'U-read': 1}
+by language, label = read
+  TypeScript/JS 73 {'C': 36, 'U-read': 19, 'N-off': 4, 'X': 8, 'N-doc': 6}
+  Python 17 {'U-read': 5, 'C': 10, 'X': 2}
+  Rust 13 {'U-read': 1, 'N-off': 3, 'C': 9}
+  Go 9 {'C': 5, 'U-read': 3, 'X': 1}
+  Java 1 {'C': 1}
+by source:
+  list read 167 qualifying 45 {'U-read': 10, 'C': 28, 'N-off': 3, 'X': 4}
+  npm-only read 215 qualifying 68 {'C': 33, 'U-read': 18, 'N-off': 4, 'X': 7, 'N-doc': 6}
+without possibly-seen: 111 {'U-read': 28, 'C': 60, 'N-off': 6, 'X': 11, 'N-doc': 6}
