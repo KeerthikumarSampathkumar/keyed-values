@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+No code changes.
+
+### Added
+- `evaluation/gateway-caches/`: a pre-registered reading study of whether open-source AI gateways and LLM cache libraries leave something out of their cache key (Zenodo 10.5281/zenodo.25827673; all versions 10.5281/zenodo.25827672). 382 projects read, 113 with a model-request cache, 28 with an omitted input and no mitigation found, 18 of them reproduced locally on made-up data; 7 of 8 written expectations met. Ten projects are anonymised in the archive until 2027-03-31 because private notices were sent on 2026-12-31. The batch records in this folder predate that decision and still name them.
+
 ## 0.10.1 - 2026-12-30
 
 No code changes. One evaluation of the semantic-cache mode and two studies archived since 0.10.0 (see CITATION.cff).

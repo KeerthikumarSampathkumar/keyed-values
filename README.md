@@ -435,5 +435,9 @@ Open-cases check (a pre-registered study of which of the 98 npm and PyPI advisor
 Sampathkumar, K. (2026). *Of 171 published cache-scope advisories, which are still open on the latest release? A pre-registered check*
 (Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25783563
 
+Gateway and cache-library study (a pre-registered reading study: whether open-source AI gateways and LLM cache libraries leave something out of the key of their response or semantic cache; 838 candidates from three lists and npm searches, 382 read by hand, 113 with a model-request cache; 61 have a key that looked complete, 13 omit something but document it or turn it off by default, 28 omit an input the answer depends on with no mitigation found, 11 undecided; for 18 of the 28 the project's own cache code, run on made-up data, returned one caller's answer to another; 7 of 8 written expectations met, 1 missed and reported; ten projects whose omitted input includes the caller, tenant, user or session are shown anonymously until private notices have run 90 days, seven having been reported on 2026-12-31; one researcher plus one AI selected, read and scored them, shallow reading budget, no independent re-score, not a rate for all projects):
+Sampathkumar, K. (2026). *Do open-source AI gateways and LLM cache libraries leave something out of their cache key? A pre-registered reading study of 382 projects*
+(Version 1.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25827673 (all versions: https://doi.org/10.5281/zenodo.25827672)
+
 Related work by the same author: Reasoned Absence, https://doi.org/10.5281/zenodo.25051098;
 Reasoned Freshness, https://github.com/KeerthikumarSampathkumar/reasoned-freshness

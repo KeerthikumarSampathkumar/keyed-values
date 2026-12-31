@@ -146,3 +146,14 @@ references:
     publisher:
       name: Zenodo
     notes: "Pre-registered status check of 98 npm and PyPI advisories on the latest release: 99 of 102 pairs fixed; 3 inside a vulnerable range (2 advisory-database range errors, 1 fix not yet released, reproduced locally); every case already public; 5 of 9 written expectations met. One author with Claude wrote the plan and scripts, ran them and judged; no second rater; the other 73 advisories are not covered."
+  - type: data
+    title: "Do open-source AI gateways and LLM cache libraries leave something out of their cache key? A pre-registered reading study of 382 projects"
+    authors:
+      - given-names: Keerthikumar
+        family-names: Sampathkumar
+        orcid: "https://orcid.org/0009-0005-5615-015X"
+    year: 2026
+    doi: 10.5281/zenodo.25827673
+    publisher:
+      name: Zenodo
+    notes: "Pre-registered reading study: 382 gateway and cache-library projects read, 113 with a model-request cache, 28 with an omitted input and no mitigation found (18 reproduced locally on made-up data), 11 undecided; 7 of 8 written expectations met. Ten projects shown anonymously until 90 days after private notices (2027-03-31). One author with Claude selected, read and scored; shallow reading budget; no independent re-score. All versions: 10.5281/zenodo.25827672."
