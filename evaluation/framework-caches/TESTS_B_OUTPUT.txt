@@ -1,0 +1,7 @@
+PASS filter keeps cache+framework names
+PASS filter drops names with no framework
+PASS order drops stale and unreleased
+PASS order newest first, ties by name
+PASS order respects take
+PASS queries fixed at 5 + 5
+ALL PASSED
