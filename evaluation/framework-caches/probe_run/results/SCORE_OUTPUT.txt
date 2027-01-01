@@ -6,8 +6,8 @@
   E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  4 of 12 pairs undocumented
   E5 (>=1 ignores handler-set Vary)                                  HIT   6 packages
   E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
-  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 4, 'pypi': 2, 'crates': 1}
-  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'crates': 1, 'npm': 4, 'pypi': 2}
+  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:P05', 'pypi:P14']; separated on: []
 
 == Stage B
   E1 (>=15 qualifying)                                               MISS  13 qualifying
@@ -16,7 +16,7 @@
   E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  4 of 21 pairs undocumented
   E5 (>=1 ignores handler-set Vary)                                  HIT   10 packages
   E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
-  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 5, 'pypi': 5, 'crates': 2}
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'crates': 2, 'npm': 5, 'pypi': 5}
   E8                                                                 n/a   not scorable
 
 == Pooled A+B
@@ -26,8 +26,8 @@
   E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  8 of 33 pairs undocumented
   E5 (>=1 ignores handler-set Vary)                                  HIT   16 packages
   E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
-  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 9, 'pypi': 7, 'crates': 3}
-  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'crates': 3, 'npm': 9, 'pypi': 7}
+  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:P05', 'pypi:P14']; separated on: []
 
 Per-input outcome counts (pooled, 20 packages): shared / separate / not cached / error
   query                  5  14   1   0

@@ -1,7 +1,0 @@
-{
-  "dependencies": {
-    "@sunxjs/core": "^0.0.6",
-    "@sunxjs/http": "^0.0.6",
-    "@sunxjs/http-cache": "0.0.6"
-  }
-}

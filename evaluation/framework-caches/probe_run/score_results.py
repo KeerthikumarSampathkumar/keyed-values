@@ -1,35 +1,36 @@
 #!/usr/bin/env python3
-"""Scoring driver (declared in PLAN_ADDENDUM4.md). Reads probe outcomes, applies the documentation reading judgements
-(fixed in DOC_READING below, each with the text it rests on), scores E1-E8 for Stage A, Stage B and pooled."""
+"""Scoring driver (declared in PLAN_ADDENDUM4.md). Reads probe outcomes, applies the documentation judgements
+(DOC_READING below: default key stated?, inputs covered explicitly; the reasons per package are in the private bundle until v1.1),
+scores E1-E8 for Stage A, Stage B and pooled. Package names are replaced by IDs in the public copy."""
 import csv, collections, json, os
 BASE=os.environ.get('FC_RESULTS','results')
 O=BASE+'/probes/outcomes.csv'
-stageA={'npm:apicache','npm:route-cache','npm:express-response-cache-middleware','npm:F01','npm:F02','pypi:fastapi-cache2','pypi:Flask-Caching','crates:salvo-cache'}
-stageA={'pypi:fastapi-cache2','pypi:Flask-Caching','npm:F02','npm:apicache','npm:F01','npm:route-cache','crates:salvo-cache'}
+stageA=None   # Stage A membership is released with the names in v1.1 (file stage_membership.csv, one 'eco:ID' per line); without it only the pooled cut is scored
+if os.path.exists(BASE+'/stage_membership.csv'): stageA=set(l.strip() for l in open(BASE+'/stage_membership.csv') if l.strip())
 HEADER_INPUTS={'cookie','x_tenant','accept','accept_language','accept_encoding','host','x_forwarded_proto'}
 IDENT={'authorization','cookie','x_tenant'}
 # (default key stated in docs?, inputs covered explicitly, reading note)
 DOC_READING={
- 'npm:apicache':(False,IDENT,'Custom Cache Keys section: appendKey example for per-session keys'),
- 'npm:route-cache':(True,set(),'README: req.originalUrl is the default key; example separating authenticated and unauthenticated'),
- 'npm:express-response-cache-middleware':(True,set(),'README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example'),
- 'npm:F01':(False,set(),'README has dependsOn (invalidation) only; no statement of the key'),
- 'npm:F02':(False,set(),'README has no statement of the key or per-user handling'),
- 'npm:cacheable-response':(True,set(),'README: key option default is req.url'),
- 'npm:http-cache-middleware':(True,IDENT,'README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey'),
- 'npm:F03':(False,set(),'README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning'),
- 'npm:@sunxjs/http-cache':(False,HEADER_INPUTS,'README quick-start documents the vary option for request headers'),
- 'pypi:Flask-Caching':(True,set(),'docs: cached uses request.path by default for the key; query_string=True option'),
- 'pypi:fastapi-cache2':(True,set(),'README: default key from function module, name and argument reprs; custom key_builder example'),
- 'pypi:fastapi-cachex':(True,IDENT,'README: default key carries no user identity; credentials handling documented'),
- 'pypi:fastapi-intelligent-cache':(True,IDENT,'README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers'),
- 'pypi:F04':(False,set(),'README shows key_builder examples on function arguments; default key not stated'),
- 'pypi:fastapi-caching-route':(True,set(),'README: default key is route path, declared query params and selected headers'),
- 'pypi:bottle-file-cache':(True,set(),'README: key is the request path; optional extra parameters'),
- 'pypi:django-smart-cache-313':(True,set(),'README: keys from request URL; anonymous bypass'),
- 'crates:axum-response-cache':(True,set(),'crate docs: keyed on HTTP method and path'),
- 'crates:salvo-cache':(True,set(),'crate docs: RequestIssuer keys on request URI and method'),
- 'crates:http-cache-tower-server':(True,IDENT,'README: key strategies; states Authorization headers and session cookies are not checked'),
+ 'crates:P04':(True,IDENT,''),
+ 'crates:P13':(True,set(),''),
+ 'crates:P15':(True,set(),''),
+ 'npm:F01':(False,set(),''),
+ 'npm:F02':(False,set(),''),
+ 'npm:F03':(False,set(),''),
+ 'npm:P03':(True,set(),''),
+ 'npm:P05':(False,IDENT,''),
+ 'npm:P08':(False,HEADER_INPUTS,''),
+ 'npm:P10':(True,set(),''),
+ 'npm:P11':(True,set(),''),
+ 'npm:P12':(True,IDENT,''),
+ 'pypi:F04':(False,set(),''),
+ 'pypi:P01':(True,set(),''),
+ 'pypi:P02':(True,IDENT,''),
+ 'pypi:P06':(True,set(),''),
+ 'pypi:P07':(True,set(),''),
+ 'pypi:P09':(True,set(),''),
+ 'pypi:P14':(True,set(),''),
+ 'pypi:P16':(True,IDENT,''),
 }
 rows=list(csv.DictReader(open(O))); pk=collections.OrderedDict()
 for r in rows: pk.setdefault(r['package'],{})[r['probe']]=r
@@ -42,7 +43,7 @@ for p,d in pk.items():
         if d[x]['outcome']=='shared':
             status='documented' if (a or x in expl) else 'undocumented'
             doc.append({'package':p,'probe':x,'doc_status':status,'basis':('default key stated' if a else ('input covered explicitly' if x in expl else 'neither')),'note':note})
-with open(BASE+'/doc_judgement.csv','w',newline='') as f:
+with open(BASE+'/doc_judgement_rerun.csv','w',newline='') as f:
     w=csv.DictWriter(f,fieldnames=list(doc[0].keys())); w.writeheader(); w.writerows(doc)
 def score(pkgs,label):
     P={p:pk[p] for p in pk if p in pkgs}
@@ -59,14 +60,16 @@ def score(pkgs,label):
     e['E6 (>=1 serves gzip to identity caller)']=(len(g)>=1,f"{len(g)} packages")
     ecos=collections.Counter(eco(p) for p in P if any(P[p][x]['outcome']=='shared' for x in probes))
     e['E7 (>=1 shared outcome in each of 3 ecosystems)']=(all(ecos.get(k,0)>=1 for k in ('npm','pypi','crates')),str(dict(ecos)))
-    pred=[p for p in ('npm:apicache','pypi:Flask-Caching') if p in P]
+    pred=[p for p in ('npm:P05','pypi:P14') if p in P]
     if pred:
         miss=[p for p in pred if any(P[p][x]['outcome']!='shared' for x in ('authorization','cookie'))]
         e['E8 (a predicted package does not share Authorization/Cookie)']=(len(miss)>=1,f"tested {pred}; separated on: {miss}")
     else: e['E8']=(None,'not scorable')
     return e
 res={}
-for label,pkgs in (('Stage A',stageA),('Stage B',set(pk)-stageA),('Pooled A+B',set(pk))):
+cuts=[('Pooled A+B',set(pk))]
+if stageA: cuts=[('Stage A',stageA),('Stage B',set(pk)-stageA)]+cuts
+for label,pkgs in cuts:
     res[label]=score(pkgs,label)
     print("\n==",label)
     for k,(ok,info) in res[label].items(): print(f"  {k:66} {'HIT ' if ok else ('MISS' if ok is False else 'n/a ')}  {info}")

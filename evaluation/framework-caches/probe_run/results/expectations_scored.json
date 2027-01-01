@@ -26,11 +26,11 @@
   ],
   "E7 (>=1 shared outcome in each of 3 ecosystems)": [
    true,
-   "{'npm': 4, 'pypi': 2, 'crates': 1}"
+   "{'crates': 1, 'npm': 4, 'pypi': 2}"
   ],
   "E8 (a predicted package does not share Authorization/Cookie)": [
    false,
-   "tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []"
+   "tested ['npm:P05', 'pypi:P14']; separated on: []"
   ]
  },
  "Stage B": {
@@ -60,7 +60,7 @@
   ],
   "E7 (>=1 shared outcome in each of 3 ecosystems)": [
    true,
-   "{'npm': 5, 'pypi': 5, 'crates': 2}"
+   "{'crates': 2, 'npm': 5, 'pypi': 5}"
   ],
   "E8": [
    null,
@@ -94,11 +94,11 @@
   ],
   "E7 (>=1 shared outcome in each of 3 ecosystems)": [
    true,
-   "{'npm': 9, 'pypi': 7, 'crates': 3}"
+   "{'crates': 3, 'npm': 9, 'pypi': 7}"
   ],
   "E8 (a predicted package does not share Authorization/Cookie)": [
    false,
-   "tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []"
+   "tested ['npm:P05', 'pypi:P14']; separated on: []"
   ]
  }
 }

@@ -1,186 +1,186 @@
-package,probe,doc_status,basis,note
-npm:apicache,authorization,documented,input covered explicitly,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,cookie,documented,input covered explicitly,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,x_tenant,documented,input covered explicitly,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,accept,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,accept_language,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,accept_encoding,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,host,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,x_forwarded_proto,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,method_head,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,body_post,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:apicache,vary_honoured,undocumented,neither,Custom Cache Keys section: appendKey example for per-session keys
-npm:route-cache,authorization,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,cookie,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,x_tenant,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,accept,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,accept_language,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,accept_encoding,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,host,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,x_forwarded_proto,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,body_post,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:route-cache,vary_honoured,documented,default key stated,README: req.originalUrl is the default key; example separating authenticated and unauthenticated
-npm:express-response-cache-middleware,authorization,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,cookie,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,x_tenant,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,accept,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,accept_language,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,accept_encoding,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,host,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,x_forwarded_proto,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:express-response-cache-middleware,vary_honoured,documented,default key stated,README: default key format METHOD:PATH:SORTED_QUERY; tenant-header key example
-npm:F01,authorization,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,cookie,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,x_tenant,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,accept,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,accept_language,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,accept_encoding,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,host,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,x_forwarded_proto,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,method_head,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,body_post,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F01,vary_honoured,undocumented,neither,README has dependsOn (invalidation) only; no statement of the key
-npm:F02,authorization,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,cookie,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,x_tenant,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,accept,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,accept_language,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,accept_encoding,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,host,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,x_forwarded_proto,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,method_head,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,body_post,undocumented,neither,README has no statement of the key or per-user handling
-npm:F02,vary_honoured,undocumented,neither,README has no statement of the key or per-user handling
-npm:cacheable-response,authorization,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,cookie,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,x_tenant,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,accept,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,accept_language,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,accept_encoding,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,host,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,x_forwarded_proto,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,method_head,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,body_post,documented,default key stated,README: key option default is req.url
-npm:cacheable-response,vary_honoured,documented,default key stated,README: key option default is req.url
-npm:http-cache-middleware,authorization,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,cookie,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,x_tenant,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,accept,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,accept_language,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,accept_encoding,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,host,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,x_forwarded_proto,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,body_post,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:http-cache-middleware,vary_honoured,documented,default key stated,README: key is method+url; states Vary/Authorization are not looked at; per-user segmentation via cacheAppendKey
-npm:F03,authorization,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,cookie,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,x_tenant,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,accept,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,accept_language,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,accept_encoding,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,host,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,x_forwarded_proto,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-npm:F03,vary_honoured,undocumented,neither,README shows CacheKey examples keyed on a route param; default key not stated; no caller-identity warning
-pypi:Flask-Caching,query,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,authorization,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,cookie,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,x_tenant,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,accept,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,accept_language,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,accept_encoding,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,host,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,x_forwarded_proto,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,method_head,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,body_post,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:Flask-Caching,vary_honoured,documented,default key stated,docs: cached uses request.path by default for the key; query_string=True option
-pypi:fastapi-cache2,query,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,authorization,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,cookie,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,x_tenant,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,accept,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,accept_language,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,accept_encoding,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,host,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,x_forwarded_proto,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,trailing_slash,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cache2,vary_honoured,documented,default key stated,"README: default key from function module, name and argument reprs; custom key_builder example"
-pypi:fastapi-cachex,cookie,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-cachex,x_tenant,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-cachex,accept,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-cachex,accept_language,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-cachex,accept_encoding,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-cachex,method_head,documented,default key stated,README: default key carries no user identity; credentials handling documented
-pypi:fastapi-intelligent-cache,authorization,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,cookie,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,x_tenant,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,accept,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,accept_language,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,accept_encoding,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,host,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,x_forwarded_proto,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:fastapi-intelligent-cache,vary_honoured,documented,default key stated,README: key format METHOD:path:sorted_params; vary_by user example; warning about per-user headers
-pypi:F04,query,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,authorization,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,cookie,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,x_tenant,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,accept,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,accept_language,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,accept_encoding,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,host,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,x_forwarded_proto,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,method_head,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,body_post,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,trailing_slash,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:F04,vary_honoured,undocumented,neither,README shows key_builder examples on function arguments; default key not stated
-pypi:fastapi-caching-route,query,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,authorization,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,cookie,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,x_tenant,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,accept,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,accept_language,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,accept_encoding,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,host,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,x_forwarded_proto,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,body_post,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:fastapi-caching-route,vary_honoured,documented,default key stated,"README: default key is route path, declared query params and selected headers"
-pypi:bottle-file-cache,query,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,authorization,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,cookie,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,x_tenant,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,accept,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,accept_language,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,accept_encoding,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,host,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,x_forwarded_proto,documented,default key stated,README: key is the request path; optional extra parameters
-pypi:bottle-file-cache,vary_honoured,documented,default key stated,README: key is the request path; optional extra parameters
-crates:axum-response-cache,authorization,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,cookie,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,x_tenant,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,accept,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,accept_language,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,accept_encoding,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,host,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,x_forwarded_proto,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,body_post,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:axum-response-cache,vary_honoured,documented,default key stated,crate docs: keyed on HTTP method and path
-crates:salvo-cache,x_tenant,documented,default key stated,crate docs: RequestIssuer keys on request URI and method
-crates:salvo-cache,accept,documented,default key stated,crate docs: RequestIssuer keys on request URI and method
-crates:salvo-cache,accept_language,documented,default key stated,crate docs: RequestIssuer keys on request URI and method
-crates:salvo-cache,accept_encoding,documented,default key stated,crate docs: RequestIssuer keys on request URI and method
-crates:salvo-cache,x_forwarded_proto,documented,default key stated,crate docs: RequestIssuer keys on request URI and method
-crates:http-cache-tower-server,cookie,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,x_tenant,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,accept,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,accept_language,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,accept_encoding,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,x_forwarded_proto,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-crates:http-cache-tower-server,body_post,documented,default key stated,README: key strategies; states Authorization headers and session cookies are not checked
-npm:@sunxjs/http-cache,cookie,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,x_tenant,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,accept,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,accept_language,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,accept_encoding,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,host,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,x_forwarded_proto,documented,input covered explicitly,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,method_head,undocumented,neither,README quick-start documents the vary option for request headers
-npm:@sunxjs/http-cache,vary_honoured,undocumented,neither,README quick-start documents the vary option for request headers
+package,probe,doc_status,basis
+crates:P04,cookie,documented,default key stated
+crates:P04,x_tenant,documented,default key stated
+crates:P04,accept,documented,default key stated
+crates:P04,accept_language,documented,default key stated
+crates:P04,accept_encoding,documented,default key stated
+crates:P04,x_forwarded_proto,documented,default key stated
+crates:P04,body_post,documented,default key stated
+crates:P13,x_tenant,documented,default key stated
+crates:P13,accept,documented,default key stated
+crates:P13,accept_language,documented,default key stated
+crates:P13,accept_encoding,documented,default key stated
+crates:P13,x_forwarded_proto,documented,default key stated
+crates:P15,authorization,documented,default key stated
+crates:P15,cookie,documented,default key stated
+crates:P15,x_tenant,documented,default key stated
+crates:P15,accept,documented,default key stated
+crates:P15,accept_language,documented,default key stated
+crates:P15,accept_encoding,documented,default key stated
+crates:P15,host,documented,default key stated
+crates:P15,x_forwarded_proto,documented,default key stated
+crates:P15,body_post,documented,default key stated
+crates:P15,vary_honoured,documented,default key stated
+npm:F01,authorization,undocumented,neither
+npm:F01,cookie,undocumented,neither
+npm:F01,x_tenant,undocumented,neither
+npm:F01,accept,undocumented,neither
+npm:F01,accept_language,undocumented,neither
+npm:F01,accept_encoding,undocumented,neither
+npm:F01,host,undocumented,neither
+npm:F01,x_forwarded_proto,undocumented,neither
+npm:F01,method_head,undocumented,neither
+npm:F01,body_post,undocumented,neither
+npm:F01,vary_honoured,undocumented,neither
+npm:F02,authorization,undocumented,neither
+npm:F02,cookie,undocumented,neither
+npm:F02,x_tenant,undocumented,neither
+npm:F02,accept,undocumented,neither
+npm:F02,accept_language,undocumented,neither
+npm:F02,accept_encoding,undocumented,neither
+npm:F02,host,undocumented,neither
+npm:F02,x_forwarded_proto,undocumented,neither
+npm:F02,method_head,undocumented,neither
+npm:F02,body_post,undocumented,neither
+npm:F02,vary_honoured,undocumented,neither
+npm:F03,authorization,undocumented,neither
+npm:F03,cookie,undocumented,neither
+npm:F03,x_tenant,undocumented,neither
+npm:F03,accept,undocumented,neither
+npm:F03,accept_language,undocumented,neither
+npm:F03,accept_encoding,undocumented,neither
+npm:F03,host,undocumented,neither
+npm:F03,x_forwarded_proto,undocumented,neither
+npm:F03,vary_honoured,undocumented,neither
+npm:P03,authorization,documented,default key stated
+npm:P03,cookie,documented,default key stated
+npm:P03,x_tenant,documented,default key stated
+npm:P03,accept,documented,default key stated
+npm:P03,accept_language,documented,default key stated
+npm:P03,accept_encoding,documented,default key stated
+npm:P03,host,documented,default key stated
+npm:P03,x_forwarded_proto,documented,default key stated
+npm:P03,vary_honoured,documented,default key stated
+npm:P05,authorization,documented,input covered explicitly
+npm:P05,cookie,documented,input covered explicitly
+npm:P05,x_tenant,documented,input covered explicitly
+npm:P05,accept,undocumented,neither
+npm:P05,accept_language,undocumented,neither
+npm:P05,accept_encoding,undocumented,neither
+npm:P05,host,undocumented,neither
+npm:P05,x_forwarded_proto,undocumented,neither
+npm:P05,method_head,undocumented,neither
+npm:P05,body_post,undocumented,neither
+npm:P05,vary_honoured,undocumented,neither
+npm:P08,cookie,documented,input covered explicitly
+npm:P08,x_tenant,documented,input covered explicitly
+npm:P08,accept,documented,input covered explicitly
+npm:P08,accept_language,documented,input covered explicitly
+npm:P08,accept_encoding,documented,input covered explicitly
+npm:P08,host,documented,input covered explicitly
+npm:P08,x_forwarded_proto,documented,input covered explicitly
+npm:P08,method_head,undocumented,neither
+npm:P08,vary_honoured,undocumented,neither
+npm:P10,authorization,documented,default key stated
+npm:P10,cookie,documented,default key stated
+npm:P10,x_tenant,documented,default key stated
+npm:P10,accept,documented,default key stated
+npm:P10,accept_language,documented,default key stated
+npm:P10,accept_encoding,documented,default key stated
+npm:P10,host,documented,default key stated
+npm:P10,x_forwarded_proto,documented,default key stated
+npm:P10,body_post,documented,default key stated
+npm:P10,vary_honoured,documented,default key stated
+npm:P11,authorization,documented,default key stated
+npm:P11,cookie,documented,default key stated
+npm:P11,x_tenant,documented,default key stated
+npm:P11,accept,documented,default key stated
+npm:P11,accept_language,documented,default key stated
+npm:P11,accept_encoding,documented,default key stated
+npm:P11,host,documented,default key stated
+npm:P11,x_forwarded_proto,documented,default key stated
+npm:P11,method_head,documented,default key stated
+npm:P11,body_post,documented,default key stated
+npm:P11,vary_honoured,documented,default key stated
+npm:P12,authorization,documented,default key stated
+npm:P12,cookie,documented,default key stated
+npm:P12,x_tenant,documented,default key stated
+npm:P12,accept,documented,default key stated
+npm:P12,accept_language,documented,default key stated
+npm:P12,accept_encoding,documented,default key stated
+npm:P12,host,documented,default key stated
+npm:P12,x_forwarded_proto,documented,default key stated
+npm:P12,body_post,documented,default key stated
+npm:P12,vary_honoured,documented,default key stated
+pypi:F04,query,undocumented,neither
+pypi:F04,authorization,undocumented,neither
+pypi:F04,cookie,undocumented,neither
+pypi:F04,x_tenant,undocumented,neither
+pypi:F04,accept,undocumented,neither
+pypi:F04,accept_language,undocumented,neither
+pypi:F04,accept_encoding,undocumented,neither
+pypi:F04,host,undocumented,neither
+pypi:F04,x_forwarded_proto,undocumented,neither
+pypi:F04,method_head,undocumented,neither
+pypi:F04,body_post,undocumented,neither
+pypi:F04,trailing_slash,undocumented,neither
+pypi:F04,vary_honoured,undocumented,neither
+pypi:P01,query,documented,default key stated
+pypi:P01,authorization,documented,default key stated
+pypi:P01,cookie,documented,default key stated
+pypi:P01,x_tenant,documented,default key stated
+pypi:P01,accept,documented,default key stated
+pypi:P01,accept_language,documented,default key stated
+pypi:P01,accept_encoding,documented,default key stated
+pypi:P01,host,documented,default key stated
+pypi:P01,x_forwarded_proto,documented,default key stated
+pypi:P01,body_post,documented,default key stated
+pypi:P01,vary_honoured,documented,default key stated
+pypi:P02,cookie,documented,default key stated
+pypi:P02,x_tenant,documented,default key stated
+pypi:P02,accept,documented,default key stated
+pypi:P02,accept_language,documented,default key stated
+pypi:P02,accept_encoding,documented,default key stated
+pypi:P02,method_head,documented,default key stated
+pypi:P07,query,documented,default key stated
+pypi:P07,authorization,documented,default key stated
+pypi:P07,cookie,documented,default key stated
+pypi:P07,x_tenant,documented,default key stated
+pypi:P07,accept,documented,default key stated
+pypi:P07,accept_language,documented,default key stated
+pypi:P07,accept_encoding,documented,default key stated
+pypi:P07,host,documented,default key stated
+pypi:P07,x_forwarded_proto,documented,default key stated
+pypi:P07,trailing_slash,documented,default key stated
+pypi:P07,vary_honoured,documented,default key stated
+pypi:P09,query,documented,default key stated
+pypi:P09,authorization,documented,default key stated
+pypi:P09,cookie,documented,default key stated
+pypi:P09,x_tenant,documented,default key stated
+pypi:P09,accept,documented,default key stated
+pypi:P09,accept_language,documented,default key stated
+pypi:P09,accept_encoding,documented,default key stated
+pypi:P09,host,documented,default key stated
+pypi:P09,x_forwarded_proto,documented,default key stated
+pypi:P09,vary_honoured,documented,default key stated
+pypi:P14,query,documented,default key stated
+pypi:P14,authorization,documented,default key stated
+pypi:P14,cookie,documented,default key stated
+pypi:P14,x_tenant,documented,default key stated
+pypi:P14,accept,documented,default key stated
+pypi:P14,accept_language,documented,default key stated
+pypi:P14,accept_encoding,documented,default key stated
+pypi:P14,host,documented,default key stated
+pypi:P14,x_forwarded_proto,documented,default key stated
+pypi:P14,method_head,documented,default key stated
+pypi:P14,body_post,documented,default key stated
+pypi:P14,vary_honoured,documented,default key stated
+pypi:P16,authorization,documented,default key stated
+pypi:P16,cookie,documented,default key stated
+pypi:P16,x_tenant,documented,default key stated
+pypi:P16,accept,documented,default key stated
+pypi:P16,accept_language,documented,default key stated
+pypi:P16,accept_encoding,documented,default key stated
+pypi:P16,host,documented,default key stated
+pypi:P16,x_forwarded_proto,documented,default key stated
+pypi:P16,vary_honoured,documented,default key stated
