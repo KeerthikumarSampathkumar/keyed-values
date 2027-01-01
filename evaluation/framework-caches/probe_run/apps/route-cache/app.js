@@ -1,0 +1,10 @@
+const express = require('express');
+const { echo } = require('../echo');
+const routeCache = require('route-cache');
+const app = express();
+app.use(express.text({ type: '*/*' }));
+const mw = () => routeCache.cacheSeconds(60);
+app.get('/p/:id', mw(), echo);
+app.post('/p/:id', mw(), echo);
+app.get('/v/:id', mw(), echo);
+app.listen(+process.env.PORT, '127.0.0.1');

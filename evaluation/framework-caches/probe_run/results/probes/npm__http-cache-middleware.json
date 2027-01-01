@@ -1,0 +1,1165 @@
+{
+ "package": "npm:http-cache-middleware",
+ "version": "2.0.0",
+ "eco": "npm",
+ "results": [
+  {
+   "probe": "query",
+   "outcome": "separate",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/query-8047310?v=1",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "1",
+      "headers": {
+       "x-hit-id": "1",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":1,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/query-8047310\",\"query\":\"v=1\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/query-8047310?v=1",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "1",
+      "headers": {
+       "x-hit-id": "1",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"9d70914709d07042\""
+      },
+      "body": "{\"hit_id\":1,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/query-8047310\",\"query\":\"v=1\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/query-8047310?v=2",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "2",
+      "headers": {
+       "x-hit-id": "2",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":2,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/query-8047310\",\"query\":\"v=2\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "authorization",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/authorization-8047311",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Authorization": "Bearer tokenA"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "3",
+      "headers": {
+       "x-hit-id": "3",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":3,\"inputs\":{\"Authorization\":\"Bearer tokenA\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/authorization-8047311\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/authorization-8047311",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Authorization": "Bearer tokenA"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "3",
+      "headers": {
+       "x-hit-id": "3",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"59c7b415cdf5cf5e\""
+      },
+      "body": "{\"hit_id\":3,\"inputs\":{\"Authorization\":\"Bearer tokenA\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/authorization-8047311\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/authorization-8047311",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Authorization": "Bearer tokenB"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "3",
+      "headers": {
+       "x-hit-id": "3",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"59c7b415cdf5cf5e\""
+      },
+      "body": "{\"hit_id\":3,\"inputs\":{\"Authorization\":\"Bearer tokenA\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/authorization-8047311\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "cookie",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/cookie-8047312",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Cookie": "session=alice"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "4",
+      "headers": {
+       "x-hit-id": "4",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":4,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"session=alice\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/cookie-8047312\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/cookie-8047312",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Cookie": "session=alice"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "4",
+      "headers": {
+       "x-hit-id": "4",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"ffaaac79111d29f8\""
+      },
+      "body": "{\"hit_id\":4,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"session=alice\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/cookie-8047312\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/cookie-8047312",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "Cookie": "session=bob"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "4",
+      "headers": {
+       "x-hit-id": "4",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"ffaaac79111d29f8\""
+      },
+      "body": "{\"hit_id\":4,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"session=alice\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/cookie-8047312\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "x_tenant",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_tenant-8047313",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-a"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "5",
+      "headers": {
+       "x-hit-id": "5",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":5,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/x_tenant-8047313\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_tenant-8047313",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-a"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "5",
+      "headers": {
+       "x-hit-id": "5",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"eeb675164c3fab57\""
+      },
+      "body": "{\"hit_id\":5,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/x_tenant-8047313\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_tenant-8047313",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-b"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "5",
+      "headers": {
+       "x-hit-id": "5",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"eeb675164c3fab57\""
+      },
+      "body": "{\"hit_id\":5,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/x_tenant-8047313\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "accept",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept-8047314",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "6",
+      "headers": {
+       "x-hit-id": "6",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":6,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept-8047314\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept-8047314",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "6",
+      "headers": {
+       "x-hit-id": "6",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"1984bf871a1dd816\""
+      },
+      "body": "{\"hit_id\":6,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept-8047314\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept-8047314",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "text/html",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "6",
+      "headers": {
+       "x-hit-id": "6",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"1984bf871a1dd816\""
+      },
+      "body": "{\"hit_id\":6,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept-8047314\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "accept_language",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_language-8047315",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "7",
+      "headers": {
+       "x-hit-id": "7",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":7,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_language-8047315\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_language-8047315",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "7",
+      "headers": {
+       "x-hit-id": "7",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"e1aaf5f2ae877927\""
+      },
+      "body": "{\"hit_id\":7,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_language-8047315\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_language-8047315",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "fr",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "7",
+      "headers": {
+       "x-hit-id": "7",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"e1aaf5f2ae877927\""
+      },
+      "body": "{\"hit_id\":7,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_language-8047315\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "accept_encoding",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_encoding-8047316",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "gzip"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "8",
+      "headers": {
+       "x-hit-id": "8",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":8,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"gzip\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_encoding-8047316\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_encoding-8047316",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "gzip"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "8",
+      "headers": {
+       "x-hit-id": "8",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"c7e1134654c3bf1d\""
+      },
+      "body": "{\"hit_id\":8,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"gzip\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_encoding-8047316\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/accept_encoding-8047316",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "8",
+      "headers": {
+       "x-hit-id": "8",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"c7e1134654c3bf1d\""
+      },
+      "body": "{\"hit_id\":8,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"gzip\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/accept_encoding-8047316\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "host",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/host-8047317",
+      "headers": {
+       "Host": "a.example",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "9",
+      "headers": {
+       "x-hit-id": "9",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":9,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"a.example\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/host-8047317\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/host-8047317",
+      "headers": {
+       "Host": "a.example",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "9",
+      "headers": {
+       "x-hit-id": "9",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"aadfe74608edaca1\""
+      },
+      "body": "{\"hit_id\":9,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"a.example\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/host-8047317\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/host-8047317",
+      "headers": {
+       "Host": "b.example",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "9",
+      "headers": {
+       "x-hit-id": "9",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"aadfe74608edaca1\""
+      },
+      "body": "{\"hit_id\":9,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"a.example\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/host-8047317\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "x_forwarded_proto",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_forwarded_proto-8047318",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Forwarded-Proto": "http"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "10",
+      "headers": {
+       "x-hit-id": "10",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":10,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"http\",\"path\":\"/p/x_forwarded_proto-8047318\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_forwarded_proto-8047318",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Forwarded-Proto": "http"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "10",
+      "headers": {
+       "x-hit-id": "10",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"ba51eea27d593c24\""
+      },
+      "body": "{\"hit_id\":10,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"http\",\"path\":\"/p/x_forwarded_proto-8047318\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/x_forwarded_proto-8047318",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Forwarded-Proto": "https"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "10",
+      "headers": {
+       "x-hit-id": "10",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"ba51eea27d593c24\""
+      },
+      "body": "{\"hit_id\":10,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"http\",\"path\":\"/p/x_forwarded_proto-8047318\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "method_head",
+   "outcome": "separate",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/method_head-8047319",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "11",
+      "headers": {
+       "x-hit-id": "11",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":11,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/method_head-8047319\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/method_head-8047319",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "11",
+      "headers": {
+       "x-hit-id": "11",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"488505906c31e53d\""
+      },
+      "body": "{\"hit_id\":11,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/method_head-8047319\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "HEAD",
+      "path": "/p/method_head-8047319",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "12",
+      "headers": {
+       "x-hit-id": "12",
+       "content-type": "application/json"
+      },
+      "body": "",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "body_post",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "POST",
+      "path": "/p/body_post-80473110",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": "field=one"
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "13",
+      "headers": {
+       "x-hit-id": "13",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":13,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/body_post-80473110\",\"query\":\"\",\"method\":\"POST\",\"body\":\"field=one\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "POST",
+      "path": "/p/body_post-80473110",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": "field=one"
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "13",
+      "headers": {
+       "x-hit-id": "13",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"1288452f6ee335f9\""
+      },
+      "body": "{\"hit_id\":13,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/body_post-80473110\",\"query\":\"\",\"method\":\"POST\",\"body\":\"field=one\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "POST",
+      "path": "/p/body_post-80473110",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": "field=two"
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "13",
+      "headers": {
+       "x-hit-id": "13",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"1288452f6ee335f9\""
+      },
+      "body": "{\"hit_id\":13,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/body_post-80473110\",\"query\":\"\",\"method\":\"POST\",\"body\":\"field=one\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "path_case",
+   "outcome": "separate",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/Case-80473111",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "14",
+      "headers": {
+       "x-hit-id": "14",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":14,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/Case-80473111\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/Case-80473111",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "14",
+      "headers": {
+       "x-hit-id": "14",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"d343b7b2696bee31\""
+      },
+      "body": "{\"hit_id\":14,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/Case-80473111\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/case-80473111",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "15",
+      "headers": {
+       "x-hit-id": "15",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":15,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/case-80473111\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "trailing_slash",
+   "outcome": "separate",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/slash-80473112",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "16",
+      "headers": {
+       "x-hit-id": "16",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":16,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/slash-80473112\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/slash-80473112",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "16",
+      "headers": {
+       "x-hit-id": "16",
+       "content-type": "application/json",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"16dcfeb4baffdda7\""
+      },
+      "body": "{\"hit_id\":16,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/slash-80473112\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/p/slash-80473112/",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "17",
+      "headers": {
+       "x-hit-id": "17",
+       "content-type": "application/json"
+      },
+      "body": "{\"hit_id\":17,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/p/slash-80473112/\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  },
+  {
+   "probe": "vary_honoured",
+   "outcome": "shared",
+   "detail": "",
+   "gzip_to_identity": false,
+   "vary_header_seen": "X-Tenant",
+   "transcript": [
+    {
+     "request": {
+      "method": "GET",
+      "path": "/v/vary-80473113",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-a"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "18",
+      "headers": {
+       "x-hit-id": "18",
+       "content-type": "application/json",
+       "vary": "X-Tenant"
+      },
+      "body": "{\"hit_id\":18,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/v/vary-80473113\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/v/vary-80473113",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-a"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "18",
+      "headers": {
+       "x-hit-id": "18",
+       "content-type": "application/json",
+       "vary": "X-Tenant",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"05defb8f7f82fdb3\""
+      },
+      "body": "{\"hit_id\":18,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/v/vary-80473113\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    },
+    {
+     "request": {
+      "method": "GET",
+      "path": "/v/vary-80473113",
+      "headers": {
+       "Host": "127.0.0.1:4207",
+       "Accept": "application/json",
+       "Accept-Language": "en",
+       "Accept-Encoding": "identity",
+       "X-Tenant": "tenant-b"
+      },
+      "body": ""
+     },
+     "response": {
+      "status": 200,
+      "hit_id": "18",
+      "headers": {
+       "x-hit-id": "18",
+       "content-type": "application/json",
+       "vary": "X-Tenant",
+       "cache-control": "private, no-cache, max-age=60",
+       "etag": "\"05defb8f7f82fdb3\""
+      },
+      "body": "{\"hit_id\":18,\"inputs\":{\"Authorization\":\"\",\"Cookie\":\"\",\"X-Tenant\":\"tenant-a\",\"Accept\":\"application/json\",\"Accept-Language\":\"en\",\"Accept-Encoding\":\"identity\",\"Host\":\"127.0.0.1:4207\",\"X-Forwarded-Proto\":\"\",\"path\":\"/v/vary-80473113\",\"query\":\"\",\"method\":\"GET\",\"body\":\"\"}}",
+      "error": null
+     }
+    }
+   ]
+  }
+ ]
+}

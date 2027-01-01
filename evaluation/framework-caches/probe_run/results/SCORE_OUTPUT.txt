@@ -1,0 +1,52 @@
+
+== Stage A
+  E1 (>=15 qualifying)                                               MISS  7 qualifying
+  E2 (>=3 share Authorization)                                       HIT   6 packages
+  E3 (>=3 share Cookie)                                              HIT   6 packages
+  E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  4 of 12 pairs undocumented
+  E5 (>=1 ignores handler-set Vary)                                  HIT   6 packages
+  E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 4, 'pypi': 2, 'crates': 1}
+  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []
+
+== Stage B
+  E1 (>=15 qualifying)                                               MISS  13 qualifying
+  E2 (>=3 share Authorization)                                       HIT   9 packages
+  E3 (>=3 share Cookie)                                              HIT   12 packages
+  E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  4 of 21 pairs undocumented
+  E5 (>=1 ignores handler-set Vary)                                  HIT   10 packages
+  E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 5, 'pypi': 5, 'crates': 2}
+  E8                                                                 n/a   not scorable
+
+== Pooled A+B
+  E1 (>=15 qualifying)                                               HIT   20 qualifying
+  E2 (>=3 share Authorization)                                       HIT   15 packages
+  E3 (>=3 share Cookie)                                              HIT   18 packages
+  E4 (majority of Authorization/Cookie shared pairs undocumented)    MISS  8 of 33 pairs undocumented
+  E5 (>=1 ignores handler-set Vary)                                  HIT   16 packages
+  E6 (>=1 serves gzip to identity caller)                            MISS  0 packages
+  E7 (>=1 shared outcome in each of 3 ecosystems)                    HIT   {'npm': 9, 'pypi': 7, 'crates': 3}
+  E8 (a predicted package does not share Authorization/Cookie)       MISS  tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []
+
+Per-input outcome counts (pooled, 20 packages): shared / separate / not cached / error
+  query                  5  14   1   0
+  authorization         15   0   5   0
+  cookie                18   0   2   0
+  x_tenant              19   0   1   0
+  accept                19   0   1   0
+  accept_language       19   0   1   0
+  accept_encoding       19   0   1   0
+  host                  16   3   1   0
+  x_forwarded_proto     18   1   1   0
+  method_head            8  10   1   1
+  body_post             11   0   9   0
+  path_case              0  19   1   0
+  trailing_slash         2  16   1   1
+  vary_honoured         16   1   3   0
+
+Security-type (shared on Authorization/Cookie/X-Tenant AND undocumented):
+   npm:F01 ['authorization', 'cookie', 'x_tenant']
+   npm:F02 ['authorization', 'cookie', 'x_tenant']
+   npm:F03 ['authorization', 'cookie', 'x_tenant']
+   pypi:F04 ['authorization', 'cookie', 'x_tenant']

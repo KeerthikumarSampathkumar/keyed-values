@@ -1,0 +1,20 @@
+npm:apicache	1.6.3	npm	/tmp/fc_apps/node/apicache	node app.js
+npm:route-cache	0.8.1	npm	/tmp/fc_apps/node/route-cache	node app.js
+npm:express-response-cache-middleware	1.0.0	npm	/tmp/fc_apps/node/express-response-cache-middleware	node app.js
+npm:F01	1.2.0	npm	/tmp/fc_apps/node/F01	node app.mjs
+npm:F02	5.0.2	npm	/tmp/fc_apps/node/F02	node app.mjs
+npm:cacheable-response	2.11.2	npm	/tmp/fc_apps/node/cacheable-response	node app.js
+npm:http-cache-middleware	2.0.0	npm	/tmp/fc_apps/node/http-cache-middleware	node app.js
+npm:F03	2.0.6	npm	/tmp/fc_apps/node/F03	node dist/main.js
+npm:@sunxjs/http-cache	0.0.6	npm	/tmp/fc_apps/node/sunxjs-http-cache	bun run app.ts
+pypi:Flask-Caching	2.5.1	pypi	/tmp/fc_apps/py/flask-caching	venv/bin/python app.py
+pypi:fastapi-cache2	0.2.2	pypi	/tmp/fc_apps/py/fastapi-cache2	venv/bin/uvicorn app:app --host 127.0.0.1 --port $PORT
+pypi:fastapi-cachex	0.7.5	pypi	/tmp/fc_apps/py/fastapi-cachex	venv/bin/uvicorn app:app --host 127.0.0.1 --port $PORT
+pypi:fastapi-intelligent-cache	0.1.5	pypi	/tmp/fc_apps/py/fastapi-intelligent-cache	venv/bin/uvicorn app:app --host 127.0.0.1 --port $PORT
+pypi:F04	0.2.1	pypi	/tmp/fc_apps/py/F04	venv/bin/uvicorn app:app --host 127.0.0.1 --port $PORT
+pypi:fastapi-caching-route	0.6.0	pypi	/tmp/fc_apps/py/fastapi-caching-route	venv/bin/uvicorn app:app --host 127.0.0.1 --port $PORT
+pypi:bottle-file-cache	1.1.1	pypi	/tmp/fc_apps/py/bottle-file-cache	venv/bin/python app.py
+pypi:django-smart-cache-313	0.1.0	pypi	/tmp/fc_apps/py/django-smart-cache-313	PYTHONPATH=. venv/bin/python -m django runserver 127.0.0.1:$PORT --noreload --settings=proj.settings
+crates:axum-response-cache	0.5.0	crates	/tmp/fc_apps/rust/axum-response-cache	./target/release/app
+crates:salvo-cache	2.0.0-rc.4	crates	/tmp/fc_apps/rust/salvo-cache	./target/release/app
+crates:http-cache-tower-server	0.2.8	crates	/tmp/fc_apps/rust/http-cache-tower-server	./target/release/app

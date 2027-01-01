@@ -1,0 +1,104 @@
+{
+ "Stage A": {
+  "E1 (>=15 qualifying)": [
+   false,
+   "7 qualifying"
+  ],
+  "E2 (>=3 share Authorization)": [
+   true,
+   "6 packages"
+  ],
+  "E3 (>=3 share Cookie)": [
+   true,
+   "6 packages"
+  ],
+  "E4 (majority of Authorization/Cookie shared pairs undocumented)": [
+   false,
+   "4 of 12 pairs undocumented"
+  ],
+  "E5 (>=1 ignores handler-set Vary)": [
+   true,
+   "6 packages"
+  ],
+  "E6 (>=1 serves gzip to identity caller)": [
+   false,
+   "0 packages"
+  ],
+  "E7 (>=1 shared outcome in each of 3 ecosystems)": [
+   true,
+   "{'npm': 4, 'pypi': 2, 'crates': 1}"
+  ],
+  "E8 (a predicted package does not share Authorization/Cookie)": [
+   false,
+   "tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []"
+  ]
+ },
+ "Stage B": {
+  "E1 (>=15 qualifying)": [
+   false,
+   "13 qualifying"
+  ],
+  "E2 (>=3 share Authorization)": [
+   true,
+   "9 packages"
+  ],
+  "E3 (>=3 share Cookie)": [
+   true,
+   "12 packages"
+  ],
+  "E4 (majority of Authorization/Cookie shared pairs undocumented)": [
+   false,
+   "4 of 21 pairs undocumented"
+  ],
+  "E5 (>=1 ignores handler-set Vary)": [
+   true,
+   "10 packages"
+  ],
+  "E6 (>=1 serves gzip to identity caller)": [
+   false,
+   "0 packages"
+  ],
+  "E7 (>=1 shared outcome in each of 3 ecosystems)": [
+   true,
+   "{'npm': 5, 'pypi': 5, 'crates': 2}"
+  ],
+  "E8": [
+   null,
+   "not scorable"
+  ]
+ },
+ "Pooled A+B": {
+  "E1 (>=15 qualifying)": [
+   true,
+   "20 qualifying"
+  ],
+  "E2 (>=3 share Authorization)": [
+   true,
+   "15 packages"
+  ],
+  "E3 (>=3 share Cookie)": [
+   true,
+   "18 packages"
+  ],
+  "E4 (majority of Authorization/Cookie shared pairs undocumented)": [
+   false,
+   "8 of 33 pairs undocumented"
+  ],
+  "E5 (>=1 ignores handler-set Vary)": [
+   true,
+   "16 packages"
+  ],
+  "E6 (>=1 serves gzip to identity caller)": [
+   false,
+   "0 packages"
+  ],
+  "E7 (>=1 shared outcome in each of 3 ecosystems)": [
+   true,
+   "{'npm': 9, 'pypi': 7, 'crates': 3}"
+  ],
+  "E8 (a predicted package does not share Authorization/Cookie)": [
+   false,
+   "tested ['npm:apicache', 'pypi:Flask-Caching']; separated on: []"
+  ]
+ }
+}

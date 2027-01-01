@@ -1,0 +1,10 @@
+const express = require('express');
+const { echo } = require('../echo');
+const apicache = require('apicache');
+const app = express();
+app.use(express.text({ type: '*/*' }));
+const mw = () => apicache.middleware('5 minutes');
+app.get('/p/:id', mw(), echo);
+app.post('/p/:id', mw(), echo);
+app.get('/v/:id', mw(), echo);
+app.listen(+process.env.PORT, '127.0.0.1');

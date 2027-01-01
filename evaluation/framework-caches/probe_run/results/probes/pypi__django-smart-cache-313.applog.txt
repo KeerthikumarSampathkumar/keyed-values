@@ -1,0 +1,52 @@
+Performing system checks...
+
+System check identified no issues (0 silenced).
+January 01, 2027 - 05:59:34
+Django version 6.1.4, using settings 'proj.settings'
+Starting WSGI development server at http://127.0.0.1:4217/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.1/howto/deployment/
+[01/Jan/2027 05:59:35] "GET /p/query-8047750?v=1 HTTP/1.1" 200 286
+[01/Jan/2027 05:59:35] "GET /p/query-8047750?v=1 HTTP/1.1" 200 286
+[01/Jan/2027 05:59:35] "GET /p/query-8047750?v=1 HTTP/1.1" 200 286
+[01/Jan/2027 05:59:35] "GET /p/authorization-8047751 HTTP/1.1" 200 304
+[01/Jan/2027 05:59:35] "GET /p/authorization-8047751 HTTP/1.1" 200 304
+[01/Jan/2027 05:59:35] "GET /p/authorization-8047751 HTTP/1.1" 200 304
+[01/Jan/2027 05:59:35] "GET /p/cookie-8047752 HTTP/1.1" 200 297
+[01/Jan/2027 05:59:35] "GET /p/cookie-8047752 HTTP/1.1" 200 297
+[01/Jan/2027 05:59:36] "GET /p/cookie-8047752 HTTP/1.1" 200 297
+[01/Jan/2027 05:59:36] "GET /p/x_tenant-8047753 HTTP/1.1" 200 295
+[01/Jan/2027 05:59:36] "GET /p/x_tenant-8047753 HTTP/1.1" 200 295
+[01/Jan/2027 05:59:36] "GET /p/x_tenant-8047753 HTTP/1.1" 200 295
+[01/Jan/2027 05:59:36] "GET /p/accept-8047754 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:36] "GET /p/accept-8047754 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:36] "GET /p/accept-8047754 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:36] "GET /p/accept_language-8047755 HTTP/1.1" 200 294
+[01/Jan/2027 05:59:36] "GET /p/accept_language-8047755 HTTP/1.1" 200 294
+[01/Jan/2027 05:59:37] "GET /p/accept_language-8047755 HTTP/1.1" 200 294
+[01/Jan/2027 05:59:37] "GET /p/accept_encoding-8047756 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:37] "GET /p/accept_encoding-8047756 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:37] "GET /p/accept_encoding-8047756 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:37] "GET /p/host-8047757 HTTP/1.1" 200 278
+[01/Jan/2027 05:59:37] "GET /p/host-8047757 HTTP/1.1" 200 278
+[01/Jan/2027 05:59:37] "GET /p/host-8047757 HTTP/1.1" 200 278
+[01/Jan/2027 05:59:37] "GET /p/x_forwarded_proto-8047758 HTTP/1.1" 200 300
+[01/Jan/2027 05:59:37] "GET /p/x_forwarded_proto-8047758 HTTP/1.1" 200 300
+[01/Jan/2027 05:59:38] "GET /p/x_forwarded_proto-8047758 HTTP/1.1" 200 300
+[01/Jan/2027 05:59:38] "GET /p/method_head-8047759 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:38] "GET /p/method_head-8047759 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:38] "GET /p/method_head-8047759 HTTP/1.1" 200 290
+[01/Jan/2027 05:59:38] "POST /p/body_post-80477510 HTTP/1.1" 200 299
+[01/Jan/2027 05:59:38] "POST /p/body_post-80477510 HTTP/1.1" 200 299
+[01/Jan/2027 05:59:38] "POST /p/body_post-80477510 HTTP/1.1" 200 299
+[01/Jan/2027 05:59:38] "GET /p/Case-80477511 HTTP/1.1" 200 284
+[01/Jan/2027 05:59:39] "GET /p/Case-80477511 HTTP/1.1" 200 284
+[01/Jan/2027 05:59:39] "GET /p/Case-80477511 HTTP/1.1" 200 284
+[01/Jan/2027 05:59:39] "GET /p/slash-80477512 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:39] "GET /p/slash-80477512 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:39] "GET /p/slash-80477512 HTTP/1.1" 200 285
+[01/Jan/2027 05:59:39] "GET /v/vary-80477513 HTTP/1.1" 200 292
+[01/Jan/2027 05:59:39] "GET /v/vary-80477513 HTTP/1.1" 200 292
+[01/Jan/2027 05:59:40] "GET /v/vary-80477513 HTTP/1.1" 200 292

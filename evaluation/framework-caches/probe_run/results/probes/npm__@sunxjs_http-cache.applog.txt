@@ -1,0 +1,13 @@
+[Sunx] 11:59:56 INFO  [http] Mapped GET /p/:id -> FunctionalController.handler
+[Sunx] 11:59:56 INFO  [http] Mapped HEAD /p/:id -> FunctionalController.handler_2
+[Sunx] 11:59:56 INFO  [http] Mapped POST /p/:id -> FunctionalController.handler_3
+[Sunx] 11:59:56 INFO  [http] Mapped GET /v/:id -> FunctionalController.handler_4
+[Sunx] 11:59:56 INFO  [http] Sunx HTTP server listening on http://localhost:4209/
+
+  Sunx  ready in 13 ms
+
+  ➜  Local:   http://localhost:4209/
+  ➜  Bun:     1.4.4
+  ➜  Routes:  4 HTTP
+  ➜  Env:     development
+
