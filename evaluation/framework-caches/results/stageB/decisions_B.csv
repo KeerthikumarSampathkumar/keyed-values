@@ -1,0 +1,202 @@
+id,eco,name,source_order,decision,reason,note
+crates:actix-web-rust-embed-responder,crates,actix-web-rust-embed-responder,2,exclude,not_http_response_cache,registry description only (README not read): An actix-web responder for rust-embed that implements cache revalidation and compressed responses.
+crates:airone,crates,airone,2,exclude,not_http_response_cache,"registry description only (README not read): A Rust library which provides a simple in-memory, write-on-update database that is persisted to an a"
+crates:artmap,crates,artmap,2,exclude,not_http_response_cache,registry description only (README not read): A concurrent in-memory Adaptive Radix Tree (ART) featuring optimistic lock coupling.
+crates:autumn-macros,crates,autumn-macros,2,exclude,not_http_response_cache,registry description only (README not read): Proc macros for the Autumn web framework
+crates:autumn-macros-support,crates,autumn-macros-support,2,exclude,not_http_response_cache,registry description only (README not read): Shared implementation helpers for Autumn's proc-macro crates (not a proc-macro crate itself)
+crates:autumn-web,crates,autumn-web,2,exclude,not_http_response_cache,"registry description only (README not read): An opinionated, convention-over-configuration web framework for Rust"
+crates:axa,crates,axa,2,exclude,not_http_response_cache,"registry description only (README not read): Accessories library for Axum websites, databases, microservices, and more."
+crates:axum-governor,crates,axum-governor,2,exclude,not_http_response_cache,"registry description only (README not read): Rate limiting middleware for Axum, powered by governor."
+crates:axum-htmx,crates,axum-htmx,2,exclude,not_http_response_cache,"registry description only (README not read): A set of htmx extractors, responders, and request guards for axum."
+crates:axum-keycloak-auth,crates,axum-keycloak-auth,2,exclude,not_http_response_cache,registry description only (README not read): Protect axum routes with a JWT emitted by Keycloak. 
+crates:axum-response-cache,crates,axum-response-cache,2,keep,ok,crate README example: CacheLayer wrapped around an Axum route
+crates:axum-reverse-proxy,crates,axum-reverse-proxy,2,exclude,not_http_response_cache,registry description only (README not read): A flexible and efficient reverse proxy implementation for Axum web applications
+crates:axum-valid,crates,axum-valid,2,exclude,not_http_response_cache,"registry description only (README not read): Provides validation extractors for your Axum application, allowing you to validate data using valida"
+crates:axum_session,crates,axum_session,2,exclude,not_http_response_cache,registry description only (README not read): 📝 Session management layer for axum that supports HTTP and Rest.
+crates:axum_session_auth,crates,axum_session_auth,2,exclude,not_http_response_cache,registry description only (README not read): Library to Provide a User Authentication and privilege Token Checks. It requires the Axum_Session li
+crates:captcha-rs,crates,captcha-rs,2,exclude,not_http_response_cache,"registry description only (README not read): Modern, fast, zero-unsafe CAPTCHA engine for Rust: visual text & math, SVG, WAV audio, replay-protec"
+crates:cargo-leptos,crates,cargo-leptos,2,exclude,not_http_response_cache,registry description only (README not read): Build tool for Leptos.
+crates:cargo-pgml-components,crates,cargo-pgml-components,2,exclude,not_http_response_cache,registry description only (README not read): A tool for bundling SCSS and JavaScript Stimulus components like Rails does.
+crates:certon,crates,certon,2,exclude,not_http_response_cache,registry description only (README not read): Automatic HTTPS/TLS certificate management via the ACME protocol
+crates:create-rust-app,crates,create-rust-app,2,exclude,not_http_response_cache,registry description only (README not read): Set up a modern rust+react web app by running one command.
+crates:create-rust-app_cli,crates,create-rust-app_cli,2,exclude,not_http_response_cache,registry description only (README not read): Set up a modern rust+react web app by running one command.
+crates:cubecl,crates,cubecl,2,exclude,not_http_response_cache,registry description only (README not read): Multi-platform high-performance compute language extension for Rust.
+crates:cubecl-common,crates,cubecl-common,2,exclude,not_http_response_cache,registry description only (README not read): Common crate for CubeCL
+crates:cubecl-core,crates,cubecl-core,2,exclude,not_http_response_cache,registry description only (README not read): CubeCL core create
+crates:cubecl-cpp,crates,cubecl-cpp,2,exclude,not_http_response_cache,registry description only (README not read): CPP transpiler for CubeCL
+crates:cubecl-cpu,crates,cubecl-cpu,2,exclude,not_http_response_cache,registry description only (README not read): CPU runtime for CubeCL
+crates:cubecl-cuda,crates,cubecl-cuda,2,exclude,not_http_response_cache,registry description only (README not read): CUDA runtime for CubeCL
+crates:cubecl-environment,crates,cubecl-environment,2,exclude,not_http_response_cache,"registry description only (README not read): Environment configuration, persistence, named environments, bundles and build records for CubeCL, re"
+crates:cubecl-hip,crates,cubecl-hip,2,exclude,not_http_response_cache,registry description only (README not read): AMD ROCm HIP runtime for CubeCL
+crates:cubecl-ir,crates,cubecl-ir,2,exclude,not_http_response_cache,registry description only (README not read): Intermediate representation for CubeCL
+crates:cubecl-llvm,crates,cubecl-llvm,2,exclude,not_http_response_cache,registry description only (README not read): LLVM compiler for CubeCL
+crates:cubecl-macros,crates,cubecl-macros,2,exclude,not_http_response_cache,registry description only (README not read): Procedural macros for CubeCL
+crates:cubecl-macros-internal,crates,cubecl-macros-internal,2,exclude,not_http_response_cache,registry description only (README not read): Internal procedural macros for CubeCL
+crates:cubecl-metal,crates,cubecl-metal,2,exclude,not_http_response_cache,registry description only (README not read): Metal runtime for CubeCL
+crates:cubecl-monitoring,crates,cubecl-monitoring,2,exclude,not_http_response_cache,"registry description only (README not read): How busy a CubeCL device is, by the counter its card's driver or its platform keeps."
+crates:cubecl-opt,crates,cubecl-opt,2,exclude,not_http_response_cache,registry description only (README not read): Compiler optimizations for CubeCL
+crates:cubecl-runtime,crates,cubecl-runtime,2,exclude,not_http_response_cache,"registry description only (README not read): The runtime API of CubeCL: clients, devices, handles and everything a kernel launch needs."
+crates:cubecl-server,crates,cubecl-server,2,exclude,not_http_response_cache,"registry description only (README not read): Toolkit for implementing a CubeCL runtime: memory pools, streams, drivers and the compilation pipeli"
+crates:cubecl-spirv,crates,cubecl-spirv,2,exclude,not_http_response_cache,registry description only (README not read): SPIR-V compiler for CubeCL
+crates:cubecl-std,crates,cubecl-std,2,exclude,not_http_response_cache,registry description only (README not read): CubeCL Standard Library.
+crates:cubecl-wgpu,crates,cubecl-wgpu,2,exclude,not_http_response_cache,registry description only (README not read): WGPU runtime for the CubeCL
+crates:cubecl-zspace,crates,cubecl-zspace,2,exclude,not_http_response_cache,registry description only (README not read): CubeCL ZSpace Library.
+crates:dynamo-multimodal,crates,dynamo-multimodal,2,exclude,not_http_response_cache,"registry description only (README not read): Shared multimodal input processing, prompt geometry, token accounting, and content identity for LLM "
+crates:fastapi-output,crates,fastapi-output,2,exclude,not_http_response_cache,registry description only (README not read): Agent-aware rich console output for fastapi_rust
+crates:fastrace,crates,fastrace,2,exclude,not_http_response_cache,registry description only (README not read): A high-performance timeline tracing library for Rust
+crates:gamlastan,crates,gamlastan,2,exclude,not_http_response_cache,"registry description only (README not read): SAML 2.0 library - types, XML, crypto, metadata, bindings, security, profiles"
+crates:gdt-cpus,crates,gdt-cpus,2,exclude,not_http_response_cache,registry description only (README not read): Game Developer's Toolkit for CPU Management
+crates:gemini-client-api,crates,gemini-client-api,2,exclude,not_http_response_cache,"registry description only (README not read): Library to use Google Gemini API. Automatic context management, schema generation, function calling "
+crates:htsget-config,crates,htsget-config,2,exclude,not_http_response_cache,registry description only (README not read): Used to configure htsget-rs by using a config file or reading environment variables.
+crates:http-cache-tower-server,crates,http-cache-tower-server,2,keep,ok,crate README has Rust examples; server-side Tower layer; found_by_reading (Addendum 2 2.3)
+crates:jwks-client,crates,jwks-client,2,exclude,stale,latest release 2020-01-13 is before 2021-01-01 (script rule)
+crates:laravel-rust,crates,laravel-rust,2,exclude,not_http_response_cache,registry description only (README not read): Laravel for Rust: a full-stack Rust web framework.
+crates:litellm-rs,crates,litellm-rs,2,exclude,not_http_response_cache,"registry description only (README not read): A high-performance AI Gateway written in Rust, providing OpenAI-compatible APIs with intelligent rou"
+crates:liter-llm,crates,liter-llm,2,exclude,not_http_response_cache,"registry description only (README not read): Universal LLM API client — 382 providers, streaming, tool calling. Rust-powered, type-safe, compiled"
+crates:llm-multimodal,crates,llm-multimodal,2,exclude,not_http_response_cache,registry description only (README not read): Multimodal processing for vision and other modalities
+crates:miniserve,crates,miniserve,2,exclude,not_http_response_cache,registry description only (README not read): For when you really just want to serve some files over HTTP right now!
+crates:moka2,crates,moka2,2,exclude,store_only,registry description: cache library fork
+crates:ncryptf-rs,crates,ncryptf-rs,2,exclude,not_http_response_cache,registry description only (README not read): Secure API authentication and end to end encryption.
+crates:omniparse,crates,omniparse,2,exclude,not_http_response_cache,"registry description only (README not read): A Rust toolkit for detecting and extracting metadata, text, and content from various file formats"
+crates:oneio,crates,oneio,2,exclude,not_http_response_cache,registry description only (README not read): OneIO is a Rust library that provides unified simple IO interface for reading and writing to and fro
+crates:posthog,crates,posthog,2,exclude,not_http_response_cache,registry description only (README not read): The official Rust SDK for PostHog (https://posthog.com/).
+crates:rocket-cache-response,crates,rocket-cache-response,2,exclude,not_http_response_cache,registry description: response struct for Cache-Control headers
+crates:rocket-client-addr,crates,rocket-client-addr,2,exclude,not_http_response_cache,registry description only (README not read): Resolve client IP addresses in `rocket` from trusted proxy headers with safe socket fallback.
+crates:rocket-etagged-raw-response,crates,rocket-etagged-raw-response,2,exclude,not_http_response_cache,registry description only (README not read): This crate provides a response struct used for responding raw data with **Etag** cache.
+crates:rocket-file-cache,crates,rocket-file-cache,2,exclude,stale,latest release 2019-01-12 is before 2021-01-01 (script rule)
+crates:rocket-include-handlebars,crates,rocket-include-handlebars,2,exclude,not_http_response_cache,registry description only (README not read): This is a crate which provides macros `handlebars_resources_initialize!` and `handlebars_response!` 
+crates:rocket-include-tera,crates,rocket-include-tera,2,exclude,not_http_response_cache,registry description only (README not read): This is a crate which provides macros `tera_resources_initialize!` and `tera_response!` to staticall
+crates:rocket-jwt-authorization,crates,rocket-jwt-authorization,2,exclude,not_http_response_cache,registry description only (README not read): This crate provides a procedural macro to create request guards used for authorization.
+crates:rocket-mongo-file-center-raw-response,crates,rocket-mongo-file-center-raw-response,2,exclude,not_http_response_cache,registry description only (README not read): This crate provides a response struct used for responding raw data from the File Center on MongoDB w
+crates:rocket_async_compression,crates,rocket_async_compression,2,exclude,not_http_response_cache,registry description only (README not read): Response compression in both gzip and brotli formats for the Rocket webserver using the `async-compr
+crates:role-system,crates,role-system,2,exclude,not_http_response_cache,registry description only (README not read): A flexible and powerful role-based access control (RBAC) library for Rust applications
+crates:rust-mcp-sdk,crates,rust-mcp-sdk,2,exclude,not_http_response_cache,"registry description only (README not read): An asynchronous SDK and framework for building MCP-Servers and MCP-Clients, leveraging the rust-mcp-"
+crates:rustfs-erasure-codec,crates,rustfs-erasure-codec,2,exclude,not_http_response_cache,registry description only (README not read): Rust implementation of Reed-Solomon erasure coding
+crates:saml-rs,crates,saml-rs,2,exclude,not_http_response_cache,registry description only (README not read): Pure-Rust SAML 2.0 Service Provider and Identity Provider support.
+crates:sockudo-ws,crates,sockudo-ws,2,exclude,not_http_response_cache,registry description only (README not read): Ultra-low latency WebSocket library for HFT applications
+crates:sqlx,crates,sqlx,2,exclude,not_http_response_cache,"registry description only (README not read): 🧰 The Rust SQL Toolkit. An async, pure Rust SQL crate featuring compile-time checked queries without"
+crates:switchy_upnp,crates,switchy_upnp,2,exclude,not_http_response_cache,registry description only (README not read): Switchy UPnP package
+crates:sylphx,crates,sylphx,2,exclude,not_http_response_cache,"registry description only (README not read): The Sylphx SDK: one API, one key, every Sylphx service. Generated from the Sylphx schema registry."
+crates:tokio-rustls-acme,crates,tokio-rustls-acme,2,exclude,not_http_response_cache,registry description only (README not read): Automatic TLS certificate management using rustls
+crates:torchbear,crates,torchbear,2,exclude,stale,latest release 2019-01-29 is before 2021-01-01 (script rule)
+crates:tower-mcp-types,crates,tower-mcp-types,2,exclude,not_http_response_cache,"registry description only (README not read): Standalone MCP protocol types -- no Tower/Tokio required, WASM-safe, re-exported by tower-mcp"
+crates:tower-ready-cache,crates,tower-ready-cache,2,exclude,stale,latest release 2020-02-24 is before 2021-01-01 (script rule)
+crates:tower-sessions-moka-store,crates,tower-sessions-moka-store,2,exclude,store_only,registry description: session store
+crates:utoipa-swagger-ui,crates,utoipa-swagger-ui,2,exclude,not_http_response_cache,registry description only (README not read): Swagger UI for utoipa
+crates:validators,crates,validators,2,exclude,not_http_response_cache,"registry description only (README not read): This library is designed for validating and modeling user input. The crate includes models, function"
+crates:vart,crates,vart,2,exclude,not_http_response_cache,registry description only (README not read): An immutable versioned adaptive radix trie.
+crates:water_http,crates,water_http,2,exclude,not_http_response_cache,registry description only (README not read): fast web http framework that support http 1 and http 2 with very easy use
+crates:yawc,crates,yawc,2,exclude,not_http_response_cache,"registry description only (README not read): Yet another websocket library. But a fast, secure WebSocket implementation with RFC 6455 compliance "
+crates:zoxide,crates,zoxide,2,exclude,not_http_response_cache,registry description only (README not read): A smarter cd command for your terminal
+npm:@anhdiepmmk/nestjs-cache-module,npm,@anhdiepmmk/nestjs-cache-module,2,exclude,not_http_response_cache,registry description only (README not read): Nestjs cache module
+npm:@apollo/server-plugin-response-cache,npm,@apollo/server-plugin-response-cache,2,exclude,not_http_response_cache,"registry description: GraphQL operation response cache; keyed by operation, not by HTTP inputs"
+npm:@bull-board/hono,npm,@bull-board/hono,2,exclude,not_http_response_cache,registry description only (README not read): A Hono server adapter for Bull-Board dashboard.
+npm:@cloudflare/workers-response-store,npm,@cloudflare/workers-response-store,2,exclude,store_only,registry description: R2-backed response store to be used programmatically
+npm:@concepta/nestjs-cache,npm,@concepta/nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): Rockets NestJS User
+npm:@dtjldamien/nestjs-cache-service,npm,@dtjldamien/nestjs-cache-service,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache service with write-locking to prevent thundering herd
+npm:@emotion/cache,npm,@emotion/cache,2,exclude,not_http_response_cache,registry description only (README not read): emotion's cache
+npm:@factorn/nestjs-cache,npm,@factorn/nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache module based on BentoCache
+npm:@graphql-yoga/plugin-response-cache,npm,@graphql-yoga/plugin-response-cache,2,exclude,not_http_response_cache,"GraphQL operation response cache plugin; keyed by operation, not by HTTP inputs"
+npm:@hono/node-server,npm,@hono/node-server,2,exclude,not_http_response_cache,registry description only (README not read): Node.js Adapter for Hono
+npm:@hono/vite-build,npm,@hono/vite-build,2,exclude,not_http_response_cache,registry description only (README not read): Vite plugin to build your Hono app
+npm:@hono/vite-dev-server,npm,@hono/vite-dev-server,2,exclude,not_http_response_cache,registry description only (README not read): Vite dev-server plugin for Hono
+npm:@hono/zod-openapi,npm,@hono/zod-openapi,2,exclude,not_http_response_cache,registry description only (README not read): A wrapper class of Hono which supports OpenAPI.
+npm:@jaltech/nestjs-cache,npm,@jaltech/nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache and express-session stores with in-memory and Redis backends.
+npm:@koa/router,npm,@koa/router,2,exclude,not_http_response_cache,registry description only (README not read): Router middleware for Koa.
+npm:@ladjs/koa-cache-responses,npm,@ladjs/koa-cache-responses,2,exclude,no_quickstart,README says 'see @ladjs/web integration'; no standalone usage
+npm:@middy/http-json-body-parser,npm,@middy/http-json-body-parser,2,exclude,not_http_response_cache,registry description only (README not read): HTTP JSON body parser middleware for the middy framework
+npm:@middy/http-response-serializer,npm,@middy/http-response-serializer,2,exclude,not_http_response_cache,registry description only (README not read): HTTP response serializer middleware for the middy framework
+npm:@modelcontextprotocol/hono,npm,@modelcontextprotocol/hono,2,exclude,not_http_response_cache,registry description only (README not read): Hono adapters for the Model Context Protocol TypeScript server SDK - Hono middleware
+npm:@multiversx/sdk-nestjs-cache,npm,@multiversx/sdk-nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): Multiversx SDK Nestjs cache package
+npm:@nathapp/nestjs-cache,npm,@nathapp/nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): nestjs-cache
+npm:@nest-js/cache-strategies,npm,@nest-js/cache-strategies,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache strategies library
+npm:@nestjs-kitchen/cache-manager,npm,@nestjs-kitchen/cache-manager,2,keep,ok,README quick-start: CacheModule plus @UseInterceptors(CacheInterceptor) on a controller
+npm:@nestjs/cache-manager,npm,@nestjs/cache-manager,2,exclude,no_quickstart,"README has install only; the interceptor quick-start is on docs.nestjs.com, which is outside README, repo docs/ and crate docs (Addendum 2 2.1)"
+npm:@orval/axios,npm,@orval/axios,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/core,npm,@orval/core,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/fetch,npm,@orval/fetch,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/hono,npm,@orval/hono,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/mock,npm,@orval/mock,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/query,npm,@orval/query,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/swr,npm,@orval/swr,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@orval/zod,npm,@orval/zod,2,exclude,not_http_response_cache,registry description only (README not read): (none)
+npm:@profeskills/nestjs-cache,npm,@profeskills/nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache and express-session stores with in-memory and Redis backends.
+npm:@reaatech/idempotency-middleware,npm,@reaatech/idempotency-middleware,2,exclude,not_http_response_cache,registry description: idempotency-key replay middleware
+npm:@react-native/dev-middleware,npm,@react-native/dev-middleware,2,exclude,not_http_response_cache,registry description only (README not read): Dev server middleware for React Native
+npm:@remix-run/static-middleware,npm,@remix-run/static-middleware,2,exclude,not_http_response_cache,registry description only (README not read): Middleware for serving static files from the filesystem
+npm:@rxap/nest-keyv-minio,npm,@rxap/nest-keyv-minio,2,exclude,not_http_response_cache,registry description only (README not read): A NestJS cache module that utilizes MinIO as a storage adapter for Keyv. It provides a simple way to
+npm:@scalar/hono-api-reference,npm,@scalar/hono-api-reference,2,exclude,not_http_response_cache,"registry description only (README not read): Hono middleware to serve beautiful, interactive API documentation from OpenAPI/Swagger documents."
+npm:@sravankumar02/sdk-nestjs-cache,npm,@sravankumar02/sdk-nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): Dharitri SDK Nestjs cache package
+npm:@sunxjs/http-cache,npm,@sunxjs/http-cache,2,keep,ok,"README quick-start: cache({ttl}) middleware; @sunxjs/http is a Bun server framework (niche, stated)"
+npm:@svton/nestjs-cache,npm,@svton/nestjs-cache,2,exclude,not_http_response_cache,"registry description only (README not read): NestJS cache decorators with Redis support (@Cacheable, @CacheEvict, @CachePut)"
+npm:@tc-libs/app-cache,npm,@tc-libs/app-cache,2,exclude,not_http_response_cache,registry description only (README not read): Astrazione cache per NestJS basata su `@nestjs/cache-manager`. Supporta due modalita:
+npm:@terradharitri/sdk-nestjs-cache,npm,@terradharitri/sdk-nestjs-cache,2,exclude,not_http_response_cache,registry description only (README not read): Dharitri SDK Nestjs cache package
+npm:@tfnick/nestjs-pg-cache,npm,@tfnick/nestjs-pg-cache,2,exclude,not_http_response_cache,registry description only (README not read): NestJS cache module based on @keyv/postgres
+npm:@types/http-cache-semantics,npm,@types/http-cache-semantics,2,exclude,not_http_response_cache,registry description only (README not read): TypeScript definitions for http-cache-semantics
+npm:@types/koa-cache-control,npm,@types/koa-cache-control,2,exclude,not_http_response_cache,registry description only (README not read): TypeScript definitions for koa-cache-control
+npm:@uecsio/cache-api,npm,@uecsio/cache-api,2,exclude,not_http_response_cache,registry description only (README not read): A generic NestJS cache module for syncing TypeORM entities to MongoDB
+npm:@vinext/cloudflare,npm,@vinext/cloudflare,2,exclude,not_http_response_cache,registry description only (README not read): Cloudflare cache and image adapters for vinext.
+npm:@webtanzhi/koa-redis-cache,npm,@webtanzhi/koa-redis-cache,2,exclude,stale,latest release 2019-11-01 is before 2021-01-01 (script rule)
+npm:@wisemen/nestjs-cache,npm,@wisemen/nestjs-cache,2,exclude,not_http_response_cache,"registry description only (README not read): A NestJS module for caching, with two backends: a Redis-backed client (built on [redis](https://gith"
+npm:@zirus/nestjs-cache-module,npm,@zirus/nestjs-cache-module,2,exclude,not_http_response_cache,registry description only (README not read): The nestjs cache module based on cache-manager & decorators 🍃
+npm:cache-redis-nest,npm,cache-redis-nest,2,exclude,not_http_response_cache,registry description only (README not read): NestJs cache library using redis
+npm:cacheable-response,npm,cacheable-response,2,keep,ok,"README quick-start: Express-style route wrapper cacheableResponse({get, ttl})"
+npm:cors,npm,cors,2,exclude,not_http_response_cache,registry description only (README not read): Node.js CORS middleware
+npm:express-http-cache-middleware,npm,express-http-cache-middleware,2,exclude,not_http_response_cache,README read: sets ETag/cache-control headers only; no stored responses
+npm:express-rc,npm,express-rc,2,exclude,stale,latest release 2017-02-01 is before 2021-01-01 (script rule)
+npm:express-response-cache-middleware,npm,express-response-cache-middleware,2,keep,ok,"README quick-start: app.get('/api/users', cache(), handler), in-memory default"
+npm:flat-cache,npm,flat-cache,2,exclude,store_only,registry description: file-backed key/value storage
+npm:hono,npm,hono,2,exclude,not_http_response_cache,registry description only (README not read): Web framework built on Web Standards
+npm:hono-cache,npm,hono-cache,2,exclude,no_quickstart,"README is two lines, no usage"
+npm:hono-compress,npm,hono-compress,2,exclude,not_http_response_cache,registry description only (README not read): Compression plugin for Hono working with Bun
+npm:hono-openapi,npm,hono-openapi,2,exclude,not_http_response_cache,registry description only (README not read): OpenAPI schema generator for Hono
+npm:hono-pino,npm,hono-pino,2,exclude,not_http_response_cache,registry description only (README not read): A pino logger plugin for hono
+npm:hono-rate-limiter,npm,hono-rate-limiter,2,exclude,not_http_response_cache,registry description only (README not read): Rate limit middleware for Hono.
+npm:http-cache-middleware,npm,http-cache-middleware,2,keep,ok,README quick-start: restana service.use(middleware); handler sets x-cache-timeout
+npm:http-cache-semantics,npm,http-cache-semantics,2,exclude,not_http_response_cache,registry description: library for parsing cache headers when building caches
+npm:koa-better-body,npm,koa-better-body,2,exclude,stale,latest release 2020-03-28 is before 2021-01-01 (script rule)
+npm:koa-bodyparser,npm,koa-bodyparser,2,exclude,not_http_response_cache,registry description only (README not read): a body parser for Koa
+npm:koa-cache-control,npm,koa-cache-control,2,exclude,stale,latest release 2017-02-25 is before 2021-01-01 (script rule)
+npm:koa-cache-it,npm,koa-cache-it,2,exclude,stale,latest release 2015-08-27 is before 2021-01-01 (script rule)
+npm:koa-cache-lite,npm,koa-cache-lite,2,exclude,stale,latest release 2018-07-08 is before 2021-01-01 (script rule)
+npm:koa-cache-router,npm,koa-cache-router,2,exclude,stale,latest release 2015-08-26 is before 2021-01-01 (script rule)
+npm:koa-etag,npm,koa-etag,2,exclude,not_http_response_cache,registry description only (README not read): Koa ETag support middleware
+npm:koa-static-cache,npm,koa-static-cache,2,exclude,stale,latest release 2020-08-03 is before 2021-01-01 (script rule)
+npm:koa-static-resolver,npm,koa-static-resolver,2,exclude,not_http_response_cache,"registry description only (README not read): Koa static file resolver, dirs, default index, path replace, cache, livereload, gzip"
+npm:make-fetch-happen,npm,make-fetch-happen,2,exclude,client_http_cache,registry description: caching fetch client
+npm:memoizee,npm,memoizee,2,exclude,not_http_response_cache,registry description: function memoization
+npm:midd-cache,npm,midd-cache,2,exclude,stale,latest release 2017-02-22 is before 2021-01-01 (script rule)
+npm:nestjs-cache-decorator,npm,nestjs-cache-decorator,2,exclude,not_http_response_cache,registry description only (README not read): Nestjs cache decorator
+npm:nestjs-cache-manager,npm,nestjs-cache-manager,2,exclude,not_http_response_cache,registry description only (README not read): nestjs cache manager
+npm:nestjs-common-develop-backdevjr5m5,npm,nestjs-common-develop-backdevjr5m5,2,exclude,not_http_response_cache,"registry description only (README not read): Common utilities for NestJS: cache, transport, http and more"
+npm:nestjs-zirus-cache,npm,nestjs-zirus-cache,2,exclude,not_http_response_cache,registry description only (README not read): The nestjs cache module based on cache-manager & decorators 🍃
+npm:orbty-http-cache,npm,orbty-http-cache,2,exclude,stale,latest release 2020-04-20 is before 2021-01-01 (script rule)
+npm:orval,npm,orval,2,exclude,not_http_response_cache,registry description only (README not read): A swagger client generator for typescript
+npm:response-cache-middleware,npm,response-cache-middleware,2,exclude,no_quickstart,README is a title only
+npm:response-time,npm,response-time,2,exclude,not_http_response_cache,registry description only (README not read): Response time for Node.js servers
+npm:router,npm,router,2,exclude,not_http_response_cache,registry description only (README not read): Simple middleware-style router
+npm:serve-static,npm,serve-static,2,exclude,not_http_response_cache,registry description only (README not read): Serve static files
+npm:vinext,npm,vinext,2,exclude,not_http_response_cache,registry description only (README not read): Run Next.js apps on Vite. Drop-in replacement for the next CLI.
+pypi:action0-django-acache,pypi,action0-django-acache,2,exclude,not_http_response_cache,registry description only (README not read): Django's Redis cache backend with native async methods on redis.asyncio
+pypi:aiohttp-client-cache,pypi,aiohttp-client-cache,2,exclude,client_http_cache,registry description: persistent cache for aiohttp client requests
+pypi:bottle-file-cache,pypi,bottle-file-cache,2,keep,ok,README quick-start: @cache() decorator on a Bottle route
+pypi:django-cache-cleaner,pypi,django-cache-cleaner,2,exclude,not_http_response_cache,registry description only (README not read): clear the entire cache or individual caches easily using the admin panel or management command.
+pypi:django-cache-otp,pypi,django-cache-otp,2,exclude,not_http_response_cache,registry description only (README not read): OTP system based on cache
+pypi:django-cachex,pypi,django-cachex,2,exclude,not_http_response_cache,"registry description only (README not read): Valkey and Redis cache backends for Django: standalone, Sentinel and Cluster topologies, sync and as"
+pypi:django-elastipymemcache,pypi,django-elastipymemcache,2,exclude,not_http_response_cache,registry description only (README not read): pymemcache-based Django cache backend for Amazon ElastiCache with auto discovery
+pypi:django-llm-cache,pypi,django-llm-cache,2,exclude,not_http_response_cache,registry description: caches LLM prompts and responses in Django (not HTTP responses)
+pypi:django-never-cache,pypi,django-never-cache,2,exclude,not_http_response_cache,registry description only (README not read): A Django app that provides a suite of utilities to disable caching in your sensitive views.
+pypi:django-ormcache,pypi,django-ormcache,2,exclude,not_http_response_cache,registry description only (README not read): ORM cache for Django
+pypi:django-smart-cache-313,pypi,django-smart-cache-313,2,keep,ok,README: caches successful GET responses of Django views (not cache_page)
+pypi:django-vcache,pypi,django-vcache,2,exclude,not_http_response_cache,"registry description only (README not read): A specialized, lightweight Django cache backend for Valkey."
+pypi:extended-fastapi-redis-cache,pypi,extended-fastapi-redis-cache,2,exclude,no_quickstart,README is an install line only
+pypi:fastapi-cache-di,pypi,fastapi-cache-di,2,exclude,not_http_response_cache,registry description only (README not read): Speed up FastAPI startup by caching dependency-tree introspection
+pypi:fastapi-cache-stable,pypi,fastapi-cache-stable,2,exclude,duplicate,"README: drop-in fork of fastapi-cache2 (already in Stage A); same module, so not an independent case"
+pypi:fastapi-cache-toolkit,pypi,fastapi-cache-toolkit,2,exclude,not_http_response_cache,registry description: async JSON cache for service functions
+pypi:fastapi-cachekit,pypi,fastapi-cachekit,2,keep,ok,"README shows a cache decorator on route functions; borderline (function-result caching), kept for consistency with fastapi-cache2"
+pypi:fastapi-cachex,pypi,fastapi-cachex,2,keep,ok,README Quick Start: @cache(ttl=60) on a GET route
+pypi:fastapi-caching-route,pypi,fastapi-caching-route,2,keep,ok,README quick-start: APIRouter(route_class=CachingRoute); proof-of-concept status stated in README
+pypi:fastapi-intelligent-cache,pypi,fastapi-intelligent-cache,2,keep,ok,README quick-start: @cache_config(ttl_seconds=3600) on a GET route
+pypi:fastapi-semcache,pypi,fastapi-semcache,2,exclude,other_logged,README: semantic cache needing Postgres with pgvector and an embedding step; cannot be run as a minimal local app here
+pypi:flask-redis-cache,pypi,flask-redis-cache,2,exclude,store_only,README read: initialises a shared redis-py client for a Flask app; no response caching
+pypi:nanocached-django,pypi,nanocached-django,2,exclude,not_http_response_cache,"registry description only (README not read): Django cache backend for nanocached, a tiny distributed cache with client-side replication"

@@ -1,0 +1,14 @@
+id,eco,name,source_order,decision,reason,note
+npm:@nestjs-kitchen/cache-manager,npm,@nestjs-kitchen/cache-manager,2,keep,ok,README quick-start: CacheModule plus @UseInterceptors(CacheInterceptor) on a controller
+npm:@sunxjs/http-cache,npm,@sunxjs/http-cache,2,keep,ok,"README quick-start: cache({ttl}) middleware; @sunxjs/http is a Bun server framework (niche, stated)"
+crates:axum-response-cache,crates,axum-response-cache,2,keep,ok,crate README example: CacheLayer wrapped around an Axum route
+pypi:bottle-file-cache,pypi,bottle-file-cache,2,keep,ok,README quick-start: @cache() decorator on a Bottle route
+npm:cacheable-response,npm,cacheable-response,2,keep,ok,"README quick-start: Express-style route wrapper cacheableResponse({get, ttl})"
+pypi:django-smart-cache-313,pypi,django-smart-cache-313,2,keep,ok,README: caches successful GET responses of Django views (not cache_page)
+npm:express-response-cache-middleware,npm,express-response-cache-middleware,2,keep,ok,"README quick-start: app.get('/api/users', cache(), handler), in-memory default"
+pypi:fastapi-cachekit,pypi,fastapi-cachekit,2,keep,ok,"README shows a cache decorator on route functions; borderline (function-result caching), kept for consistency with fastapi-cache2"
+pypi:fastapi-cachex,pypi,fastapi-cachex,2,keep,ok,README Quick Start: @cache(ttl=60) on a GET route
+pypi:fastapi-caching-route,pypi,fastapi-caching-route,2,keep,ok,README quick-start: APIRouter(route_class=CachingRoute); proof-of-concept status stated in README
+pypi:fastapi-intelligent-cache,pypi,fastapi-intelligent-cache,2,keep,ok,README quick-start: @cache_config(ttl_seconds=3600) on a GET route
+npm:http-cache-middleware,npm,http-cache-middleware,2,keep,ok,README quick-start: restana service.use(middleware); handler sets x-cache-timeout
+crates:http-cache-tower-server,crates,http-cache-tower-server,2,keep,ok,crate README has Rust examples; server-side Tower layer; found_by_reading (Addendum 2 2.3)

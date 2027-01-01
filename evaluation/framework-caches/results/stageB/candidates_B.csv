@@ -1,0 +1,277 @@
+source,rank,name,eco
+npm:response cache middleware,1,@sunxjs/http-cache,npm
+npm:response cache middleware,2,nocache,npm
+npm:response cache middleware,3,compression,npm
+npm:response cache middleware,4,response-cache-middleware,npm
+npm:response cache middleware,5,serve-static,npm
+npm:response cache middleware,6,http-cache-semantics,npm
+npm:response cache middleware,7,apicache,npm
+npm:response cache middleware,8,@remix-run/static-middleware,npm
+npm:response cache middleware,9,koa,npm
+npm:response cache middleware,10,express-response-cache-middleware,npm
+npm:response cache middleware,11,@vinext/cloudflare,npm
+npm:response cache middleware,12,response-time,npm
+npm:response cache middleware,13,cors,npm
+npm:response cache middleware,14,cacheable-response,npm
+npm:response cache middleware,15,@apollo/server-plugin-response-cache,npm
+npm:response cache middleware,16,http-cache-middleware,npm
+npm:response cache middleware,17,lru-cache,npm
+npm:response cache middleware,18,@middy/http-response-serializer,npm
+npm:response cache middleware,19,lws-range,npm
+npm:response cache middleware,20,@cloudflare/workers-response-store,npm
+npm:response cache middleware,21,@graphql-yoga/plugin-response-cache,npm
+npm:response cache middleware,22,file-entry-cache,npm
+npm:response cache middleware,23,@reaatech/idempotency-middleware,npm
+npm:response cache middleware,24,router,npm
+npm:response cache middleware,25,http-proxy-middleware,npm
+npm:http cache middleware,1,http-cache-middleware,npm
+npm:http cache middleware,2,express-http-cache-middleware,npm
+npm:http cache middleware,3,midd-cache,npm
+npm:http cache middleware,4,orbty-http-cache,npm
+npm:http cache middleware,5,express-rc,npm
+npm:http cache middleware,6,nocache,npm
+npm:http cache middleware,7,http-proxy-middleware,npm
+npm:http cache middleware,8,lru-cache,npm
+npm:http cache middleware,9,compression,npm
+npm:http cache middleware,10,@remix-run/static-middleware,npm
+npm:http cache middleware,11,@types/http-cache-semantics,npm
+npm:http cache middleware,12,memoizee,npm
+npm:http cache middleware,13,lws-range,npm
+npm:http cache middleware,14,@emotion/cache,npm
+npm:http cache middleware,15,apicache,npm
+npm:http cache middleware,16,file-entry-cache,npm
+npm:http cache middleware,17,@react-native/dev-middleware,npm
+npm:http cache middleware,18,koa,npm
+npm:http cache middleware,19,webpack-dev-middleware,npm
+npm:http cache middleware,20,flat-cache,npm
+npm:http cache middleware,21,http-cache-semantics,npm
+npm:http cache middleware,22,vinext,npm
+npm:http cache middleware,23,i18next-http-middleware,npm
+npm:http cache middleware,24,make-fetch-happen,npm
+npm:http cache middleware,25,@middy/http-json-body-parser,npm
+npm:nestjs cache,1,@nathapp/nestjs-cache,npm
+npm:nestjs cache,2,@multiversx/sdk-nestjs-cache,npm
+npm:nestjs cache,3,@nestjs/cache-manager,npm
+npm:nestjs cache,4,@terradharitri/sdk-nestjs-cache,npm
+npm:nestjs cache,5,nestjs-cache-manager,npm
+npm:nestjs cache,6,nestjs-common-develop-backdevjr5m5,npm
+npm:nestjs cache,7,nestjs-cache-decorator,npm
+npm:nestjs cache,8,@tc-libs/app-cache,npm
+npm:nestjs cache,9,@anhdiepmmk/nestjs-cache-module,npm
+npm:nestjs cache,10,@jaltech/nestjs-cache,npm
+npm:nestjs cache,11,@nest-js/cache-strategies,npm
+npm:nestjs cache,12,@dtjldamien/nestjs-cache-service,npm
+npm:nestjs cache,13,@sravankumar02/sdk-nestjs-cache,npm
+npm:nestjs cache,14,@wisemen/nestjs-cache,npm
+npm:nestjs cache,15,cache-redis-nest,npm
+npm:nestjs cache,16,@profeskills/nestjs-cache,npm
+npm:nestjs cache,17,@zirus/nestjs-cache-module,npm
+npm:nestjs cache,18,@tfnick/nestjs-pg-cache,npm
+npm:nestjs cache,19,@svton/nestjs-cache,npm
+npm:nestjs cache,20,@factorn/nestjs-cache,npm
+npm:nestjs cache,21,@nestjs-kitchen/cache-manager,npm
+npm:nestjs cache,22,nestjs-zirus-cache,npm
+npm:nestjs cache,23,@uecsio/cache-api,npm
+npm:nestjs cache,24,@concepta/nestjs-cache,npm
+npm:nestjs cache,25,@rxap/nest-keyv-minio,npm
+npm:hono cache,1,hono-cache,npm
+npm:hono cache,2,hono,npm
+npm:hono cache,3,@hono/node-server,npm
+npm:hono cache,4,hono-openapi,npm
+npm:hono cache,5,orval,npm
+npm:hono cache,6,hono-rate-limiter,npm
+npm:hono cache,7,hono-compress,npm
+npm:hono cache,8,lru-cache,npm
+npm:hono cache,9,@orval/core,npm
+npm:hono cache,10,file-entry-cache,npm
+npm:hono cache,11,hono-pino,npm
+npm:hono cache,12,@orval/axios,npm
+npm:hono cache,13,@orval/swr,npm
+npm:hono cache,14,@orval/zod,npm
+npm:hono cache,15,flat-cache,npm
+npm:hono cache,16,@hono/vite-dev-server,npm
+npm:hono cache,17,@orval/query,npm
+npm:hono cache,18,@orval/fetch,npm
+npm:hono cache,19,@orval/hono,npm
+npm:hono cache,20,@orval/mock,npm
+npm:hono cache,21,@scalar/hono-api-reference,npm
+npm:hono cache,22,@hono/zod-openapi,npm
+npm:hono cache,23,@bull-board/hono,npm
+npm:hono cache,24,@hono/vite-build,npm
+npm:hono cache,25,@modelcontextprotocol/hono,npm
+npm:koa cache,1,@types/koa-cache-control,npm
+npm:koa cache,2,koa-incache,npm
+npm:koa cache,3,koa-cache-it,npm
+npm:koa cache,4,koa-cache-router,npm
+npm:koa cache,5,koa-cache-control,npm
+npm:koa cache,6,@webtanzhi/koa-redis-cache,npm
+npm:koa cache,7,@ladjs/koa-cache-responses,npm
+npm:koa cache,8,koa-cache-lite,npm
+npm:koa cache,9,@opentelemetry/instrumentation-koa,npm
+npm:koa cache,10,koa-send,npm
+npm:koa cache,11,koa-compose,npm
+npm:koa cache,12,@koa/router,npm
+npm:koa cache,13,koa-convert,npm
+npm:koa cache,14,koa-static-cache,npm
+npm:koa cache,15,koa,npm
+npm:koa cache,16,koa-better-body,npm
+npm:koa cache,17,koa-static-resolver,npm
+npm:koa cache,18,lru-cache,npm
+npm:koa cache,19,koa-bodyparser,npm
+npm:koa cache,20,@koa/cors,npm
+npm:koa cache,21,koa-static,npm
+npm:koa cache,22,koa-body,npm
+npm:koa cache,23,file-entry-cache,npm
+npm:koa cache,24,koa-logger,npm
+npm:koa cache,25,koa-etag,npm
+crates:axum cache,1,rmcp,crates
+crates:axum cache,2,rmcp-macros,crates
+crates:axum cache,3,utoipa-swagger-ui,crates
+crates:axum cache,4,fastrace,crates
+crates:axum cache,5,gcloud-sdk,crates
+crates:axum cache,6,validators,crates
+crates:axum cache,7,tokio-rustls-acme,crates
+crates:axum cache,8,yawc,crates
+crates:axum cache,9,loco-rs,crates
+crates:axum cache,10,cargo-leptos,crates
+crates:axum cache,11,axum-otel-metrics,crates
+crates:axum cache,12,tower-sessions-moka-store,crates
+crates:axum cache,13,axum-valid,crates
+crates:axum cache,14,laravel-rust,crates
+crates:axum cache,15,omniparse,crates
+crates:axum cache,16,asupersync,crates
+crates:axum cache,17,rust-mcp-sdk,crates
+crates:axum cache,18,axum-htmx,crates
+crates:axum cache,19,axum-reverse-proxy,crates
+crates:axum cache,20,axum_session,crates
+crates:axum cache,21,axum-keycloak-auth,crates
+crates:axum cache,22,posthog,crates
+crates:axum cache,23,certon,crates
+crates:axum cache,24,sockudo-ws,crates
+crates:axum cache,25,autumn-macros,crates
+crates:actix cache,1,sqlx,crates
+crates:actix cache,2,moka,crates
+crates:actix cache,3,rmcp,crates
+crates:actix cache,4,rmcp-macros,crates
+crates:actix cache,5,utoipa-swagger-ui,crates
+crates:actix cache,6,actix-web-lab,crates
+crates:actix cache,7,cargo-leptos,crates
+crates:actix cache,8,axum-otel-metrics,crates
+crates:actix cache,9,rust-mcp-sdk,crates
+crates:actix cache,10,actix-web-rust-embed-responder,crates
+crates:actix cache,11,miniserve,crates
+crates:actix cache,12,captcha-rs,crates
+crates:actix cache,13,saml-rs,crates
+crates:actix cache,14,gamlastan,crates
+crates:actix cache,15,create-rust-app,crates
+crates:actix cache,16,create-rust-app_cli,crates
+crates:actix cache,17,torchbear,crates
+crates:actix cache,18,htsget-config,crates
+crates:actix cache,19,gemini-client-api,crates
+crates:actix cache,20,axum-governor,crates
+crates:actix cache,21,water_http,crates
+crates:actix cache,22,moka2,crates
+crates:actix cache,23,litellm-rs,crates
+crates:actix cache,24,sylphx,crates
+crates:actix cache,25,switchy_upnp,crates
+crates:tower cache,1,rmcp,crates
+crates:tower cache,2,rmcp-macros,crates
+crates:tower cache,3,fastrace,crates
+crates:tower cache,4,gcloud-sdk,crates
+crates:tower cache,5,http-cache,crates
+crates:tower cache,6,tower-ready-cache,crates
+crates:tower cache,7,mitts,crates
+crates:tower cache,8,dynamo-multimodal,crates
+crates:tower cache,9,axum-otel-metrics,crates
+crates:tower cache,10,tower-sessions-moka-store,crates
+crates:tower cache,11,asupersync,crates
+crates:tower cache,12,llm-multimodal,crates
+crates:tower cache,13,axum-htmx,crates
+crates:tower cache,14,axum-reverse-proxy,crates
+crates:tower cache,15,axum_session,crates
+crates:tower cache,16,axum-keycloak-auth,crates
+crates:tower cache,17,posthog,crates
+crates:tower cache,18,autumn-macros,crates
+crates:tower cache,19,autumn-web,crates
+crates:tower cache,20,tower-mcp-types,crates
+crates:tower cache,21,axum-response-cache,crates
+crates:tower cache,22,axum_session_auth,crates
+crates:tower cache,23,rustfs-erasure-codec,crates
+crates:tower cache,24,autumn-macros-support,crates
+crates:tower cache,25,liter-llm,crates
+crates:rocket cache,1,utoipa-swagger-ui,crates
+crates:rocket cache,2,vart,crates
+crates:rocket cache,3,validators,crates
+crates:rocket cache,4,axum-otel-metrics,crates
+crates:rocket cache,5,rust-mcp-sdk,crates
+crates:rocket cache,6,artmap,crates
+crates:rocket cache,7,captcha-rs,crates
+crates:rocket cache,8,saml-rs,crates
+crates:rocket cache,9,gdt-cpus,crates
+crates:rocket cache,10,rocket-include-handlebars,crates
+crates:rocket cache,11,rocket-cache-response,crates
+crates:rocket cache,12,rocket-include-tera,crates
+crates:rocket cache,13,rocket_async_compression,crates
+crates:rocket cache,14,rocket-client-addr,crates
+crates:rocket cache,15,jwks-client,crates
+crates:rocket cache,16,rocket-etagged-raw-response,crates
+crates:rocket cache,17,rocket-mongo-file-center-raw-response,crates
+crates:rocket cache,18,airone,crates
+crates:rocket cache,19,cargo-pgml-components,crates
+crates:rocket cache,20,rocket-file-cache,crates
+crates:rocket cache,21,rocket-jwt-authorization,crates
+crates:rocket cache,22,role-system,crates
+crates:rocket cache,23,axa,crates
+crates:rocket cache,24,ncryptf-rs,crates
+crates:rocket cache,25,fastapi-output,crates
+crates:warp cache,1,cubecl-common,crates
+crates:warp cache,2,cubecl-runtime,crates
+crates:warp cache,3,cubecl-macros,crates
+crates:warp cache,4,cubecl-core,crates
+crates:warp cache,5,cubecl,crates
+crates:warp cache,6,cubecl-wgpu,crates
+crates:warp cache,7,cubecl-cuda,crates
+crates:warp cache,8,cubecl-cpp,crates
+crates:warp cache,9,cubecl-macros-internal,crates
+crates:warp cache,10,cubecl-ir,crates
+crates:warp cache,11,cubecl-hip,crates
+crates:warp cache,12,cubecl-std,crates
+crates:warp cache,13,cubecl-opt,crates
+crates:warp cache,14,cubecl-cpu,crates
+crates:warp cache,15,cubecl-zspace,crates
+crates:warp cache,16,oneio,crates
+crates:warp cache,17,asupersync,crates
+crates:warp cache,18,cubecl-spirv,crates
+crates:warp cache,19,rust-mcp-sdk,crates
+crates:warp cache,20,cubecl-environment,crates
+crates:warp cache,21,cubecl-server,crates
+crates:warp cache,22,cubecl-monitoring,crates
+crates:warp cache,23,cubecl-llvm,crates
+crates:warp cache,24,cubecl-metal,crates
+crates:warp cache,25,zoxide,crates
+pypi:name filter (newest release first),1,nanocached-django,pypi
+pypi:name filter (newest release first),2,django-cachex,pypi
+pypi:name filter (newest release first),3,fastapi-cachex,pypi
+pypi:name filter (newest release first),4,fastapi-cache-toolkit,pypi
+pypi:name filter (newest release first),5,aiohttp-client-cache,pypi
+pypi:name filter (newest release first),6,django-vcache,pypi
+pypi:name filter (newest release first),7,django-elastipymemcache,pypi
+pypi:name filter (newest release first),8,fastapi-cache-stable,pypi
+pypi:name filter (newest release first),9,bottle-file-cache,pypi
+pypi:name filter (newest release first),10,django-llm-cache,pypi
+pypi:name filter (newest release first),11,django-cache-otp,pypi
+pypi:name filter (newest release first),12,django-ormcache,pypi
+pypi:name filter (newest release first),13,fastapi-cache-di,pypi
+pypi:name filter (newest release first),14,django-smart-cache-313,pypi
+pypi:name filter (newest release first),15,extended-fastapi-redis-cache,pypi
+pypi:name filter (newest release first),16,action0-django-acache,pypi
+pypi:name filter (newest release first),17,fastapi-cachekit,pypi
+pypi:name filter (newest release first),18,Flask-Caching,pypi
+pypi:name filter (newest release first),19,fastapi-intelligent-cache,pypi
+pypi:name filter (newest release first),20,django-never-cache,pypi
+pypi:name filter (newest release first),21,django-cachalot,pypi
+pypi:name filter (newest release first),22,flask-redis-cache,pypi
+pypi:name filter (newest release first),23,django-cache-cleaner,pypi
+pypi:name filter (newest release first),24,fastapi-caching-route,pypi
+pypi:name filter (newest release first),25,fastapi-semcache,pypi
+found_by_reading,0,http-cache-tower-server,crates
