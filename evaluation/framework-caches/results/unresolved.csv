@@ -1,0 +1,12 @@
+entry,url,reason
+awesome-nodejs:cacheable-request,https://github.com/lukechilds/cacheable-request,no manifest and no registry link
+awesome-rust:Curvine,https://github.com/CurvineIO/curvine,no manifest and no registry link
+awesome-rust:Hiqlite,https://github.com/sebadob/hiqlite,no manifest and no registry link
+awesome-rust:api7/aisix,https://github.com/api7/aisix,no manifest and no registry link
+awesome-rust:antiburn/antiburn,https://github.com/antiburn/antiburn,no manifest and no registry link
+awesome-rust:inbjo/MirrorProxy,https://github.com/inbjo/MirrorProxy,no manifest and no registry link
+awesome-rust:cachix/devenv,https://github.com/cachix/devenv,no manifest and no registry link
+awesome-rust:vercel/turborepo,https://github.com/vercel/turborepo,no manifest and no registry link
+awesome-rust:pegainfer-project/pegainfer,https://github.com/pegainfer-project/pegainfer,no manifest and no registry link
+awesome-rust:Depot Packages :heavy_dollar_sign:,https://depot.dev/docs/packages/cargo,not a repo or registry link
+awesome-rust:getnora-io/nora,https://github.com/getnora-io/nora,no manifest and no registry link

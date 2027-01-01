@@ -1,0 +1,126 @@
+source,rank,name,version,date,eco
+npm:express cache middleware,1,express-cache-tool,0.1.13,2016-11-04T03:56:15.413Z,npm
+npm:express cache middleware,2,cache-express,1.2.0,2026-03-05T19:58:17.232Z,npm
+npm:express cache middleware,3,@irrelon/cache-express,5.0.2,2026-11-09T22:33:44.269Z,npm
+npm:express cache middleware,4,express-caching-middleware,0.1.2,2019-12-23T16:20:07.918Z,npm
+npm:express cache middleware,5,express-cache-middleware,1.0.1,2019-04-18T21:16:15.329Z,npm
+npm:express cache middleware,6,nocache,4.0.0,2023-06-01T12:10:05.852Z,npm
+npm:express cache middleware,7,compression,1.8.2,2026-09-11T11:16:47.669Z,npm
+npm:express cache middleware,8,http-proxy-middleware,4.2.2,2026-11-15T14:57:42.125Z,npm
+npm:express cache middleware,9,express-rate-limit,8.7.6,2026-12-10T09:50:56.257Z,npm
+npm:express cache middleware,10,webpack-dev-middleware,8.10.0,2026-12-29T08:54:59.976Z,npm
+npm:express cache middleware,11,apicache,1.6.3,2021-10-25T15:58:01.920Z,npm
+npm:express cache middleware,12,express-basic-auth,1.2.1,2021-12-11T16:39:21.240Z,npm
+npm:express cache middleware,13,corser,2.0.1,2016-08-16T19:00:02.248Z,npm
+npm:express cache middleware,14,exegesis-express,4.0.0,2021-12-12T03:08:51.154Z,npm
+npm:express cache middleware,15,@rspack/dev-middleware,2.0.7,2026-12-22T11:23:13.577Z,npm
+npm:express cache middleware,16,aws-xray-sdk-express,3.12.0,2025-11-20T23:24:15.026Z,npm
+npm:express cache middleware,17,i18next-http-middleware,3.11.2,2026-12-04T12:19:53.280Z,npm
+npm:express cache middleware,18,@sap/xssec,4.16.0,2026-10-28T20:29:11.652Z,npm
+npm:express cache middleware,19,sirv,3.0.2,2025-09-03T22:05:27.662Z,npm
+npm:express cache middleware,20,express-http-proxy,2.1.2,2025-09-09T12:45:09.360Z,npm
+npm:express cache middleware,21,express-http-context,2.0.1,2025-04-19T22:46:55.302Z,npm
+npm:express cache middleware,22,@universal-middleware/express,0.6.3,2026-12-13T11:45:17.090Z,npm
+npm:express cache middleware,23,express-validator,7.3.2,2026-04-01T22:07:08.770Z,npm
+npm:express cache middleware,24,connect-history-api-fallback,2.0.0,2022-06-27T06:53:06.538Z,npm
+npm:express cache middleware,25,route-cache,0.8.1,2026-11-26T04:45:47.889Z,npm
+npm:koa cache middleware,1,koa-incache,0.6.0,2019-08-01T10:59:44.871Z,npm
+npm:koa cache middleware,2,koa,3.3.1,2026-12-17T06:01:48.544Z,npm
+npm:koa cache middleware,3,koa-compose,4.3.1,2026-12-19T09:28:15.245Z,npm
+npm:koa cache middleware,4,koa-convert,2.0.0,2020-09-10T18:43:41.324Z,npm
+npm:koa cache middleware,5,@types/koa-compose,3.2.9,2025-10-24T04:16:52.945Z,npm
+npm:koa cache middleware,6,koa-send,5.0.1,2020-07-08T16:27:55.116Z,npm
+npm:koa cache middleware,7,koa-connect,2.1.1,2026-02-10T13:47:03.470Z,npm
+npm:koa cache middleware,8,koa-logger,4.0.0,2025-06-13T00:44:51.813Z,npm
+npm:koa cache middleware,9,@as-integrations/koa,3.0.0,2026-08-08T02:56:18.563Z,npm
+npm:koa cache middleware,10,nocache,4.0.0,2023-06-01T12:10:05.852Z,npm
+npm:koa cache middleware,11,@koa/multer,4.0.0,2025-05-25T15:16:40.411Z,npm
+npm:koa cache middleware,12,graphql-playground-middleware-koa,1.6.22,2021-11-04T18:07:27.328Z,npm
+npm:koa cache middleware,13,@koa/cors,5.0.0,2023-12-11T01:53:57.232Z,npm
+npm:koa cache middleware,14,@koa/bodyparser,6.1.0,2026-01-24T16:45:58.018Z,npm
+npm:koa cache middleware,15,lws-range,4.0.1,2022-02-27T14:34:14.887Z,npm
+npm:koa cache middleware,16,koa-static,5.0.0,2018-06-19T02:53:06.437Z,npm
+npm:koa cache middleware,17,koa-body,8.0.1,2026-09-07T05:35:06.153Z,npm
+npm:koa cache middleware,18,koa-session,7.0.2,2025-01-19T09:35:19.561Z,npm
+npm:koa cache middleware,19,compression,1.8.2,2026-09-11T11:16:47.669Z,npm
+npm:koa cache middleware,20,koa-mount,4.2.0,2025-04-27T08:01:43.197Z,npm
+npm:koa cache middleware,21,@opentelemetry/instrumentation-koa,0.75.0,2026-12-16T19:35:52.545Z,npm
+npm:koa cache middleware,22,lws-static,3.1.2,2026-10-16T15:36:09.847Z,npm
+npm:koa cache middleware,23,koa-helmet,9.0.0,2025-12-28T21:10:49.178Z,npm
+npm:koa cache middleware,24,@types/koa-static,4.0.4,2023-11-07T09:25:40.700Z,npm
+npm:koa cache middleware,25,koa-compress,5.3.0,2026-11-10T00:09:09.762Z,npm
+npm:fastify cache middleware,1,@fastify/middie,9.4.1,2026-12-25T14:25:15.391Z,npm
+npm:fastify cache middleware,2,@fastify/helmet,13.2.1,2026-12-04T14:39:48.196Z,npm
+npm:fastify cache middleware,3,@fastify/accept-negotiator,2.1.4,2026-12-22T20:12:50.744Z,npm
+npm:fastify cache middleware,4,nocache,4.0.0,2023-06-01T12:10:05.852Z,npm
+npm:fastify cache middleware,5,fastify-plugin,6.0.1,2026-10-10T10:14:16.013Z,npm
+npm:fastify cache middleware,6,tsoa,7.0.0-rc.0,2026-11-15T21:19:11.411Z,npm
+npm:fastify cache middleware,7,fastify-jwt-jwks,3.1.2,2026-08-21T08:28:45.762Z,npm
+npm:fastify cache middleware,8,@fastify/error,5.0.0,2026-12-05T18:01:57.300Z,npm
+npm:fastify cache middleware,9,@fastify/ajv-compiler,5.0.0,2026-12-09T15:12:41.170Z,npm
+npm:fastify cache middleware,10,compression,1.8.2,2026-09-11T11:16:47.669Z,npm
+npm:fastify cache middleware,11,@fastify/view,12.0.1,2026-10-08T16:25:27.901Z,npm
+npm:fastify cache middleware,12,@fastify/send,4.2.1,2026-11-02T22:38:42.521Z,npm
+npm:fastify cache middleware,13,@fastify/cors,11.4.3,2026-11-13T10:29:05.098Z,npm
+npm:fastify cache middleware,14,@fastify/caching,9.0.7,2026-12-19T10:28:17.108Z,npm
+npm:fastify cache middleware,15,@fastify/formbody,9.0.2,2026-11-14T18:18:17.255Z,npm
+npm:fastify cache middleware,16,@fastify/static,11.0.0,2026-11-26T11:08:40.864Z,npm
+npm:fastify cache middleware,17,@fastify/cookie,11.1.6,2026-12-16T14:28:12.101Z,npm
+npm:fastify cache middleware,18,@fastify/swagger,9.10.0,2026-12-10T16:02:45.459Z,npm
+npm:fastify cache middleware,19,@fastify/websocket,11.3.8,2026-12-01T09:27:15.988Z,npm
+npm:fastify cache middleware,20,@fastify/rate-limit,11.3.1,2026-12-21T08:19:03.571Z,npm
+npm:fastify cache middleware,21,fastify,5.12.10,2026-12-15T17:45:09.906Z,npm
+npm:fastify cache middleware,22,@fastify/vite,10.2.1,2026-12-22T21:49:33.876Z,npm
+npm:fastify cache middleware,23,@fastify/multipart,10.1.10,2026-12-12T09:04:37.520Z,npm
+npm:fastify cache middleware,24,@fastify/swagger-ui,6.1.5,2026-11-20T18:18:22.436Z,npm
+npm:fastify cache middleware,25,@fastify/otel,1.0.3,2026-12-09T11:06:40.421Z,npm
+npm:hapi cache middleware,1,@opentelemetry/instrumentation-hapi,0.73.0,2026-12-16T19:38:42.519Z,npm
+npm:hapi cache middleware,2,nocache,4.0.0,2023-06-01T12:10:05.852Z,npm
+npm:hapi cache middleware,3,@hapi/hoek,11.0.8,2026-12-18T14:50:08.767Z,npm
+npm:hapi cache middleware,4,compression,1.8.2,2026-09-11T11:16:47.669Z,npm
+npm:hapi cache middleware,5,hapi-rate-limit,8.0.0,2025-08-07T15:26:01.526Z,npm
+npm:hapi cache middleware,6,@hapi/catbox-object,3.0.1,2023-02-11T20:43:34.926Z,npm
+npm:hapi cache middleware,7,@hapi/topo,6.0.2,2023-03-11T11:07:20.741Z,npm
+npm:hapi cache middleware,8,@hapi/catbox-memory,6.0.2,2024-06-12T07:47:00.916Z,npm
+npm:hapi cache middleware,9,cls-rtracer,3.0.0,2026-12-13T12:36:59.529Z,npm
+npm:hapi cache middleware,10,@hapi/catbox,12.1.1,2023-02-11T20:37:43.892Z,npm
+npm:hapi cache middleware,11,@hapi/validate,2.0.1,2023-02-11T18:44:37.647Z,npm
+npm:hapi cache middleware,12,lru-cache,11.6.9,2027-01-01T03:00:02.923Z,npm
+npm:hapi cache middleware,13,@hapi/h2o2,10.0.4,2023-09-20T12:18:56.622Z,npm
+npm:hapi cache middleware,14,@hapi/bourne,4.0.1,2026-07-02T14:05:33.476Z,npm
+npm:hapi cache middleware,15,hapi-swagger,17.3.2,2024-12-10T03:09:20.912Z,npm
+npm:hapi cache middleware,16,@hapi/boom,10.0.1,2023-02-11T17:40:55.984Z,npm
+npm:hapi cache middleware,17,apicache,1.6.3,2021-10-25T15:58:01.920Z,npm
+npm:hapi cache middleware,18,file-entry-cache,11.1.7,2026-12-18T22:17:11.883Z,npm
+npm:hapi cache middleware,19,@hapi/cryptiles,6.0.3,2025-12-11T11:40:52.283Z,npm
+npm:hapi cache middleware,20,@hapi/wreck,18.1.4,2026-12-21T12:52:00.236Z,npm
+npm:hapi cache middleware,21,@hapi/content,6.0.4,2026-12-18T09:32:33.646Z,npm
+npm:hapi cache middleware,22,@hapi/b64,6.0.2,2026-12-18T12:56:16.517Z,npm
+npm:hapi cache middleware,23,http-proxy-middleware,4.2.2,2026-11-15T14:57:42.125Z,npm
+npm:hapi cache middleware,24,hapi-pino,13.0.0,2025-09-02T15:54:01.026Z,npm
+npm:hapi cache middleware,25,webpack-dev-middleware,8.10.0,2026-12-29T08:54:59.976Z,npm
+crates:cache middleware,1,reqwest-middleware,0.5.2,2026-05-19T15:11:50.613768Z,crates
+crates:cache middleware,2,rmcp,3.17.1,2026-12-28T19:05:11.064699Z,crates
+crates:cache middleware,3,rmcp-macros,3.17.1,2026-12-28T19:04:49.06998Z,crates
+crates:cache middleware,4,metered-macro,0.10.0-rc.1,2026-08-04T16:21:37.515311Z,crates
+crates:cache middleware,5,metered,0.10.0-rc.1,2026-08-04T16:32:58.411261Z,crates
+crates:cache middleware,6,gcloud-sdk,0.35.0,2026-12-28T13:43:37.047736Z,crates
+crates:cache middleware,7,schema_registry_converter,6.1.0,2026-11-26T08:48:15.826329Z,crates
+crates:cache middleware,8,salvo-jwt-auth,2.0.0-rc.5,2026-12-31T11:48:58.808882Z,crates
+crates:cache middleware,9,http-cache,1.0.0-alpha.11,2026-12-17T02:11:01.330441Z,crates
+crates:cache middleware,10,http-cache-reqwest,1.0.0-alpha.11,2026-11-11T18:56:54.086786Z,crates
+crates:cache middleware,11,salvo-proxy,2.0.0-rc.5,2026-12-31T11:49:47.052737Z,crates
+crates:cache middleware,12,actix-web-lab,0.30.3,2026-12-28T20:05:06.26334Z,crates
+crates:cache middleware,13,salvo-cache,2.0.0-rc.5,2026-12-31T11:49:56.176618Z,crates
+crates:cache middleware,14,iron,0.6.1,2019-08-14T18:28:22.400965Z,crates
+crates:cache middleware,15,smg-wasm,2.0.1,2026-12-24T22:29:23.554336Z,crates
+crates:cache middleware,16,loco-rs,1.4.0,2026-11-30T06:29:40.289186Z,crates
+crates:cache middleware,17,axum-otel-metrics,0.15.0,2026-12-15T05:40:55.137061Z,crates
+crates:cache middleware,18,asupersync,0.7.0,2026-11-21T14:41:03.091515Z,crates
+crates:cache middleware,19,r3bl_tui,0.7.8,2026-01-23T22:04:48.630056Z,crates
+crates:cache middleware,20,lonkero,3.7.3,2026-03-02T23:12:02.958203Z,crates
+crates:cache middleware,21,metered-core,0.10.0-rc.1,2026-08-04T16:22:31.962864Z,crates
+crates:cache middleware,22,metered-om,0.10.0-rc.1,2026-08-04T16:22:38.917642Z,crates
+crates:cache middleware,23,metered-telemetry-tokio,0.10.0-rc.1,2026-08-04T16:22:52.223433Z,crates
+crates:cache middleware,24,metered-telemetry-process,0.10.0-rc.1,2026-08-04T16:22:58.183577Z,crates
+crates:cache middleware,25,metered-tracing,0.10.0-rc.1,2026-08-04T16:22:46.666002Z,crates

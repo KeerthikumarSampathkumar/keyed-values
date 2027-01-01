@@ -1,0 +1,155 @@
+id,eco,name,source_order,decision,reason,note
+crates:cacache,crates,cacache,0,exclude,store_only,registry description: on-disk content-addressable cache
+crates:cached,crates,cached,0,exclude,not_http_response_cache,registry description: function memoization and generic cache types
+crates:cargo-cache,crates,cargo-cache,0,exclude,not_http_response_cache,"registry description: Manage cargo cache ($CARGO_HOME or ~/.cargo/), show sizes and remove directories selectively"
+crates:cargo-chef,crates,cargo-chef,0,exclude,not_http_response_cache,registry description: A cargo sub-command to build project dependencies for optimal Docker layer caching.
+pypi:dj-control-room,pypi,dj-control-room,0,exclude,not_http_response_cache,registry description: The control room for your Django app
+pypi:django-cachalot,pypi,django-cachalot,0,exclude,orm_query_cache,registry description: caches Django ORM queries
+pypi:django-cacheops,pypi,django-cacheops,0,exclude,orm_query_cache,registry description: ORM cache with invalidation
+pypi:django-redis,pypi,django-redis,0,exclude,store_only,"registry description: Redis cache backend for Django (a store, not a response cache)"
+pypi:django-smart-ratelimit,pypi,django-smart-ratelimit,0,exclude,not_http_response_cache,registry description: A flexible and efficient rate limiting library for Django applications
+pypi:django_compressor,pypi,django_compressor,0,exclude,not_http_response_cache,registry description: Compresses linked and inline JavaScript or CSS into single cached files.
+pypi:fastapi-cache,pypi,fastapi-cache,0,exclude,store_only,README read: manual get/set on a Redis backend inside the endpoint; no automatic response caching
+pypi:fastapi-cache2,pypi,fastapi-cache2,0,keep,ok,"README quick-start: @cache() decorator on a FastAPI endpoint, in-memory backend available"
+pypi:Flask-Caching,pypi,Flask-Caching,0,keep,ok,README is short and points to docs; quick-start is in the repo docs/ folder (Addendum 2 clarification 2)
+crates:fyro_db,crates,fyro_db,0,exclude,no_install,registry lookup failed: <HTTPError 404: 'Not Found'>
+crates:hitbox,crates,hitbox,0,exclude,key_not_computed_by_package,"README read: the user must declare the key parts (method, path extractors); no default key"
+crates:http-cache,crates,http-cache,0,exclude,client_http_cache,README read: client-side RFC cache middleware; server-side crate is separate (http-cache-tower-server)
+crates:kache,crates,kache,0,exclude,not_http_response_cache,"registry description: Compiler cache for Rust, C/C++ and CUDA, with S3, GCS, shared-filesystem and OCI remotes."
+crates:lean-ctx,crates,lean-ctx,0,exclude,not_http_response_cache,"registry description: LeanCTX | OSS: the open-source runtime for the Context Gateway for AI agents. CLI, MCP server, and supported p"
+crates:lru,crates,lru,0,exclude,store_only,registry description: LRU cache implementation
+crates:memcache,crates,memcache,0,exclude,store_only,registry description: memcached client
+npm:memoize,npm,memoize,0,exclude,not_http_response_cache,registry description: function memoization
+crates:mitts,crates,mitts,0,exclude,not_http_response_cache,registry description: Rust-first build and package tooling with a shared artifact cache
+crates:moka,crates,moka,0,exclude,store_only,registry description: concurrent cache library
+crates:pgcache,crates,pgcache,0,exclude,no_install,registry lookup failed: <HTTPError 404: 'Not Found'>
+crates:salsa,crates,salsa,0,exclude,not_http_response_cache,"registry description: A generic framework for on-demand, incrementalized computation (experimental)"
+crates:sccache,crates,sccache,0,exclude,not_http_response_cache,registry description: Sccache is a ccache-like tool. It is used as a compiler wrapper and avoids compilation when possible. Sccache 
+crates:stretto,crates,stretto,0,exclude,store_only,registry description: memory-bound cache library
+crates:toktrack,crates,toktrack,0,exclude,no_install,registry lookup failed: <HTTPError 404: 'Not Found'>
+npm:@as-integrations/koa,npm,@as-integrations/koa,1,exclude,not_http_response_cache,registry description: Apollo server integration for koa framework
+npm:@fastify/accept-negotiator,npm,@fastify/accept-negotiator,1,exclude,not_http_response_cache,registry description: a negotiator for the accept-headers
+npm:@fastify/ajv-compiler,npm,@fastify/ajv-compiler,1,exclude,not_http_response_cache,registry description: Build and manage the AJV instances for the fastify framework
+npm:@fastify/caching,npm,@fastify/caching,1,exclude,store_only,README read: manages cache-control headers and exposes fastify.cache.get/set for manual use; no automatic response caching
+npm:@fastify/cookie,npm,@fastify/cookie,1,exclude,not_http_response_cache,registry description: Plugin for fastify to add support for cookies
+npm:@fastify/cors,npm,@fastify/cors,1,exclude,not_http_response_cache,registry description: Fastify CORS
+npm:@fastify/error,npm,@fastify/error,1,exclude,not_http_response_cache,"registry description: A small utility, used by Fastify itself, for generating consistent error objects across your codebase and plug"
+npm:@fastify/formbody,npm,@fastify/formbody,1,exclude,not_http_response_cache,registry description: A module for Fastify to parse x-www-form-urlencoded bodies
+npm:@fastify/helmet,npm,@fastify/helmet,1,exclude,not_http_response_cache,registry description: Important security headers for Fastify
+npm:@fastify/middie,npm,@fastify/middie,1,exclude,not_http_response_cache,registry description: Middleware engine for Fastify
+npm:@fastify/multipart,npm,@fastify/multipart,1,exclude,not_http_response_cache,registry description: Multipart plugin for Fastify
+npm:@fastify/otel,npm,@fastify/otel,1,exclude,not_http_response_cache,registry description: Official Fastify OpenTelemetry Instrumentation
+npm:@fastify/rate-limit,npm,@fastify/rate-limit,1,exclude,not_http_response_cache,registry description: A low overhead rate limiter for your routes
+npm:@fastify/send,npm,@fastify/send,1,exclude,not_http_response_cache,registry description: Better streaming static file server with Range and conditional-GET support
+npm:@fastify/static,npm,@fastify/static,1,exclude,not_http_response_cache,registry description: Plugin for serving static files as fast as possible.
+npm:@fastify/swagger,npm,@fastify/swagger,1,exclude,not_http_response_cache,"registry description: Serve Swagger/OpenAPI documentation for Fastify, supporting dynamic generation"
+npm:@fastify/swagger-ui,npm,@fastify/swagger-ui,1,exclude,not_http_response_cache,registry description: Serve Swagger-ui for Fastify
+npm:@fastify/view,npm,@fastify/view,1,exclude,not_http_response_cache,registry description: Template plugin for Fastify
+npm:@fastify/vite,npm,@fastify/vite,1,exclude,not_http_response_cache,registry description: Official Fastify plugin for Vite integration.
+npm:@fastify/websocket,npm,@fastify/websocket,1,exclude,not_http_response_cache,registry description: basic websocket support for fastify
+npm:@hapi/b64,npm,@hapi/b64,1,exclude,not_http_response_cache,registry description: Base64 streaming encoder and decoder
+npm:@hapi/boom,npm,@hapi/boom,1,exclude,not_http_response_cache,registry description: HTTP-friendly error objects
+npm:@hapi/bourne,npm,@hapi/bourne,1,exclude,not_http_response_cache,registry description: JSON parse with prototype poisoning protection
+npm:@hapi/catbox,npm,@hapi/catbox,1,exclude,store_only,registry description: multi-strategy object caching service
+npm:@hapi/catbox-memory,npm,@hapi/catbox-memory,1,exclude,store_only,registry description: memory adapter for catbox
+npm:@hapi/catbox-object,npm,@hapi/catbox-object,1,exclude,store_only,registry description: memory object adapter for catbox
+npm:@hapi/content,npm,@hapi/content,1,exclude,not_http_response_cache,registry description: HTTP Content-* headers parsing
+npm:@hapi/cryptiles,npm,@hapi/cryptiles,1,exclude,not_http_response_cache,registry description: General purpose crypto utilities
+npm:@hapi/h2o2,npm,@hapi/h2o2,1,exclude,not_http_response_cache,registry description: Proxy handler plugin for hapi.js
+npm:@hapi/hoek,npm,@hapi/hoek,1,exclude,not_http_response_cache,registry description: General purpose node utilities
+npm:@hapi/topo,npm,@hapi/topo,1,exclude,not_http_response_cache,registry description: Topological sorting with grouping support
+npm:@hapi/validate,npm,@hapi/validate,1,exclude,not_http_response_cache,registry description: Object schema validation
+npm:@hapi/wreck,npm,@hapi/wreck,1,exclude,not_http_response_cache,registry description: HTTP Client Utilities
+npm:@irrelon/cache-express,npm,@irrelon/cache-express,1,keep,ok,README quick-start: expressCache({cache: new MemoryCache()}) on a route
+npm:@koa/bodyparser,npm,@koa/bodyparser,1,exclude,not_http_response_cache,registry description: Koa body parsing middleware
+npm:@koa/cors,npm,@koa/cors,1,exclude,not_http_response_cache,registry description: Cross-Origin Resource Sharing(CORS) for koa
+npm:@koa/multer,npm,@koa/multer,1,exclude,not_http_response_cache,registry description: Route middleware for Koa that handles `multipart/form-data` using multer
+npm:@opentelemetry/instrumentation-hapi,npm,@opentelemetry/instrumentation-hapi,1,exclude,not_http_response_cache,registry description: OpenTelemetry instrumentation for `@hapi/hapi` http web application framework
+npm:@opentelemetry/instrumentation-koa,npm,@opentelemetry/instrumentation-koa,1,exclude,not_http_response_cache,registry description: OpenTelemetry instrumentation for `koa` http web application framework
+npm:@rspack/dev-middleware,npm,@rspack/dev-middleware,1,exclude,not_http_response_cache,registry description: A development middleware for Rspack
+npm:@sap/xssec,npm,@sap/xssec,1,exclude,not_http_response_cache,registry description: XS Advanced Container Security API for node.js
+npm:@types/koa-compose,npm,@types/koa-compose,1,exclude,not_http_response_cache,registry description: TypeScript definitions for koa-compose
+npm:@types/koa-static,npm,@types/koa-static,1,exclude,not_http_response_cache,registry description: TypeScript definitions for koa-static
+npm:@universal-middleware/express,npm,@universal-middleware/express,1,exclude,not_http_response_cache,registry description: Express adapter for universal middlewares
+crates:actix-web-lab,crates,actix-web-lab,1,exclude,not_http_response_cache,registry description: In-progress extractors and middleware for Actix Web
+npm:apicache,npm,apicache,1,keep,ok,"README quick-start: cache('5 minutes') on an Express route, in-memory store default"
+crates:asupersync,crates,asupersync,1,exclude,not_http_response_cache,"registry description: Spec-first, cancel-correct, capability-secure async runtime for Rust."
+npm:aws-xray-sdk-express,npm,aws-xray-sdk-express,1,exclude,not_http_response_cache,registry description: AWS X-Ray Middleware for Express (Javascript)
+crates:axum-otel-metrics,crates,axum-otel-metrics,1,exclude,not_http_response_cache,registry description: axum OpenTelemetry metrics middleware with OTLP exporter
+npm:cache-express,npm,cache-express,1,keep,ok,"README quick-start: expressCache({}) on a route, in-memory default"
+npm:cls-rtracer,npm,cls-rtracer,1,exclude,not_http_response_cache,"registry description: Express & Koa middlewares and Fastify & Hapi plugins for CLS-based request id generation, batteries included"
+npm:compression,npm,compression,1,exclude,not_http_response_cache,registry description: response compression middleware
+npm:connect-history-api-fallback,npm,connect-history-api-fallback,1,exclude,not_http_response_cache,registry description: Provides a fallback for non-existing directories so that the HTML 5 history API can be used.
+npm:corser,npm,corser,1,exclude,stale,latest release 2016-08-16 is before 2021-01-01 (script rule)
+npm:exegesis-express,npm,exegesis-express,1,exclude,not_http_response_cache,registry description: Express middleware to handle OpenAPI 3.x.
+npm:express-basic-auth,npm,express-basic-auth,1,exclude,not_http_response_cache,registry description: Plug & play basic auth middleware for express
+npm:express-cache-middleware,npm,express-cache-middleware,1,exclude,stale,latest release 2019-04-18 is before 2021-01-01 (script rule)
+npm:express-cache-tool,npm,express-cache-tool,1,exclude,stale,latest release 2016-11-04 is before 2021-01-01 (script rule)
+npm:express-caching-middleware,npm,express-caching-middleware,1,exclude,stale,latest release 2019-12-23 is before 2021-01-01 (script rule)
+npm:express-http-context,npm,express-http-context,1,exclude,not_http_response_cache,registry description: Get and set request-scoped context anywhere
+npm:express-http-proxy,npm,express-http-proxy,1,exclude,not_http_response_cache,registry description: http proxy middleware for express
+npm:express-rate-limit,npm,express-rate-limit,1,exclude,not_http_response_cache,registry description: Basic IP rate-limiting middleware for Express. Use to limit repeated requests to public APIs and/or endpoints 
+npm:express-validator,npm,express-validator,1,exclude,not_http_response_cache,registry description: Express middleware for the validator module.
+npm:fastify,npm,fastify,1,exclude,not_http_response_cache,"registry description: Fast and low overhead web framework, for Node.js"
+npm:fastify-jwt-jwks,npm,fastify-jwt-jwks,1,exclude,not_http_response_cache,registry description: JWT JWKS verification plugin for Fastify
+npm:fastify-plugin,npm,fastify-plugin,1,exclude,not_http_response_cache,registry description: Plugin helper for Fastify
+npm:file-entry-cache,npm,file-entry-cache,1,exclude,store_only,registry description: file metadata cache
+crates:gcloud-sdk,crates,gcloud-sdk,1,exclude,not_http_response_cache,registry description: Async Google gRPC APIs and the client implementation hiding complexity of GCP authentication based on Tonic mi
+npm:graphql-playground-middleware-koa,npm,graphql-playground-middleware-koa,1,exclude,not_http_response_cache,"registry description: GraphQL IDE for better development workflows (GraphQL Subscriptions, interactive docs & collaboration)."
+npm:hapi-pino,npm,hapi-pino,1,exclude,not_http_response_cache,registry description: Hapi plugin for the Pino logger 
+npm:hapi-rate-limit,npm,hapi-rate-limit,1,exclude,not_http_response_cache,registry description: Rate limiting plugin for hapi
+npm:hapi-swagger,npm,hapi-swagger,1,exclude,not_http_response_cache,registry description: A swagger documentation UI generator plugin for hapi
+crates:http-cache-reqwest,crates,http-cache-reqwest,1,exclude,client_http_cache,registry description: http-cache middleware for the reqwest client
+npm:http-proxy-middleware,npm,http-proxy-middleware,1,exclude,not_http_response_cache,"registry description: The one-liner node.js proxy middleware for connect, express, next.js and more"
+npm:i18next-http-middleware,npm,i18next-http-middleware,1,exclude,not_http_response_cache,registry description: i18next-http-middleware is a middleware to be used with Node.js web frameworks like express or Fastify and als
+crates:iron,crates,iron,1,exclude,stale,latest release 2019-08-14 is before 2021-01-01 (script rule)
+npm:koa,npm,koa,1,exclude,not_http_response_cache,registry description: Koa web app framework
+npm:koa-body,npm,koa-body,1,exclude,not_http_response_cache,"registry description: A Koa body parser middleware. Supports multipart, urlencoded and JSON request bodies."
+npm:koa-compose,npm,koa-compose,1,exclude,not_http_response_cache,registry description: compose Koa middleware
+npm:koa-compress,npm,koa-compress,1,exclude,not_http_response_cache,"registry description: Koa middleware that compresses HTTP responses with zstd, Brotli, gzip, or deflate"
+npm:koa-connect,npm,koa-connect,1,exclude,not_http_response_cache,registry description: Use Connect/Express middleware in Koa
+npm:koa-convert,npm,koa-convert,1,exclude,stale,latest release 2020-09-10 is before 2021-01-01 (script rule)
+npm:koa-helmet,npm,koa-helmet,1,exclude,not_http_response_cache,registry description: Security header middleware collection for koa
+npm:koa-incache,npm,koa-incache,1,exclude,stale,latest release 2019-08-01 is before 2021-01-01 (script rule)
+npm:koa-logger,npm,koa-logger,1,exclude,not_http_response_cache,registry description: Logging middleware for koa
+npm:koa-mount,npm,koa-mount,1,exclude,not_http_response_cache,registry description: Mounting middleware for koa
+npm:koa-send,npm,koa-send,1,exclude,stale,latest release 2020-07-08 is before 2021-01-01 (script rule)
+npm:koa-session,npm,koa-session,1,exclude,not_http_response_cache,registry description: Koa cookie session middleware with external store support
+npm:koa-static,npm,koa-static,1,exclude,stale,latest release 2018-06-19 is before 2021-01-01 (script rule)
+crates:loco-rs,crates,loco-rs,1,exclude,not_http_response_cache,registry description: The one-person framework for Rust
+crates:lonkero,crates,lonkero,1,exclude,not_http_response_cache,"registry description: Web scanner built for actual pentests. Fast, modular, Rust."
+npm:lru-cache,npm,lru-cache,1,exclude,store_only,registry description: in-process cache object
+npm:lws-range,npm,lws-range,1,exclude,not_http_response_cache,registry description: Adds support for HTTP Range Requests to lws
+npm:lws-static,npm,lws-static,1,exclude,not_http_response_cache,registry description: Lws middleware wrapper for koa-static
+crates:metered,crates,metered,1,exclude,not_http_response_cache,"registry description: Fast, ergonomic metrics for Rust! The one-dependency facade over the metered workspace: the core model re-expo"
+crates:metered-core,crates,metered-core,1,exclude,not_http_response_cache,"registry description: The core metric model of metered (state, composition, schema/values), consumed through the `metered` facade or"
+crates:metered-macro,crates,metered-macro,1,exclude,not_http_response_cache,"registry description: The derive macros of the metered metric library (MetricTree, LabelSet, SpanLabels), consumed through the `mete"
+crates:metered-om,crates,metered-om,1,exclude,not_http_response_cache,"registry description: OpenMetrics text exposition (encoder, incremental renderer, parser) for the metered crate. The instrumentation"
+crates:metered-telemetry-process,crates,metered-telemetry-process,1,exclude,not_http_response_cache,"registry description: Standard process telemetry (CPU, memory, file descriptors) as metered MetricTree values."
+crates:metered-telemetry-tokio,crates,metered-telemetry-tokio,1,exclude,not_http_response_cache,registry description: Tokio runtime and task telemetry as metered MetricTree values.
+crates:metered-tracing,crates,metered-tracing,1,exclude,not_http_response_cache,registry description: Tracing subscriber layers that export span telemetry as metered MetricTree values.
+npm:nocache,npm,nocache,1,exclude,not_http_response_cache,registry description: middleware that disables client caching (sets headers)
+crates:r3bl_tui,crates,r3bl_tui,1,exclude,not_http_response_cache,"registry description: TUI library to build modern apps inspired by React, Elm, with Flexbox, CSS, editor component, emoji support, a"
+crates:reqwest-middleware,crates,reqwest-middleware,1,exclude,client_http_cache,registry description: client middleware wrapper for reqwest
+crates:rmcp,crates,rmcp,1,exclude,not_http_response_cache,registry description: Rust SDK for Model Context Protocol
+crates:rmcp-macros,crates,rmcp-macros,1,exclude,not_http_response_cache,registry description: Rust SDK for Model Context Protocol macros library
+npm:route-cache,npm,route-cache,1,keep,ok,README quick-start: routeCache.cacheSeconds(20) on a route; README names a default key (read for qualification only)
+crates:salvo-cache,crates,salvo-cache,1,keep,ok,crate README is the generic Salvo one; quick-start is in the crate docs in source (Addendum 2 clarification 2)
+crates:salvo-jwt-auth,crates,salvo-jwt-auth,1,exclude,not_http_response_cache,registry description: Jwt auth support for salvo web server framework. 
+crates:salvo-proxy,crates,salvo-proxy,1,exclude,not_http_response_cache,registry description: HTTP proxy support for the Salvo web server framework. Provides flexible proxy middleware for forwarding reque
+crates:schema_registry_converter,crates,schema_registry_converter,1,exclude,not_http_response_cache,"registry description: Encode/decode Avro, Protobuf and JSON Schema data from/to Kafka using the Confluent Schema Registry"
+npm:sirv,npm,sirv,1,exclude,not_http_response_cache,registry description: The optimized & lightweight middleware for serving requests to static assets
+crates:smg-wasm,crates,smg-wasm,1,exclude,not_http_response_cache,registry description: WebAssembly runtime and module management for Shepherd Model Gateway
+npm:tsoa,npm,tsoa,1,exclude,not_http_response_cache,registry description: Build swagger-compliant REST APIs using TypeScript and Node
+npm:webpack-dev-middleware,npm,webpack-dev-middleware,1,exclude,not_http_response_cache,registry description: A development middleware for webpack
+list:awesome-nodejs:cacheable-request,,cacheable-request,0,exclude,client_http_cache,list description: wraps native HTTP requests with cache support (client side)
+list:awesome-rust:Curvine,,Curvine,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:Hiqlite,,Hiqlite,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:api7/aisix,,api7/aisix,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:antiburn/antiburn,,antiburn/antiburn,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:inbjo/MirrorProxy,,inbjo/MirrorProxy,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:cachix/devenv,,cachix/devenv,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:vercel/turborepo,,vercel/turborepo,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:pegainfer-project/pegainfer,,pegainfer-project/pegainfer,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)
+list:awesome-rust:Depot Packages :heavy_dollar_sign:,,Depot Packages :heavy_dollar_sign:,0,exclude,no_install,list entry resolves to no registry package (not a repo or registry link)
+list:awesome-rust:getnora-io/nora,,getnora-io/nora,0,exclude,no_install,list entry resolves to no registry package (no manifest and no registry link)

@@ -1,0 +1,8 @@
+id,eco,name,source_order,decision,reason,note
+pypi:fastapi-cache2,pypi,fastapi-cache2,0,keep,ok,"README quick-start: @cache() decorator on a FastAPI endpoint, in-memory backend available"
+pypi:Flask-Caching,pypi,Flask-Caching,0,keep,ok,README is short and points to docs; quick-start is in the repo docs/ folder (Addendum 2 clarification 2)
+npm:@irrelon/cache-express,npm,@irrelon/cache-express,1,keep,ok,README quick-start: expressCache({cache: new MemoryCache()}) on a route
+npm:apicache,npm,apicache,1,keep,ok,"README quick-start: cache('5 minutes') on an Express route, in-memory store default"
+npm:cache-express,npm,cache-express,1,keep,ok,"README quick-start: expressCache({}) on a route, in-memory default"
+npm:route-cache,npm,route-cache,1,keep,ok,README quick-start: routeCache.cacheSeconds(20) on a route; README names a default key (read for qualification only)
+crates:salvo-cache,crates,salvo-cache,1,keep,ok,crate README is the generic Salvo one; quick-start is in the crate docs in source (Addendum 2 clarification 2)
