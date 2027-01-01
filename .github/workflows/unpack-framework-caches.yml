@@ -1,0 +1,31 @@
+# Put this file in the repo at .github/workflows/unpack-framework-caches.yml
+# Then upload ONLY framework-caches-probe.zip into a folder named "incoming" (incoming/framework-caches-probe.zip).
+# The workflow unzips it into evaluation/framework-caches/, checks the hashes, deletes the zip and commits.
+name: unpack-framework-caches
+on:
+  push:
+    paths: ["incoming/framework-caches-probe.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and verify
+        run: |
+          set -euo pipefail
+          unzip -q incoming/framework-caches-probe.zip -d /tmp/x
+          cp -r /tmp/x/framework-caches/. evaluation/framework-caches/
+          cd evaluation/framework-caches
+          sha256sum -c SCRIPTS4.sha256
+          (cd probe_run && sha256sum -c PROBE_FILES.sha256 | grep -v ': OK$' || true) | tee /tmp/bad.txt
+          test ! -s /tmp/bad.txt
+      - name: Commit
+        run: |
+          git rm -q incoming/framework-caches-probe.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evaluation/framework-caches
+          git commit -m "framework-caches: probe stage, results, addendum 4 (unpacked from zip)"
+          git push
