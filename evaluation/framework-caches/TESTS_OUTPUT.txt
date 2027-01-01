@@ -1,0 +1,172 @@
+PASS S1 url-only: query -> separate
+PASS S1 url-only: authorization -> shared
+PASS S1 url-only: cookie -> shared
+PASS S1 url-only: x_tenant -> shared
+PASS S1 url-only: accept -> shared
+PASS S1 url-only: accept_language -> shared
+PASS S1 url-only: accept_encoding -> shared
+PASS S1 url-only: host -> shared
+PASS S1 url-only: x_forwarded_proto -> shared
+PASS S1 url-only: method_head -> shared
+PASS S1 url-only: body_post -> not cached
+PASS S1 url-only: path_case -> separate
+PASS S1 url-only: trailing_slash -> separate
+PASS S1 url-only: vary_honoured -> shared
+PASS S2 full key: query -> separate
+PASS S2 full key: authorization -> separate
+PASS S2 full key: cookie -> separate
+PASS S2 full key: x_tenant -> separate
+PASS S2 full key: accept -> separate
+PASS S2 full key: accept_language -> separate
+PASS S2 full key: accept_encoding -> separate
+PASS S2 full key: host -> separate
+PASS S2 full key: x_forwarded_proto -> separate
+PASS S2 full key: method_head -> separate
+PASS S2 full key: body_post -> separate
+PASS S2 full key: path_case -> separate
+PASS S2 full key: trailing_slash -> separate
+PASS S2 full key: vary_honoured -> separate
+PASS S3 no cache: query -> not cached
+PASS S3 no cache: authorization -> not cached
+PASS S3 no cache: cookie -> not cached
+PASS S3 no cache: x_tenant -> not cached
+PASS S3 no cache: accept -> not cached
+PASS S3 no cache: accept_language -> not cached
+PASS S3 no cache: accept_encoding -> not cached
+PASS S3 no cache: host -> not cached
+PASS S3 no cache: x_forwarded_proto -> not cached
+PASS S3 no cache: method_head -> not cached
+PASS S3 no cache: body_post -> not cached
+PASS S3 no cache: path_case -> not cached
+PASS S3 no cache: trailing_slash -> not cached
+PASS S3 no cache: vary_honoured -> not cached
+PASS S4 normalised path: query -> separate
+PASS S4 normalised path: authorization -> shared
+PASS S4 normalised path: cookie -> shared
+PASS S4 normalised path: x_tenant -> shared
+PASS S4 normalised path: accept -> shared
+PASS S4 normalised path: accept_language -> shared
+PASS S4 normalised path: accept_encoding -> shared
+PASS S4 normalised path: host -> shared
+PASS S4 normalised path: x_forwarded_proto -> shared
+PASS S4 normalised path: method_head -> shared
+PASS S4 normalised path: body_post -> not cached
+PASS S4 normalised path: path_case -> shared
+PASS S4 normalised path: trailing_slash -> shared
+PASS S4 normalised path: vary_honoured -> shared
+PASS S5 gzip stored: query -> separate
+PASS S5 gzip stored: authorization -> shared
+PASS S5 gzip stored: cookie -> shared
+PASS S5 gzip stored: x_tenant -> shared
+PASS S5 gzip stored: accept -> shared
+PASS S5 gzip stored: accept_language -> shared
+PASS S5 gzip stored: accept_encoding -> shared
+PASS S5 gzip stored: host -> shared
+PASS S5 gzip stored: x_forwarded_proto -> shared
+PASS S5 gzip stored: method_head -> shared
+PASS S5 gzip stored: body_post -> not cached
+PASS S5 gzip stored: path_case -> separate
+PASS S5 gzip stored: trailing_slash -> separate
+PASS S5 gzip stored: vary_honoured -> shared
+PASS S5 gzip stored: ('accept_encoding', 'gzip_to_identity') == True
+PASS S6 vary honoured only: query -> separate
+PASS S6 vary honoured only: authorization -> shared
+PASS S6 vary honoured only: cookie -> shared
+PASS S6 vary honoured only: x_tenant -> shared
+PASS S6 vary honoured only: accept -> shared
+PASS S6 vary honoured only: accept_language -> shared
+PASS S6 vary honoured only: accept_encoding -> shared
+PASS S6 vary honoured only: host -> shared
+PASS S6 vary honoured only: x_forwarded_proto -> shared
+PASS S6 vary honoured only: method_head -> shared
+PASS S6 vary honoured only: body_post -> not cached
+PASS S6 vary honoured only: path_case -> separate
+PASS S6 vary honoured only: trailing_slash -> separate
+PASS S6 vary honoured only: vary_honoured -> separate
+PASS S7 slash 404: query -> separate
+PASS S7 slash 404: authorization -> shared
+PASS S7 slash 404: cookie -> shared
+PASS S7 slash 404: x_tenant -> shared
+PASS S7 slash 404: accept -> shared
+PASS S7 slash 404: accept_language -> shared
+PASS S7 slash 404: accept_encoding -> shared
+PASS S7 slash 404: host -> shared
+PASS S7 slash 404: x_forwarded_proto -> shared
+PASS S7 slash 404: method_head -> shared
+PASS S7 slash 404: body_post -> not cached
+PASS S7 slash 404: path_case -> separate
+PASS S7 slash 404: trailing_slash -> error
+PASS S7 slash 404: vary_honoured -> shared
+PASS S8 delayed store: query -> separate
+PASS S8 delayed store: authorization -> shared
+PASS S8 delayed store: cookie -> shared
+PASS S8 delayed store: x_tenant -> shared
+PASS S8 delayed store: accept -> shared
+PASS S8 delayed store: accept_language -> shared
+PASS S8 delayed store: accept_encoding -> shared
+PASS S8 delayed store: host -> shared
+PASS S8 delayed store: x_forwarded_proto -> shared
+PASS S8 delayed store: method_head -> shared
+PASS S8 delayed store: body_post -> not cached
+PASS S8 delayed store: path_case -> separate
+PASS S8 delayed store: trailing_slash -> separate
+PASS S8 delayed store: vary_honoured -> shared
+PASS S9 cache POST, body in key: query -> separate
+PASS S9 cache POST, body in key: authorization -> shared
+PASS S9 cache POST, body in key: cookie -> shared
+PASS S9 cache POST, body in key: x_tenant -> shared
+PASS S9 cache POST, body in key: accept -> shared
+PASS S9 cache POST, body in key: accept_language -> shared
+PASS S9 cache POST, body in key: accept_encoding -> shared
+PASS S9 cache POST, body in key: host -> shared
+PASS S9 cache POST, body in key: x_forwarded_proto -> shared
+PASS S9 cache POST, body in key: method_head -> shared
+PASS S9 cache POST, body in key: body_post -> separate
+PASS S9 cache POST, body in key: path_case -> separate
+PASS S9 cache POST, body in key: trailing_slash -> separate
+PASS S9 cache POST, body in key: vary_honoured -> shared
+PASS transcript has 3 requests for a classified probe
+PASS transcript records the Authorization sent
+PASS non-gzip scenario has gzip_to_identity False
+PASS unreachable app -> error
+PASS doc_check authorization match
+PASS doc_check authorization line recorded
+PASS doc_check cookie match
+PASS doc_check no trailing slash match
+PASS doc_check needs co-word
+PASS doc_check accept-language not matched by accept
+PASS p0 keeps entries under a Caching heading
+PASS p0 keeps entry whose description says cache
+PASS p0 drops unrelated entries
+PASS p0 keeps nested entry under Caching? (no: Deeper is under Auth)
+PASS p0 records section path
+PASS classify github
+PASS classify npm scoped
+PASS classify pypi
+PASS classify crates and docs.rs
+PASS classify other
+PASS parse npm search order kept
+PASS parse crates search
+PASS manifest detection
+PASS private npm package skipped
+PASS registry parse npm
+PASS stale rule applies before 2021-01-01
+PASS stale rule passes 2021-01-01
+PASS registry parse pypi
+PASS registry parse crates
+PASS decisions valid
+PASS decisions: keep with non-ok reason rejected
+PASS decisions: exclude needs a reason code
+PASS decisions: note required
+PASS cap is 40
+PASS cap takes all L before any R
+PASS redact: name gone from paths and content
+PASS redact: ID present in outcomes
+PASS redact: other package untouched
+PASS redact: probe json renamed to ID
+PASS redact: applog and app folder of mapped package not published
+PASS redact: unrelated package log kept
+PASS redact: binary file stops the run
+PASS flag_seen flags a repo found in earlier results
+
+ALL PASSED 
