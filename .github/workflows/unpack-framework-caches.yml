@@ -16,6 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           unzip -q incoming/framework-caches-probe.zip -d /tmp/x
+          rm -rf evaluation/framework-caches/probe_run   # replaces the first (withdrawn) version of the probe folder
           cp -r /tmp/x/framework-caches/. evaluation/framework-caches/
           cd evaluation/framework-caches
           sha256sum -c SCRIPTS4.sha256
@@ -27,5 +28,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add evaluation/framework-caches
-          git commit -m "framework-caches: probe stage, results, addendum 4 (unpacked from zip)"
+          git commit -m "framework-caches: probe stage, revised (all names withheld), addendum 4"
           git push
